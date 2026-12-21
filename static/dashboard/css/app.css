@@ -1500,3 +1500,14 @@ a#menulogout, a:visited#menulogout {
 .instance-list-actions .button {
   margin: 0 !important;
 }
+
+.copy-token-btn.ui.button {
+  background: #eef7f5 !important;
+  color: #008069 !important;
+  border: 1px solid #b9deda !important;
+  box-shadow: none !important;
+}
+.copy-token-btn.ui.button:hover {
+  background: #e0f2ef !important;
+  color: #006b58 !important;
+}
