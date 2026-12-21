@@ -79,7 +79,7 @@ function renderProxyPool() {
   tableBody.empty();
 
   if (proxyPoolEntries.length === 0) {
-    tableBody.append('<tr><td style="text-align:center;" colspan=5>No proxies in the pool. Instances connect with their own proxy or directly, as before.</td></tr>');
+    tableBody.append('<tr><td class="table-empty-cell" colspan="5">No hay proxies en el pool. Las instancias se conectan con su propio proxy o directamente.</td></tr>');
     return;
   }
 
@@ -89,30 +89,31 @@ function renderProxyPool() {
     const row = `
       <tr id="proxy-pool-row-${entry.id}">
         <td>${escapeHtml(entry.label || '-')}</td>
-        <td style="word-break: break-all;"><code>${escapeHtml(entry.proxy_url)}</code></td>
-        <td style="min-width: 140px;">
-          <div class="ui tiny ${full ? 'orange' : 'teal'} progress" data-percent="${percent}" style="margin: 0 0 0.3em 0;">
-            <div class="bar" style="width: ${percent}%; min-width: 0;"></div>
+        <td class="proxy-url-cell"><code>${escapeHtml(entry.proxy_url)}</code></td>
+        <td class="proxy-usage-cell">
+          <div class="ui tiny ${full ? 'orange' : 'teal'} progress proxy-usage-progress" data-percent="${percent}">
+            <div class="bar proxy-usage-bar"></div>
           </div>
-          ${entry.assigned_count} / ${entry.max_devices}${full ? ' (full)' : ''}
+          <span class="proxy-usage-text">${entry.assigned_count} / ${entry.max_devices}${full ? ' (lleno)' : ''}</span>
         </td>
         <td>
-          <div class="ui ${entry.enabled ? 'green' : 'grey'} horizontal label">${entry.enabled ? 'Enabled' : 'Disabled'}</div>
+          <div class="ui ${entry.enabled ? 'green' : 'grey'} horizontal label">${entry.enabled ? 'Activo' : 'Inactivo'}</div>
         </td>
         <td>
           <button class="ui primary button dashboard-button" onclick="openProxyPoolModal('${entry.id}')">
-            <i class="edit icon"></i> Edit
+            <i class="edit icon"></i> Editar
           </button>
           <button class="ui ${entry.enabled ? 'grey' : 'green'} button dashboard-button" onclick="toggleProxyPoolEntry('${entry.id}')">
-            <i class="${entry.enabled ? 'pause' : 'play'} icon"></i> ${entry.enabled ? 'Disable' : 'Enable'}
+            <i class="${entry.enabled ? 'pause' : 'play'} icon"></i> ${entry.enabled ? 'Desactivar' : 'Activar'}
           </button>
-          <button class="ui negative button dashboard-button" onclick="confirmDeleteProxyPoolEntry('${entry.id}')" ${entry.assigned_count > 0 ? 'disabled title="Release the assigned instances first"' : ''}>
-            <i class="trash alternate icon"></i> Delete
+          <button class="ui negative button dashboard-button" onclick="confirmDeleteProxyPoolEntry('${entry.id}')" ${entry.assigned_count > 0 ? 'disabled title="Primero libera las instancias asignadas"' : ''}>
+            <i class="trash alternate icon"></i> Eliminar
           </button>
         </td>
       </tr>
     `;
     tableBody.append(row);
+    $('#proxy-pool-row-' + entry.id + ' .proxy-usage-bar').css('width', percent + '%');
   });
 }
 
@@ -121,15 +122,15 @@ function openProxyPoolModal(id) {
   proxyPoolEditingId = entry ? entry.id : null;
 
   setProxyPoolError('#proxyPoolFormError', '');
-  $('#proxyPoolModalTitle').text(entry ? 'Edit Proxy' : 'Add Proxy');
+  $('#proxyPoolModalTitle').text(entry ? 'Editar proxy' : 'Agregar proxy');
   $('#proxyPoolLabel').val(entry ? entry.label : '');
   // The API never returns the proxy password, so editing starts from an empty
   // field and the URL is only sent when the admin types a new one.
   $('#proxyPoolUrl').val('');
   $('#proxyPoolUrl').attr('placeholder', entry ? entry.proxy_url : 'socks5://user:pass@203.0.113.10:1080 or http://203.0.113.10:3128');
   $('#proxyPoolUrlHelp').text(entry
-    ? 'Leave empty to keep the current URL. A new URL is applied to assigned instances on their next connect.'
-    : 'Only http:// and socks5:// proxies are supported.');
+    ? 'Déjalo vacío para conservar la URL actual. Una URL nueva se aplicará en la próxima conexión.'
+    : 'Solo se admiten proxies http:// y socks5://.');
   $('#proxyPoolUrl').closest('.field').toggleClass('required', !entry);
   $('#proxyPoolMaxDevices').val(entry ? entry.max_devices : 1);
   $('#proxyPoolMaxDevices').attr('min', entry ? Math.max(1, entry.assigned_count) : 1);
@@ -150,15 +151,15 @@ async function saveProxyPoolEntry() {
   const enabled = $('#proxyPoolEnabled').is(':checked');
 
   if (!proxyPoolEditingId && !proxyUrl) {
-    setProxyPoolError('#proxyPoolFormError', 'Proxy URL is required');
+    setProxyPoolError('#proxyPoolFormError', 'La URL del proxy es obligatoria');
     return;
   }
   if (proxyUrl && !/^(http|socks5):\/\/.+/.test(proxyUrl)) {
-    setProxyPoolError('#proxyPoolFormError', 'Proxy URL must start with http:// or socks5://');
+    setProxyPoolError('#proxyPoolFormError', 'La URL del proxy debe comenzar con http:// o socks5://');
     return;
   }
   if (!Number.isInteger(maxDevices) || maxDevices < 1) {
-    setProxyPoolError('#proxyPoolFormError', 'Max devices must be at least 1');
+    setProxyPoolError('#proxyPoolFormError', 'El máximo de dispositivos debe ser al menos 1');
     return;
   }
 
@@ -176,10 +177,10 @@ async function saveProxyPoolEntry() {
       setProxyPoolError('#proxyPoolError', '');
       loadProxyPool();
     } else {
-      setProxyPoolError('#proxyPoolFormError', result.error || 'Failed to save proxy');
+      setProxyPoolError('#proxyPoolFormError', result.error || 'No se pudo guardar el proxy');
     }
   } catch (error) {
-    setProxyPoolError('#proxyPoolFormError', 'Failed to save proxy');
+    setProxyPoolError('#proxyPoolFormError', 'No se pudo guardar el proxy');
     console.error('Proxy pool save error:', error);
   }
 }
@@ -193,10 +194,10 @@ async function toggleProxyPoolEntry(id) {
       setProxyPoolError('#proxyPoolError', '');
       loadProxyPool();
     } else {
-      setProxyPoolError('#proxyPoolError', result.error || 'Failed to update proxy');
+      setProxyPoolError('#proxyPoolError', result.error || 'No se pudo actualizar el proxy');
     }
   } catch (error) {
-    setProxyPoolError('#proxyPoolError', 'Failed to update proxy');
+    setProxyPoolError('#proxyPoolError', 'No se pudo actualizar el proxy');
   }
 }
 
@@ -216,7 +217,7 @@ async function deleteProxyPoolEntry(id) {
       setProxyPoolError('#proxyPoolError', '');
       loadProxyPool();
     } else {
-      setProxyPoolError('#proxyPoolError', result.error || 'Failed to delete proxy');
+      setProxyPoolError('#proxyPoolError', result.error || 'No se pudo eliminar el proxy');
     }
   } catch (error) {
     setProxyPoolError('#proxyPoolError', 'Failed to delete proxy');

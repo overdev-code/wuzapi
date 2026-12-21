@@ -12,29 +12,29 @@
   <!-- Login -->
   <div class="ui middle aligned center aligned grid logingrid hidden">
     <div class="column">
-      <div class="ui centered card login" style="width:600px;">
+      <div class="ui centered card login login-card">
         <div class="content">
-          <div class="center aligned mb-4">
-            <i class="whatsapp icon bi-whatsapp"></i> 
+          <div class="center aligned mb-4 login-brand">
+            <img src="/images/favicon.png" alt="DriloWap" class="login-logo">
             <h2 class="ui header">DriloWap</h2>
             <p class="text-muted">Ingresa tu token para continuar</p>
           </div>
           <form id="loginForm" class="ui form mb-4">
-            <div class="field mb-4" style="text-align:left;">
+            <div class="field mb-4 text-left">
               <label for="loginToken">Token de acceso</label>
               <input type="password" id="loginToken" placeholder="Escribe tu token" autocomplete="current-password">
             </div>
-            <div class="ui fluid buttons">
-              <button type="submit" class="ui primary button" id="regularLoginBtn">
-                <i class="sign-in icon"></i>Entrar
-              </button>
-              <div class="or" data-text="o"></div>
-              <button type="button" class="ui button" id="loginAsAdminBtn">
-                <i class="shield alternate icon"></i>Administrador
-              </button>
+            <div class="field text-left login-admin-check">
+              <div class="ui checkbox">
+                <input type="checkbox" id="adminLoginCheck" name="adminLoginCheck">
+                <label for="adminLoginCheck">Entrar como administrador</label>
+              </div>
             </div>
+            <button type="submit" class="ui primary fluid button" id="regularLoginBtn">
+              <i class="sign-in icon"></i>Entrar
+            </button>
           </form>
-          <p class="text-muted" style="text-align:left; margin: 0;">
+          <p class="text-muted text-left login-security-note">
             <i class="lock icon"></i> Tu información se mantiene protegida.
           </p>
         </div>
@@ -47,7 +47,7 @@
     <div class="ui container fluid secondary pointing">
       <a href="#" class="header item">
         <span class='title-container'>
-          <i class="whatsapp icon"></i> DriloWap
+          <img src="/images/favicon.png" alt="" class="brand-logo-icon"> DriloWap
         </span>
       </a>
       <div class="right menu">
@@ -62,7 +62,7 @@
     </div>
   </div>
   
-  <div style='height:70px;'>&nbsp;</div> <!-- top margin/spacer for header -->
+  <div class="header-spacer"></div> <!-- top margin/spacer for header -->
 
   <!-- Instances Table -->
   <div class="ui container fluid hidden admingrid p1">
@@ -78,70 +78,77 @@
         </div>
       </div>
     </div>
-    <div class="ui mb-4">
-      <div class="ui active inverted dimmer" id="loading">
-        <div class="ui text loader">Loading instances...</div>
+
+    <div class="panel-card">
+      <div class="panel-card-header">
+        <div>
+          <h2 class="panel-card-title">Instancias</h2>
+          <p class="panel-card-subtitle">Administra las conexiones y accede al panel de cada instancia.</p>
+        </div>
       </div>
-      <table class="ui celled table" id="instances-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Nombre</th>
-            <th>Conectado</th>
-            <th>Sesión</th>
-            <th>Proxy</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody id="instances-body"></tbody>
-      </table>
+      <div class="ui active inverted dimmer" id="loading">
+        <div class="ui text loader">Cargando instancias...</div>
+      </div>
+      <div class="table-responsive">
+        <table class="ui celled table data-table" id="instances-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Conectado</th>
+              <th>Sesión</th>
+              <th>Proxy</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="instances-body"></tbody>
+        </table>
+      </div>
     </div>
 
     <!-- Proxy Pool -->
-    <div class="ui stackable grid" id="proxyPoolSection">
-      <div class="row">
-        <div class="left floated left aligned ten wide column">
-          <h2 class="ui header">
-            Proxy Pool
-            <div class="sub header">Instances that connect without their own proxy are assigned the least-loaded proxy below and keep it on every reconnect.</div>
-          </h2>
+    <div class="panel-card" id="proxyPoolSection">
+      <div class="panel-card-header">
+        <div>
+          <h2 class="panel-card-title">Pool de proxies</h2>
+          <p class="panel-card-subtitle">Las instancias sin proxy propio usan el proxy menos cargado de esta lista y lo mantienen en cada reconexión.</p>
         </div>
-        <div class="right floated right aligned six wide column">
+        <div>
           <button class="ui primary button" id="addProxyPoolButton">
-            <i class="plus icon"></i> Add Proxy
+            <i class="plus icon"></i> Agregar proxy
           </button>
         </div>
       </div>
-    </div>
-    <div class="ui mb-4">
       <div class="ui negative message hidden" id="proxyPoolError"></div>
-      <table class="ui celled table" id="proxy-pool-table">
-        <thead>
-          <tr>
-            <th>Label</th>
-            <th>Proxy URL</th>
-            <th>Devices</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="proxy-pool-body"></tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="ui celled table data-table" id="proxy-pool-table">
+          <thead>
+            <tr>
+              <th>Etiqueta</th>
+              <th>URL del proxy</th>
+              <th>Dispositivos</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="proxy-pool-body"></tbody>
+        </table>
+      </div>
     </div>
-  </div> 
+  </div>
 
   <!-- Instance Cards and Go Back to list button -->
-  <div class="ui container fluid p1">
+  <div class="ui container fluid p1 is-hidden" id="instanceDetailSection">
     <div class="ui stackable cards" id="instances-cards"></div>
     <div class="ui right aligned basic segment adminlogin">
       <button class="ui secondary button" onclick="goBackToList()">
-        <i class="left arrow icon"></i> Go Back
+        <i class="left arrow icon"></i> Volver
       </button>
     </div>
   </div>
 
   <!-- Dashboard -->
-  <div class="ui container fluid p1 hidden maingrid" id="mainDashboard">
+  <div class="ui container fluid p1 hidden maingrid is-hidden" id="mainDashboard">
 
     <div class="ui horizontal divider widget"> Configuration </div>
     <div class="ui three column stackable grid cards">
@@ -598,10 +605,10 @@
               <i class="random icon"></i> Generate Random Key
             </button>
             <button class="ui black button" id="showHmacKey">
-              <i class="eye icon"></i> Show Key
+              <i class="eye icon"></i> Mostrar clave
             </button>
-            <button class="ui black button" id="hideHmacKey" style="display: none;">
-              <i class="eye slash icon"></i> Hide Key
+            <button class="ui black button is-hidden" id="hideHmacKey">
+              <i class="eye slash icon"></i> Ocultar clave
             </button>
           </div>
         </div>
@@ -617,238 +624,276 @@
   <!-- Add Instance Modal -->
   <div class="ui large modal" id="addInstanceModal">
     <i class="close icon"></i>
-    <div class="header">Add New Instance</div>
+    <div class="header">Agregar nueva instancia</div>
     <div class="content">
       <form class="ui form" id="addInstanceForm">
         <!-- Basic Configuration -->
-        <h4 class="ui dividing header">Basic Configuration</h4>
-        <div class="field">
-          <label>Name <span class="required">*</span></label>
-          <input type="text" name="name" placeholder="Instance name" required>
-        </div>
-        <div class="field">
-          <label>Token <span class="required">*</span></label>
-          <input type="text" name="token" placeholder="Authentication Token" required>
-        </div>
-        <div class="field">
-          <label>Webhook URL</label>
-          <input type="url" name="webhook_url" placeholder="https://example.com/webhook">
-        </div>
-        <div class="field">
-          <label>Events <span class="required">*</span></label>
-          <select name="events" id="webhookEventsInstance" class="ui fluid dropdown" multiple="" required>
-            <option value="">Select Events</option>
-            <!-- Messages and Communication -->
-            <option value="Message">Message</option>
-            <option value="UndecryptableMessage">Undecryptable Message</option>
-            <option value="Receipt">Receipt</option>
-            <option value="MediaRetry">Media Retry</option>
-            <!-- Groups and Contacts -->
-            <option value="GroupInfo">Group Info</option>
-            <option value="JoinedGroup">Joined Group</option>
-            <option value="Picture">Picture</option>
-            <option value="BlocklistChange">Blocklist Change</option>
-            <option value="Blocklist">Blocklist</option>
-            <!-- Connection and Session -->
-            <option value="Connected">Connected</option>
-            <option value="Disconnected">Disconnected</option>
-            <option value="ConnectFailure">Connect Failure</option>
-            <option value="KeepAliveRestored">Keep Alive Restored</option>
-            <option value="KeepAliveTimeout">Keep Alive Timeout</option>
-            <option value="LoggedOut">Logged Out</option>
-            <option value="ClientOutdated">Client Outdated</option>
-            <option value="TemporaryBan">Temporary Ban</option>
-            <option value="StreamError">Stream Error</option>
-            <option value="StreamReplaced">Stream Replaced</option>
-            <option value="PairSuccess">Pair Success</option>
-            <option value="PairError">Pair Error</option>
-            <option value="QR">QR</option>
-            <option value="QRScannedWithoutMultidevice">QR Scanned Without Multidevice</option>
-            <!-- Chat and Contact Changes -->
-            <option value="Archive">Chat Archived / Unarchived</option>
-            <option value="Pin">Chat Pinned / Unpinned</option>
-            <option value="Mute">Chat Mute Changed</option>
-            <option value="Star">Message Starred / Unstarred</option>
-            <option value="DeleteChat">Chat Deleted</option>
-            <option value="ClearChat">Chat Cleared</option>
-            <option value="MarkChatAsRead">Chat Read / Unread</option>
-            <option value="DeleteForMe">Message Deleted For Me</option>
-            <option value="Contact">Contact Changed</option>
-            <option value="PushName">Contact Push Name Changed</option>
-            <option value="BusinessName">Contact Business Name Changed</option>
-            <!-- Privacy and Settings -->
-            <option value="PrivacySettings">Privacy Settings</option>
-            <option value="PushNameSetting">Push Name Setting</option>
-            <option value="UserAbout">User About</option>
-            <!-- Synchronization and State -->
-            <option value="AppState">App State</option>
-            <option value="AppStateSyncComplete">App State Sync Complete</option>
-            <option value="HistorySync">History Sync</option>
-            <option value="OfflineSyncCompleted">Offline Sync Completed</option>
-            <option value="OfflineSyncPreview">Offline Sync Preview</option>
-            <!-- Chat and Contact State -->
-            <option value="LabelEdit">Label Edit</option>
-            <option value="LabelAssociationChat">Label Association Chat</option>
-            <option value="LabelAssociationMessage">Label Association Message</option>
-            <option value="PollVote">Poll Vote</option>
-            <!-- Calls -->
-            <option value="CallOffer">Call Offer</option>
-            <option value="CallAccept">Call Accept</option>
-            <option value="CallReject">Call Reject</option>
-            <option value="CallTerminate">Call Terminate</option>
-            <option value="CallOfferNotice">Call Offer Notice</option>
-            <option value="CallRelayLatency">Call Relay Latency</option>
-            <!-- Presence and Activity -->
-            <option value="Presence">Presence</option>
-            <option value="ChatPresence">Chat Presence</option>
-            <!-- Identity -->
-            <option value="IdentityChange">Identity Change</option>
-            <!-- Errors -->
-            <option value="CATRefreshError">CAT Refresh Error</option>
-            <!-- Newsletter (WhatsApp Channels) -->
-            <option value="NewsletterJoin">Newsletter Join</option>
-            <option value="NewsletterLeave">Newsletter Leave</option>
-            <option value="NewsletterMuteChange">Newsletter Mute Change</option>
-            <option value="NewsletterLiveUpdate">Newsletter Live Update</option>
-            <!-- Facebook/Meta Bridge -->
-            <option value="FBMessage">FB Message</option>
-            <!-- Special -->
-            <option value="All">All Events</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Message History</label>
-          <input type="number" name="history" min="0" value="0" placeholder="0">
-          <small>Number of messages to store in history per chat for this instance. Set to 0 to disable message history.</small>
-        </div>
-
-        <div class="field">
-          <label>History requested on pairing (days)</label>
-          <input type="number" name="days_to_sync_history" min="0" max="365" step="1" value="0">
-          <small>0 uses WhatsApp defaults. Separate from the number of messages retained per chat.</small>
+        <div class="form-section">
+          <h4 class="ui dividing header form-section-title">Configuración básica</h4>
+          <div class="form-grid">
+            <div class="field">
+              <label>Nombre <span class="required">*</span></label>
+              <input type="text" name="name" placeholder="Nombre de la instancia" required>
+            </div>
+            <div class="field">
+              <label>Token <span class="required">*</span></label>
+              <div class="ui action input">
+                <input type="text" name="token" id="instanceTokenInput" placeholder="Token de autenticación" required>
+                <button type="button" class="ui primary button" id="generateTokenBtn">
+                  <i class="random icon"></i> Generar
+                </button>
+              </div>
+            </div>
+            <div class="field span-2">
+              <label>URL del webhook</label>
+              <input type="url" name="webhook_url" placeholder="https://ejemplo.com/webhook">
+            </div>
+            <div class="field span-2">
+              <label>Eventos <span class="required">*</span></label>
+              <select name="events" id="webhookEventsInstance" class="ui fluid dropdown" multiple="" required>
+                <option value="">Selecciona eventos</option>
+                <!-- Mensajes y comunicación -->
+                <option value="Message">Mensaje</option>
+                <option value="UndecryptableMessage">Mensaje no descifrable</option>
+                <option value="Receipt">Confirmación</option>
+                <option value="MediaRetry">Reintento de multimedia</option>
+                <!-- Grupos y contactos -->
+                <option value="GroupInfo">Información de grupo</option>
+                <option value="JoinedGroup">Se unió a grupo</option>
+                <option value="Picture">Foto</option>
+                <option value="BlocklistChange">Cambio en lista de bloqueo</option>
+                <option value="Blocklist">Lista de bloqueo</option>
+                <!-- Conexión y sesión -->
+                <option value="Connected">Conectado</option>
+                <option value="Disconnected">Desconectado</option>
+                <option value="ConnectFailure">Fallo de conexión</option>
+                <option value="KeepAliveRestored">Keep alive restaurado</option>
+                <option value="KeepAliveTimeout">Tiempo de espera de keep alive</option>
+                <option value="LoggedOut">Sesión cerrada</option>
+                <option value="ClientOutdated">Cliente desactualizado</option>
+                <option value="TemporaryBan">Bloqueo temporal</option>
+                <option value="StreamError">Error de stream</option>
+                <option value="StreamReplaced">Stream reemplazado</option>
+                <option value="PairSuccess">Vinculación exitosa</option>
+                <option value="PairError">Error de vinculación</option>
+                <option value="QR">QR</option>
+                <option value="QRScannedWithoutMultidevice">QR escaneado sin multidispositivo</option>
+                <!-- Cambios de chat y contacto -->
+                <option value="Archive">Chat archivado / desarchivado</option>
+                <option value="Pin">Chat fijado / desfijado</option>
+                <option value="Mute">Silencio de chat cambiado</option>
+                <option value="Star">Mensaje destacado / no destacado</option>
+                <option value="DeleteChat">Chat eliminado</option>
+                <option value="ClearChat">Chat limpiado</option>
+                <option value="MarkChatAsRead">Chat leído / no leído</option>
+                <option value="DeleteForMe">Mensaje eliminado para mí</option>
+                <option value="Contact">Contacto cambiado</option>
+                <option value="PushName">Nombre de contacto cambiado</option>
+                <option value="BusinessName">Nombre comercial cambiado</option>
+                <!-- Privacidad y configuración -->
+                <option value="PrivacySettings">Configuración de privacidad</option>
+                <option value="PushNameSetting">Configuración de nombre</option>
+                <option value="UserAbout">Estado del usuario</option>
+                <!-- Sincronización y estado -->
+                <option value="AppState">Estado de app</option>
+                <option value="AppStateSyncComplete">Sincronización de estado completada</option>
+                <option value="HistorySync">Sincronización de historial</option>
+                <option value="OfflineSyncCompleted">Sincronización offline completada</option>
+                <option value="OfflineSyncPreview">Vista previa de sincronización offline</option>
+                <!-- Etiquetas y estado de chat -->
+                <option value="LabelEdit">Etiqueta editada</option>
+                <option value="LabelAssociationChat">Asociación de etiqueta a chat</option>
+                <option value="LabelAssociationMessage">Asociación de etiqueta a mensaje</option>
+                <option value="PollVote">Voto en encuesta</option>
+                <!-- Llamadas -->
+                <option value="CallOffer">Oferta de llamada</option>
+                <option value="CallAccept">Llamada aceptada</option>
+                <option value="CallReject">Llamada rechazada</option>
+                <option value="CallTerminate">Llamada finalizada</option>
+                <option value="CallOfferNotice">Aviso de llamada</option>
+                <option value="CallRelayLatency">Latencia de relé de llamada</option>
+                <!-- Presencia y actividad -->
+                <option value="Presence">Presencia</option>
+                <option value="ChatPresence">Presencia en chat</option>
+                <!-- Identidad -->
+                <option value="IdentityChange">Cambio de identidad</option>
+                <!-- Errores -->
+                <option value="CATRefreshError">Error de actualización CAT</option>
+                <!-- Newsletter (Canales de WhatsApp) -->
+                <option value="NewsletterJoin">Unión a canal</option>
+                <option value="NewsletterLeave">Salida de canal</option>
+                <option value="NewsletterMuteChange">Cambio de silencio en canal</option>
+                <option value="NewsletterLiveUpdate">Actualización en vivo de canal</option>
+                <!-- Facebook/Meta Bridge -->
+                <option value="FBMessage">Mensaje de Facebook</option>
+                <!-- Especial -->
+                <option value="All">Todos los eventos</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Historial de mensajes</label>
+              <input type="number" name="history" min="0" value="0" placeholder="0">
+              <small class="field-help">Cantidad de mensajes a guardar por chat. Usa 0 para desactivar.</small>
+            </div>
+            <div class="field">
+              <label>Historial al vincular (días)</label>
+              <input type="number" name="days_to_sync_history" min="0" max="365" step="1" value="0">
+              <small class="field-help">0 usa los valores predeterminados de WhatsApp.</small>
+            </div>
+          </div>
         </div>
 
         <!-- Proxy Configuration -->
-        <h4 class="ui dividing header">Proxy Configuration (Optional)</h4>
-        <div class="field">
-          <div class="ui toggle checkbox" id="addInstanceProxyToggle">
-            <input type="checkbox" name="proxy_enabled">
-            <label>Enable Proxy</label>
+        <div class="form-section">
+          <h4 class="ui dividing header form-section-title">Configuración de proxy (opcional)</h4>
+          <div class="form-grid">
+            <div class="field span-2">
+              <div class="toggle-line">
+                <div class="ui toggle checkbox" id="addInstanceProxyToggle">
+                  <input type="checkbox" name="proxy_enabled">
+                  <label></label>
+                </div>
+                <div class="toggle-line-text">
+                  <label for="addInstanceProxyToggle">Habilitar proxy</label>
+                  <small class="field-help">Usa un proxy para esta instancia.</small>
+                </div>
+              </div>
+            </div>
+            <div class="field span-2 is-hidden" id="addInstanceProxyUrlField">
+              <label>URL del proxy</label>
+              <input type="text" name="proxy_url" placeholder="http://proxy.ejemplo.com:8080 o socks5://usuario:clave@proxy.ejemplo.com:1080">
+              <small class="field-help">Incluye protocolo (http://, https:// o socks5://) y puerto.</small>
+            </div>
+            <div class="field span-2 is-hidden" id="addInstanceProxyWebhookUseProxyField">
+              <div class="toggle-line">
+                <div class="ui toggle checkbox" id="addInstanceProxyWebhookUseProxyToggle">
+                  <input type="checkbox" name="proxy_webhook_use_proxy" checked>
+                  <label></label>
+                </div>
+                <div class="toggle-line-text">
+                  <label>Usar proxy para webhooks</label>
+                  <small class="field-help">Desactívalo para enviar webhooks directo a tu backend.</small>
+                </div>
+              </div>
+            </div>
           </div>
-          <small>Enable proxy for this instance</small>
-        </div>
-        <div class="field" id="addInstanceProxyUrlField" style="display: none;">
-          <label>Proxy URL</label>
-          <input type="text" name="proxy_url" placeholder="http://proxy.example.com:8080 or socks5://user:pass@proxy.example.com:1080">
-          <small>Include protocol (http://, https://, or socks5://) and port. Authentication can be included in URL format.</small>
-        </div>
-        <div class="field" id="addInstanceProxyWebhookUseProxyField" style="display: none;">
-          <div class="ui toggle checkbox" id="addInstanceProxyWebhookUseProxyToggle">
-            <input type="checkbox" name="proxy_webhook_use_proxy" checked>
-            <label>Use proxy for webhook delivery</label>
-          </div>
-          <small>Disable to send webhooks directly to your backend while WhatsApp traffic uses the proxy.</small>
         </div>
 
         <!-- S3 Configuration -->
-        <h4 class="ui dividing header">S3 Storage Configuration (Optional)</h4>
-        <div class="field">
-          <div class="ui toggle checkbox" id="addInstanceS3Toggle">
-            <input type="checkbox" name="s3_enabled">
-            <label>Enable S3 Storage</label>
-          </div>
-          <small>Enable S3-compatible storage for media files</small>
-        </div>
-        <div id="addInstanceS3Fields" style="display: none;">
-          <div class="field">
-            <label>S3 Endpoint URL</label>
-            <input type="text" name="s3_endpoint" placeholder="https://s3.amazonaws.com or custom endpoint">
-            <small>For AWS S3, leave empty or use default. For MinIO/others, use your custom endpoint.</small>
-          </div>
-          <div class="two fields">
-            <div class="field">
-              <label>Access Key ID</label>
-              <input type="text" name="s3_access_key" placeholder="Your S3 access key ID">
-            </div>
-            <div class="field">
-              <label>Secret Access Key</label>
-              <input type="password" name="s3_secret_key" placeholder="Your S3 secret access key">
+        <div class="form-section">
+          <h4 class="ui dividing header form-section-title">Almacenamiento S3 (opcional)</h4>
+          <div class="form-grid">
+            <div class="field span-2">
+              <div class="toggle-line">
+                <div class="ui toggle checkbox" id="addInstanceS3Toggle">
+                  <input type="checkbox" name="s3_enabled">
+                  <label></label>
+                </div>
+                <div class="toggle-line-text">
+                  <label>Habilitar almacenamiento S3</label>
+                  <small class="field-help">Guarda archivos multimedia en un almacenamiento compatible con S3.</small>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="two fields">
-            <div class="field">
-              <label>Bucket Name</label>
-              <input type="text" name="s3_bucket" placeholder="Your S3 bucket name">
+          <div id="addInstanceS3Fields" class="is-hidden">
+            <div class="form-grid">
+              <div class="field span-2">
+                <label>URL del endpoint S3</label>
+                <input type="text" name="s3_endpoint" placeholder="https://s3.amazonaws.com o endpoint personalizado">
+                <small class="field-help">Para AWS S3 puedes dejarlo vacío. Para MinIO u otros, usa tu endpoint.</small>
+              </div>
+              <div class="field">
+                <label>Access Key ID</label>
+                <input type="text" name="s3_access_key" placeholder="Tu access key ID">
+              </div>
+              <div class="field">
+                <label>Secret Access Key</label>
+                <input type="password" name="s3_secret_key" placeholder="Tu secret access key">
+              </div>
+              <div class="field">
+                <label>Bucket</label>
+                <input type="text" name="s3_bucket" placeholder="Nombre del bucket">
+              </div>
+              <div class="field">
+                <label>Región</label>
+                <input type="text" name="s3_region" placeholder="us-east-1">
+                <small class="field-help">Requerida para AWS S3. Opcional para MinIO y otros.</small>
+              </div>
+              <div class="field span-2">
+                <label>URL pública (opcional)</label>
+                <input type="text" name="s3_public_url" placeholder="https://cdn.ejemplo.com">
+                <small class="field-help">URL pública para acceder a los archivos (si es diferente al endpoint).</small>
+              </div>
+              <div class="field">
+                <label>Entrega de multimedia</label>
+                <select class="ui dropdown" name="s3_media_delivery" id="addInstanceS3MediaDelivery">
+                  <option value="base64">Base64 (predeterminado)</option>
+                  <option value="s3">Solo URL de S3</option>
+                  <option value="both">Base64 y URL de S3</option>
+                </select>
+                <small class="field-help">Cómo se entregan los archivos en los webhooks.</small>
+              </div>
+              <div class="field">
+                <label>Días de retención</label>
+                <input type="number" name="s3_retention_days" min="1" value="30" placeholder="30">
+                <small class="field-help">Días antes de eliminar archivos en S3.</small>
+              </div>
+              <div class="field span-2">
+                <div class="toggle-line">
+                  <div class="ui toggle checkbox">
+                    <input type="checkbox" name="s3_path_style">
+                    <label></label>
+                  </div>
+                  <div class="toggle-line-text">
+                    <label>Forzar estilo de ruta</label>
+                    <small class="field-help">Actívalo para MinIO y algunos proveedores compatibles con S3.</small>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="field">
-              <label>Region</label>
-              <input type="text" name="s3_region" placeholder="us-east-1">
-              <small>Required for AWS S3. Optional for MinIO and other providers.</small>
-            </div>
-          </div>
-          <div class="field">
-            <label>Public URL (Optional)</label>
-            <input type="text" name="s3_public_url" placeholder="https://cdn.example.com">
-            <small>Public URL for accessing files (if different from endpoint).</small>
-          </div>
-          <div class="two fields">
-            <div class="field">
-              <label>Media Delivery</label>
-              <select class="ui dropdown" name="s3_media_delivery" id="addInstanceS3MediaDelivery">
-                <option value="base64">Base64 (Default)</option>
-                <option value="s3">S3 URL only</option>
-                <option value="both">Both Base64 and S3 URL</option>
-              </select>
-              <small>How media should be delivered in webhook events.</small>
-            </div>
-            <div class="field">
-              <label>Retention Days</label>
-              <input type="number" name="s3_retention_days" min="1" value="30" placeholder="30">
-              <small>Number of days to retain files in S3 before deletion.</small>
-            </div>
-          </div>
-          <div class="field">
-            <div class="ui toggle checkbox">
-              <input type="checkbox" name="s3_path_style">
-              <label>Force Path Style</label>
-            </div>
-            <small>Enable for MinIO and some S3-compatible providers.</small>
           </div>
         </div>
 
         <!-- HMAC Configuration -->
-        <h4 class="ui dividing header">HMAC Configuration (Optional)</h4>
-        <div class="field">
-          <div class="ui toggle checkbox" id="addInstanceHmacToggle">
-            <input type="checkbox" name="hmac_enabled">
-            <label>Enable HMAC Key</label>
+        <div class="form-section">
+          <h4 class="ui dividing header form-section-title">Configuración HMAC (opcional)</h4>
+          <div class="form-grid">
+            <div class="field span-2">
+              <div class="toggle-line">
+                <div class="ui toggle checkbox" id="addInstanceHmacToggle">
+                  <input type="checkbox" name="hmac_enabled">
+                  <label></label>
+                </div>
+                <div class="toggle-line-text">
+                  <label>Habilitar clave HMAC</label>
+                  <small class="field-help">Agrega seguridad adicional para verificar los webhooks.</small>
+                </div>
+              </div>
+            </div>
           </div>
-          <small>Enable HMAC key for webhook security</small>
-        </div>
-        <div class="ui warning message" id="addInstanceHmacKeyWarningMessage" style="display: none;">
-          <div class="header">Important Security Notice</div>
-          <p>
-            <strong>The HMAC key will be hidden after saving for security reasons.</strong><br>
-            • You won't be able to view it again<br>
-            • Save a copy in a secure location before proceeding<br>
-            • If lost, you'll need to generate a new key
-          </p>
-        </div>
-        <div class="field"
-         id="addInstanceHmacKeyField" style="display: none;">
-          <label>HMAC Key</label>
-          <input type="password" name="hmac_key" placeholder="Enter HMAC key (minimum 32 characters)">
-          <small>Minimum 32 characters for security. Keep this key secret!</small>
-          <div class="ui buttons" style="margin-top: 10px;">
-            <button type="button" class="ui primary button" id="generateHmacKeyInstance">
-              <i class="random icon"></i> Generate Random Key
-            </button>
-            <button type="button" class="ui black button" id="showHmacKeyInstance">
-              <i class="eye icon"></i> Show Key
-            </button>
-            <button type="button" class="ui black button" id="hideHmacKeyInstance" style="display: none;">
-              <i class="eye slash icon"></i> Hide Key
-            </button>
+          <div class="ui warning message is-hidden" id="addInstanceHmacKeyWarningMessage">
+            <div class="header">Aviso de seguridad importante</div>
+            <p>
+              <strong>La clave HMAC se ocultará después de guardarla.</strong><br>
+              Guarda una copia en un lugar seguro. Si la pierdes, tendrás que generar una nueva.
+            </p>
+          </div>
+          <div class="field is-hidden" id="addInstanceHmacKeyField">
+            <label>Clave HMAC</label>
+            <input type="password" name="hmac_key" placeholder="Ingresa una clave HMAC (mínimo 32 caracteres)">
+            <small class="field-help">Mínimo 32 caracteres. Mantén esta clave en secreto.</small>
+            <div class="ui buttons form-actions-note">
+              <button type="button" class="ui primary button" id="generateHmacKeyInstance">
+                <i class="random icon"></i> Generar clave aleatoria
+              </button>
+              <button type="button" class="ui black button" id="showHmacKeyInstance">
+                <i class="eye icon"></i> Mostrar
+              </button>
+              <button type="button" class="ui black button is-hidden" id="hideHmacKeyInstance">
+                <i class="eye slash icon"></i> Ocultar
+              </button>
+            </div>
           </div>
         </div>
 
@@ -856,9 +901,9 @@
       </form>
     </div>
     <div class="actions">
-      <button class="ui black deny button">Cancel</button>
+      <button class="ui black deny button">Cancelar</button>
       <button type="submit" form="addInstanceForm" class="ui positive right labeled icon button">
-        Submit
+        Guardar
         <i class="checkmark icon"></i>
       </button>
     </div>
@@ -867,74 +912,74 @@
   <!-- Instance Delete Confirmation Modal -->
 
   <div class="ui small modal" id="deleteInstanceModal">
-    <div class="header">Delete Instance</div>
+    <div class="header">Eliminar instancia</div>
     <div class="content">
-      <p>Are you sure you want to delete this instance? This action cannot be undone.</p>
+      <p>¿Seguro que deseas eliminar esta instancia? Esta acción no se puede deshacer.</p>
     </div>
     <div class="actions">
       <div class="ui negative button">No</div>
       <div class="ui positive right labeled icon button" id="confirmDeleteButton">
-        Yes
+        Sí
         <i class="checkmark icon"></i>
       </div>
     </div>
   </div>
 
   <div class="ui small modal" id="preserveDevicesModal">
-    <div class="header">Device ownership is ambiguous</div>
+    <div class="header">Propiedad del dispositivo ambigua</div>
     <div class="content">
-      <p>Several stored WhatsApp devices match this account. We cannot safely determine which device belongs to this instance.</p>
-      <p>You can delete the instance, its message history and its files while preserving all WhatsApp credentials. Devices will remain linked to the phone. This action cannot be undone.</p>
+      <p>Varios dispositivos de WhatsApp guardados coinciden con esta cuenta. No se puede determinar con seguridad cuál pertenece a esta instancia.</p>
+      <p>Puedes eliminar la instancia, su historial y sus archivos conservando las credenciales de WhatsApp. Los dispositivos seguirán vinculados al teléfono. Esta acción no se puede deshacer.</p>
     </div>
     <div class="actions">
-      <div class="ui negative button">Cancel</div>
-      <div class="ui positive button">Delete and preserve devices</div>
+      <div class="ui negative button">Cancelar</div>
+      <div class="ui positive button">Eliminar y conservar dispositivos</div>
     </div>
   </div>
 
   <!-- Proxy Pool Modals -->
   <div class="ui small modal" id="modalProxyPoolEntry"><i class="close icon"></i>
-    <div class="header" id="proxyPoolModalTitle">Add Proxy</div>
+    <div class="header" id="proxyPoolModalTitle">Agregar proxy</div>
     <div class="content">
       <div class="ui negative message hidden" id="proxyPoolFormError"></div>
       <form class="ui form" id="proxyPoolForm" onsubmit="return false;">
         <div class="field">
-          <label>Label</label>
-          <input type="text" id="proxyPoolLabel" placeholder="residential-1">
+          <label>Etiqueta</label>
+          <input type="text" id="proxyPoolLabel" placeholder="residencial-1">
         </div>
         <div class="required field">
-          <label>Proxy URL</label>
-          <input type="text" id="proxyPoolUrl" placeholder="socks5://user:pass@203.0.113.10:1080 or http://203.0.113.10:3128">
-          <small id="proxyPoolUrlHelp">Only http:// and socks5:// proxies are supported.</small>
+          <label>URL del proxy</label>
+          <input type="text" id="proxyPoolUrl" placeholder="socks5://usuario:clave@203.0.113.10:1080 o http://203.0.113.10:3128">
+          <small id="proxyPoolUrlHelp" class="field-help">Solo se admiten proxies http:// y socks5://.</small>
         </div>
         <div class="required field">
-          <label>Max devices</label>
+          <label>Máximo de dispositivos</label>
           <input type="number" id="proxyPoolMaxDevices" min="1" value="1">
-          <small>How many instances may be assigned to this proxy.</small>
+          <small class="field-help">Cantidad de instancias que se pueden asignar a este proxy.</small>
         </div>
         <div class="field">
           <div class="ui toggle checkbox" id="proxyPoolEnabledToggle">
             <input type="checkbox" id="proxyPoolEnabled" checked>
-            <label>Enabled</label>
+            <label>Activo</label>
           </div>
-          <small>Disabled proxies keep their current instances but receive no new ones.</small>
+          <small class="field-help">Los proxies desactivados conservan sus instancias actuales, pero no reciben nuevas.</small>
         </div>
       </form>
     </div>
     <div class="actions">
-      <div class="ui cancel button secondary">Cancel</div>
-      <div class="ui positive right labeled icon button">Save<i class="checkmark icon"></i></div>
+      <div class="ui cancel button secondary">Cancelar</div>
+      <div class="ui positive right labeled icon button">Guardar<i class="checkmark icon"></i></div>
     </div>
   </div>
 
   <div class="ui small modal" id="modalDeleteProxyPoolEntry">
-    <div class="header">Delete Proxy</div>
+    <div class="header">Eliminar proxy</div>
     <div class="content">
-      <p>Are you sure you want to remove <b id="deleteProxyPoolLabel"></b> from the pool?</p>
+      <p>¿Seguro que deseas quitar <b id="deleteProxyPoolLabel"></b> del pool?</p>
     </div>
     <div class="actions">
       <div class="ui negative button">No</div>
-      <div class="ui positive right labeled icon button">Yes<i class="checkmark icon"></i></div>
+      <div class="ui positive right labeled icon button">Sí<i class="checkmark icon"></i></div>
     </div>
   </div>
 
@@ -947,7 +992,7 @@
       <div class="ui form">
         <div class="field"><label for="userinfoinput">Phone or account JID</label><input id="userinfoinput" type="text" placeholder="5491112345678 or account@lid"></div>
         <button type="button" class="ui teal button" id="getBusinessProfile">Get Business Profile</button>
-        <div class="ui message hidden" id="businessProfileContainer" role="status" aria-live="polite" style="overflow-wrap:anywhere"></div>
+        <div class="ui message hidden" id="businessProfileContainer" role="status" aria-live="polite"></div>
       </div>
     </div>
     <div class="actions">

@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const loginTokenInput = document.getElementById('loginToken');
   const regularLoginBtn = document.getElementById('regularLoginBtn');
   const adminLoginBtn = document.getElementById('loginAsAdminBtn');
+  const adminLoginCheck = document.getElementById('adminLoginCheck');
  
   hideWidgets();
 
@@ -69,11 +70,11 @@ document.addEventListener('DOMContentLoaded', function() {
     onChange: function() {
       const enabled = $('input[name="proxy_enabled"]').is(':checked');
       if (enabled) {
-        $('#addInstanceProxyUrlField').show();
-        $('#addInstanceProxyWebhookUseProxyField').show();
+        $('#addInstanceProxyUrlField').removeClass('is-hidden');
+        $('#addInstanceProxyWebhookUseProxyField').removeClass('is-hidden');
       } else {
-        $('#addInstanceProxyUrlField').hide();
-        $('#addInstanceProxyWebhookUseProxyField').hide();
+        $('#addInstanceProxyUrlField').addClass('is-hidden');
+        $('#addInstanceProxyWebhookUseProxyField').addClass('is-hidden');
         $('input[name="proxy_url"]').val('');
       }
     }
@@ -85,9 +86,9 @@ document.addEventListener('DOMContentLoaded', function() {
     onChange: function() {
       const enabled = $('input[name="s3_enabled"]').is(':checked');
       if (enabled) {
-        $('#addInstanceS3Fields').show();
+        $('#addInstanceS3Fields').removeClass('is-hidden');
       } else {
-        $('#addInstanceS3Fields').hide();
+        $('#addInstanceS3Fields').addClass('is-hidden');
         // Clear S3 fields when disabled
         $('input[name="s3_endpoint"]').val('');
         $('input[name="s3_access_key"]').val('');
@@ -118,32 +119,13 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-  // Handle admin login button click
-  adminLoginBtn.addEventListener('click', function() {
-    isAdminLogin = true;
-    loginForm.classList.add('loading');
-    
-    // Change button appearance to show admin mode
-    adminLoginBtn.classList.add('teal');
-    adminLoginBtn.innerHTML = '<i class="shield alternate icon"></i> Admin Mode';
-    $('#loginToken').val('').focus();
-    
-    // Show admin-specific instructions
-    $('.ui.info.message').html(`
-        <div class="header mb-4">
-            <i class="user shield icon"></i>
-            Admin Login
-        </div>
-        <p>Please enter your admin credentials:</p>
-        <ul>
-            <li>Use your admin token in the field above</li>
-        </ul>
-    `);
-    
-    // Focus on token input
-    loginTokenInput.focus();
-    loginForm.classList.remove('loading');
-  });
+  // Handle admin login button click (legacy)
+  if (adminLoginBtn) {
+    adminLoginBtn.addEventListener('click', function() {
+      isAdminLogin = true;
+      loginTokenInput.focus();
+    });
+  }
 
   // Handle form submission
   loginForm.addEventListener('submit', function(e) {
@@ -152,12 +134,14 @@ document.addEventListener('DOMContentLoaded', function() {
     const token = loginTokenInput.value.trim();
     
     if (!token) {
-        showError('Please enter your access token');
+        showError('Ingresa tu token de acceso');
         $('#loginToken').focus();
         return;
     }
     
     loginForm.classList.add('loading');
+    const adminMode = adminLoginCheck ? adminLoginCheck.checked : isAdminLogin;
+    isAdminLogin = !!adminMode;
      
     setTimeout(() => {
         if (isAdminLogin) {
@@ -167,7 +151,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         loginForm.classList.remove('loading');
-    }, 1000);
+    }, 600);
   });
 
   $('#menulogout').on('click',function(e) {
@@ -370,6 +354,19 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('deleteHmacConfig').addEventListener('click', function() {
     deleteHmacConfig();
   });
+
+  // Generate instance token
+  const generateTokenBtn = document.getElementById('generateTokenBtn');
+  if (generateTokenBtn) {
+    generateTokenBtn.addEventListener('click', function() {
+      const input = document.getElementById('instanceTokenInput');
+      if (!input) return;
+      const token = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '').slice(0, 8)
+        : Math.random().toString(36).slice(2) + Date.now().toString(36) + Math.random().toString(36).slice(2);
+      input.value = token;
+    });
+  }
 
   // HMAC Instance Generate Key
   document.getElementById('generateHmacKeyInstance').addEventListener('click', function() {
@@ -828,7 +825,45 @@ function showDeleteSuccess(preserveDevices = false) {
   });
 }
 
+
+async function copyTextValue(value) {
+  if (!value) return false;
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch (err) {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = value;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+async function copyInstanceField(elementId, btn) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  const ok = await copyTextValue(el.textContent || '');
+  if (btn) {
+    const original = btn.innerHTML;
+    btn.innerHTML = ok ? '<i class="check icon"></i> Copiado' : '<i class="times icon"></i> Error';
+    setTimeout(() => { btn.innerHTML = original; }, 1500);
+  }
+  if (ok) {
+    showSuccess('Copiado al portapapeles.');
+  } else {
+    showError('No se pudo copiar.');
+  }
+}
 function openDashboard(id,token) {
+  // Temporalmente oculto: quitar este return para habilitar el detalle de instancia.
+  return;
   setLocalStorageItem('currentInstance', id, 6);
   setLocalStorageItem('token', token, 6);
   $(`#instance-card-${id}`).removeClass('hidden');
@@ -1441,7 +1476,7 @@ function populateInstances(instances) {
   const currentInstance = getLocalStorageItem('currentInstance');
 
   if(instances.length==0) {
-    const nodatarow = '<tr><td style="text-align:center;" colspan=6>No instances found</td></tr>'
+    const nodatarow = '<tr><td class="table-empty-cell" colspan="6">No se encontraron instancias</td></tr>'
     tableBody.append(nodatarow);
   }
   instances.forEach((instance, idx) => {
@@ -1454,7 +1489,7 @@ function populateInstances(instances) {
         <td><i class="${instance.loggedIn ? 'check green' : 'times red'} icon"></i> <span class="status ${instance.loggedIn}">${instance.loggedIn ? 'Sí' : 'No'}</span></td>
         <td>${instanceProxyLabel(instance)}</td>
         <td>
-          <button class="ui primary button dashboard-button" onclick="openDashboard('${instance.id}', '${instance.token}')">
+          <button class="ui primary button dashboard-button is-hidden" onclick="openDashboard('${instance.id}', '${instance.token}')">
             <i class="external alternate icon"></i> Abrir
           </button>
           <button class="ui negative button dashboard-button" onclick="deleteInstance('${instance.id}')">
@@ -1466,22 +1501,24 @@ function populateInstances(instances) {
   tableBody.append(row);
 
   const infoItem = (label, value, full = false) => `
-                          <div class="${full ? 'sixteen wide' : 'eight wide'} column" style="padding-top:0.5rem;padding-bottom:0.5rem;">
-                              <div style="background:#f8fafc;border:1px solid #e8edf2;border-radius:10px;padding:12px 14px;height:100%;">
-                                  <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#6b7280;margin-bottom:6px;">${label}</div>
-                                  <div style="font-size:0.96rem;color:#1f2937;word-break:break-word;line-height:1.4;">${value}</div>
-                              </div>
+                          <div class="instance-info-item ${full ? 'full' : ''}">
+                              <div class="instance-info-label">${label}</div>
+                              <div class="instance-info-value">${value}</div>
                           </div>`;
-  const statusPill = (ok, yes, no) => `<span class="ui ${ok ? 'green' : 'grey'} tiny basic label" style="margin:0;">${ok ? yes : no}</span>`;
+  const sectionTitle = (title) => `
+                          <div class="instance-info-section">
+                              <span>${title}</span>
+                          </div>`;
+  const statusPill = (ok, yes, no) => `<span class="ui ${ok ? 'green' : 'grey'} tiny basic label instance-status-label">${ok ? yes : no}</span>`;
   const card = `
       <div class="ui fluid card hidden no-hover" id="instance-card-${instance.id}">
           <div class="content">
               <div class="ui ${instance.loggedIn ? 'one' : 'two'} column stackable grid">
                   <!-- Left Column - Instance Info -->
                   <div class="column">
-                      <div class="header" style="font-size: 1.35em; margin-bottom: 0.75rem;">
+                      <div class="header">
                           ${instance.name}
-                          <div class="ui labels" style="margin-top: 0.6em;">
+                          <div class="ui labels">
                               <div class="ui ${instance.connected ? 'green' : 'red'} horizontal label">
                                   <i class="${instance.connected ? 'check' : 'times'} icon"></i>
                                   ${instance.connected ? 'Conectado' : 'Desconectado'}
@@ -1493,21 +1530,28 @@ function populateInstances(instances) {
                           </div>
                       </div>
 
-                      <div style="margin-bottom: 1rem; color:#6b7280; font-size:0.92rem;">
-                          <strong>ID de instancia:</strong> <span style="font-family:monospace;">${instance.id}</span>
+                      <div class="instance-meta">
+                          <strong>ID de instancia:</strong> <span class="instance-meta-id">${instance.id}</span>
                       </div>
 
-                      <div class="ui stackable two column grid" style="margin:0 -0.5rem;">
-                          ${infoItem('Token', `<span style="font-family:monospace;">${instance.token || 'No disponible'}</span>`, true)}
-                          ${infoItem('JID', `<span style="font-family:monospace;">${instance.jid || 'No disponible'}</span>`)}
+                      <div class="instance-info-grid">
+                          ${sectionTitle('Conexión')}
+                          ${infoItem('Token', `<div class="token-row"><span class="instance-meta-id" id="instance-token-${instance.id}">${instance.token || 'No disponible'}</span>${instance.token ? `<button type="button" class="ui mini basic button copy-token-btn" onclick="copyInstanceField('instance-token-${instance.id}', this)"><i class="copy icon"></i> Copiar</button>` : ''}</div>`, true)}
+                          ${infoItem('JID', `<span class="instance-meta-id">${instance.jid || 'No disponible'}</span>`)}
                           ${infoItem('Historial de mensajes', `${instance.history || 0} mensajes por chat`)}
-                          ${infoItem('Webhook', instance.webhook || 'No configurado', true)}
+
+                          ${sectionTitle('Webhook')}
+                          ${infoItem('URL del webhook', instance.webhook || 'No configurado', true)}
                           ${infoItem('HMAC', statusPill(!!instance.hmac_configured, 'Configurado', 'No configurado'))}
                           ${infoItem('Eventos suscritos', instance.events || 'No configurado')}
+
+                          ${sectionTitle('Proxy')}
                           ${infoItem('Proxy', statusPill(!!instance.proxy_config.enabled, 'Activado', 'Desactivado'))}
                           ${infoItem('URL del proxy', instance.proxy_config.proxy_url || 'No configurado')}
-                          ${instance.proxy_pool_id ? infoItem('Pool de proxy', `${instanceProxyLabel(instance)} ${getLocalStorageItem('isAdmin') && !instance.connected ? `<button class="ui mini orange button" style="margin-left:8px;" onclick="releaseProxyPool('${instance.id}')" title="Liberar este espacio del pool; se asignará otro proxy del pool en la próxima conexión">Liberar</button>` : ''}`) : ''}
-                          ${infoItem('Proxy para webhook', instance.proxy_config.webhook_use_proxy === false ? 'Omitir proxy' : 'Usar proxy')}
+                          ${instance.proxy_pool_id ? infoItem('Pool de proxy', `${instanceProxyLabel(instance)} ${getLocalStorageItem('isAdmin') && !instance.connected ? `<button class="ui mini orange button instance-release-btn" onclick="releaseProxyPool('${instance.id}')" title="Liberar este espacio del pool; se asignará otro proxy del pool en la próxima conexión">Liberar</button>` : ''}`, true) : ''}
+                          ${infoItem('Proxy para webhook', instance.proxy_config.webhook_use_proxy === false ? 'Omitir proxy' : 'Usar proxy', !instance.proxy_pool_id)}
+
+                          ${sectionTitle('Almacenamiento S3')}
                           ${infoItem('S3', statusPill(!!instance.s3_config.enabled, 'Activado', 'Desactivado'))}
                           ${infoItem('Endpoint de S3', instance.s3_config.endpoint || 'No configurado')}
                       </div>
@@ -1515,13 +1559,13 @@ function populateInstances(instances) {
                   
                   <!-- Right Column - QR Code / Passkey (only shown if not logged in) -->
                   ${!instance.loggedIn ? `
-                  <div class="column" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                  <div class="column qr-column">
                       ${instance.passkeyPending && instance.publicKey ? `
                       <!-- Passkey Mode -->
-                      <div class="ui segment" style="width: 100%; max-width: 300px; text-align: center;">
-                        <i class="key icon" style="font-size: 3em; color: #f2711c;"></i>
+                      <div class="ui segment passkey-box">
+                        <i class="key icon passkey-icon"></i>
                         <h4 class="ui header">Se requiere passkey</h4>
-                        <p style="font-size: 12px; color: #666;">
+                        <p class="passkey-note">
                           WhatsApp solicitó verificación con passkey.
                         </p>
                         <button class="ui orange button passkey-setup-btn" data-passkey-index="${idx}">
@@ -1530,24 +1574,22 @@ function populateInstances(instances) {
                       </div>
                       ` : `
                       <!-- QR Code Mode -->
-                      <div class="ui segment" style="width: 100%; max-width: 200px; height: 200px; display: flex; justify-content: center; align-items: center;">
+                      <div class="ui segment qr-box">
                         ${instance.qrcode ? 
-                          `<img src="${instance.qrcode}" style="max-height: 100%; max-width: 100%;">
+                          `<img src="${instance.qrcode}" alt="Código QR de conexión">
                       </div>
                       <div>
                         Abre WhatsApp en tu teléfono y toca<br/><i class="ellipsis vertical icon"></i>&gt; Dispositivos vinculados &gt; Vincular dispositivo.
                           ` : 
-                                `<div class="ui icon header" style="text-align: center;">
-                                    <i class="qrcode icon" style="font-size: 3em;"></i>
+                                `<div class="ui icon header">
+                                    <i class="qrcode icon qr-placeholder-icon"></i>
                                     <div class="sub header">El código QR aparecerá aquí</div>
                                 </div>`
                            }
                       </div>
                       `}
                     </div>
-                    ` : `
-                    <!--one column when no qr to display-->
-                    `}
+                    ` : ``}
                 </div>
             </div>
             
@@ -2205,12 +2247,12 @@ function toggleHmacKeyVisibility() {
   
   if (input.attr('type') === 'password') {
     input.attr('type', 'text');
-    showBtn.hide();
-    hideBtn.show();
+    showBtn.addClass('is-hidden');
+    hideBtn.removeClass('is-hidden');
   } else {
     input.attr('type', 'password');
-    showBtn.show();
-    hideBtn.hide();
+    showBtn.removeClass('is-hidden');
+    hideBtn.addClass('is-hidden');
   }
 }
 
@@ -2231,12 +2273,12 @@ function toggleHmacKeyVisibilityInstance() {
   
   if (input.attr('type') === 'password') {
     input.attr('type', 'text');
-    showBtn.hide();
-    hideBtn.show();
+    showBtn.addClass('is-hidden');
+    hideBtn.removeClass('is-hidden');
   } else {
     input.attr('type', 'password');
-    showBtn.show();
-    hideBtn.hide();
+    showBtn.removeClass('is-hidden');
+    hideBtn.addClass('is-hidden');
   }
 }
 
