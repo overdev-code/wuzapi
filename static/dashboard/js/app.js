@@ -866,8 +866,6 @@ async function copyInstanceField(elementId, btn) {
   }
 }
 function openDashboard(id,token) {
-  // Temporalmente oculto: quitar este return para habilitar el detalle de instancia.
-  return;
   setLocalStorageItem('currentInstance', id, 6);
   setLocalStorageItem('token', token, 6);
   $(`#instance-card-${id}`).removeClass('hidden');
@@ -1495,12 +1493,19 @@ function populateInstances(instances) {
         </div>
         <div class="instance-list-meta">
           <div class="instance-list-meta-item">
+            <span class="instance-list-meta-label">Token</span>
+            <div class="token-row">
+              <span class="instance-list-meta-value instance-meta-id" id="list-token-${instance.id}">${instance.token || 'No disponible'}</span>
+              ${instance.token ? `<button type="button" class="ui mini basic button copy-token-btn" onclick="copyInstanceField('list-token-${instance.id}', this)"><i class="copy icon"></i> Copiar</button>` : ''}
+            </div>
+          </div>
+          <div class="instance-list-meta-item">
             <span class="instance-list-meta-label">Proxy</span>
             <span class="instance-list-meta-value">${instanceProxyLabel(instance)}</span>
           </div>
         </div>
         <div class="instance-list-actions">
-          <button class="ui primary button dashboard-button is-hidden" onclick="openDashboard('${instance.id}', '${instance.token}')">
+          <button class="ui primary button dashboard-button" onclick="openDashboard('${instance.id}', '${instance.token}')">
             <i class="external alternate icon"></i> Abrir
           </button>
           <button class="ui negative button dashboard-button" onclick="deleteInstance('${instance.id}')">
