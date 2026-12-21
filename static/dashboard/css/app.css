@@ -1546,3 +1546,93 @@ a#menulogout, a:visited#menulogout {
 .widget-clickable {
   cursor: pointer;
 }
+
+#mainDashboard .widget.is-hidden,
+#mainDashboard .is-hidden > .widget {
+  display: none !important;
+}
+
+#addInstanceModal.ui.modal {
+  width: 720px !important;
+  max-width: calc(100vw - 32px) !important;
+}
+
+@media (max-width: 900px) {
+  #addInstanceModal.ui.modal {
+    width: calc(100vw - 24px) !important;
+  }
+}
+
+/* Guía rápida para enviar mensajes */
+.guide-column {
+  display: flex !important;
+  align-items: flex-start;
+}
+
+.send-message-guide {
+  width: 100%;
+  margin: 0 !important;
+  background: #f8fafc !important;
+  border: 1px solid #e8edf2;
+  border-radius: 12px;
+  padding: 18px !important;
+}
+
+.guide-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #008069;
+}
+
+.guide-note {
+  margin: 0 0 12px !important;
+  font-size: 0.88rem;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+.guide-code {
+  margin: 0 0 12px !important;
+  padding: 12px !important;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.guide-code code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+}
+
+.guide-copy-btn.ui.button {
+  margin: 0 !important;
+  background: #eef7f5 !important;
+  color: #008069 !important;
+  border: 1px solid #b9deda !important;
+  box-shadow: none !important;
+}
+
+.guide-copy-btn.ui.button:hover {
+  background: #e0f2ef !important;
+}
+
+.send-message-guide .passkey-setup-btn.ui.button {
+  margin-top: 12px !important;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .guide-column {
+    margin-top: 16px;
+  }
+}

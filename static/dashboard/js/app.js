@@ -182,12 +182,12 @@ document.addEventListener('DOMContentLoaded', function() {
       const data = await pairPhone(phone);
       document.getElementById('pairHelp').classList.add('hidden');
       if (data.success && data.data && data.data.LinkingCode) {
-        document.getElementById('pairInfo').textContent = `Your link code is: ${data.data.LinkingCode}`;
+        document.getElementById('pairInfo').textContent = `Tu código de vinculación es: ${data.data.LinkingCode}`;
       } else {
-        document.getElementById('pairInfo').textContent = `Problem getting pairing code: ${data.error || 'unknown error'}`;
+        document.getElementById('pairInfo').textContent = `Problema al obtener el código de vinculación: ${data.error || 'error desconocido'}`;
       }
     } catch (error) {
-      document.getElementById('pairInfo').textContent = "Problem getting pairing code: request failed";
+      document.getElementById('pairInfo').textContent = "Problema al obtener el código de vinculación: la solicitud falló";
       console.error('Pairing error:', error);
     } finally {
       input.disabled = false;
@@ -243,10 +243,10 @@ document.addEventListener('DOMContentLoaded', function() {
       button.classList.add('disabled', 'loading');
       sendTextMessage().then(result => {
         container.textContent = result.success === true
-          ? `Message sent successfully. Id: ${result.data.Id}`
-          : `Problem sending message: ${result.error || 'Unknown error'}`;
+          ? `Mensaje enviado correctamente. ID: ${result.data.Id}`
+          : `Problem sending message: ${result.error || 'Error desconocido'}`;
       }).catch(error => {
-        container.textContent = `Problem sending message: ${error.message}`;
+        container.textContent = `Problema al enviar el mensaje: ${error.message}`;
       }).finally(() => {
         sending = false;
         button.classList.remove('disabled', 'loading');
@@ -264,9 +264,9 @@ document.addEventListener('DOMContentLoaded', function() {
         console.log(result);
         document.getElementById("deleteMessageContainer").classList.remove('hidden');
         if(result.success===true) {
-           document.getElementById('deleteMessageContainer').innerHTML=`Message deleted successfully.`
+           document.getElementById('deleteMessageContainer').innerHTML=`Mensaje eliminado correctamente.`
         } else {
-           document.getElementById('deleteMessageContainer').innerHTML=`Problem deleting message: ${result.error}`
+           document.getElementById('deleteMessageContainer').innerHTML=`Problema al eliminar el mensaje: ${result.error}`
         }
       });
       return false;
@@ -399,21 +399,21 @@ document.addEventListener('DOMContentLoaded', function() {
         identifier: 'name',
         rules: [{
           type: 'empty',
-          prompt: 'Please enter a name for the instance'
+          prompt: 'Ingresa un nombre para la instancia'
         }]
       },
       token: {
         identifier: 'token',
         rules: [{
           type: 'empty',
-          prompt: 'Please enter an authentication token for the instance'
+          prompt: 'Ingresa un token de autenticación para la instancia'
         }]
       },
       events: {
         identifier: 'events',
         rules: [{
           type: 'empty',
-          prompt: 'Please select at least one event'
+          prompt: 'Selecciona al menos un evento'
         }]
       },
       history: {
@@ -421,7 +421,7 @@ document.addEventListener('DOMContentLoaded', function() {
         optional: true,
         rules: [{
           type: 'integer[0..]',
-          prompt: 'History must be a non-negative integer'
+          prompt: 'El historial debe ser un entero no negativo'
         }]
       },
       days_to_sync_history: {
@@ -429,7 +429,7 @@ document.addEventListener('DOMContentLoaded', function() {
         optional: true,
         rules: [{
           type: 'integer[0..365]',
-          prompt: 'History sync days must be an integer between 0 and 365'
+          prompt: 'Los días de sincronización deben ser un entero entre 0 y 365'
         }]
       },
       proxy_url: {
@@ -437,7 +437,7 @@ document.addEventListener('DOMContentLoaded', function() {
         optional: true,
         rules: [{
           type: 'regExp[^(https?|socks5)://.*]',
-          prompt: 'Proxy URL must start with http://, https://, or socks5://'
+          prompt: 'La URL del proxy debe empezar con http://, https:// o socks5://'
         }]
       },
       s3_endpoint: {
@@ -445,7 +445,7 @@ document.addEventListener('DOMContentLoaded', function() {
         optional: true,
         rules: [{
           type: 'url',
-          prompt: 'Please enter a valid S3 endpoint URL'
+          prompt: 'Ingresa una URL de endpoint S3 válida'
         }]
       },
       s3_bucket: {
@@ -453,7 +453,7 @@ document.addEventListener('DOMContentLoaded', function() {
         optional: true,
         rules: [{
           type: 'regExp[^[a-z0-9][a-z0-9.-]*[a-z0-9]$]',
-          prompt: 'Please enter a valid S3 bucket name'
+          prompt: 'Ingresa un nombre de bucket válido'
         }]
       }
     },
@@ -466,45 +466,45 @@ document.addEventListener('DOMContentLoaded', function() {
       const hmacEnabled = fields.hmac_enabled === 'on' || fields.hmac_enabled === true;
 
       if (proxyEnabled && !fields.proxy_url) {
-        showError('Proxy URL is required when proxy is enabled');
+        showError('La URL del proxy es obligatoria cuando el proxy está activado');
         return false;
       }
 
       if (s3Enabled) {
         if (!fields.s3_bucket) {
-          showError('S3 bucket name is required when S3 is enabled');
+          showError('El nombre del bucket es obligatorio cuando S3 está activado');
           return false;
         }
         if (!fields.s3_access_key) {
-          showError('S3 access key is required when S3 is enabled');
+          showError('La clave de acceso S3 es obligatoria cuando S3 está activado');
           return false;
         }
         if (!fields.s3_secret_key) {
-          showError('S3 secret key is required when S3 is enabled');
+          showError('La clave secreta S3 es obligatoria cuando S3 está activado');
           return false;
         }
       }
 
       if (hmacEnabled && !fields.hmac_key) {
-        showError('HMAC key is required when HMAC is enabled');
+        showError('La clave HMAC es obligatoria cuando HMAC está activado');
         return false;
       }
 
       if (hmacEnabled && fields.hmac_key && fields.hmac_key.length < 32) {
-        showError('HMAC key must be at least 32 characters long');
+        showError('La clave HMAC debe tener al menos 32 caracteres');
         return false;
       }
 
       addInstance(fields).then((result) => {
         if (result.success) {
-          showSuccess('Instance created successfully');
+          showSuccess('Instancia creada correctamente');
           // Refresh the instances list
           updateAdmin();
         } else {
-          showError('Failed to create instance: ' + (result.error || 'Unknown error'));
+          showError('No se pudo crear la instancia: ' + (result.error || 'Error desconocido'));
         }
       }).catch((error) => {
-        showError('Error creating instance: ' + error.message);
+        showError('Error al crear la instancia: ' + error.message);
       });
 
       $('#addInstanceModal').modal('hide');
@@ -527,7 +527,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 async function addInstance(data) {
-  console.log("Add Instance...");
+  console.log("Agregar instancia...");
   const admintoken = getLocalStorageItem('admintoken');
   const myHeaders = new Headers();
   myHeaders.append('authorization', admintoken);
@@ -597,9 +597,9 @@ function webhookModal() {
       $('#modalSetWebhook').modal({onApprove: function() {
         setWebhook().then((result)=>{
           if(result.success===true) {
-             $.toast({ class: 'success', message: `Webhook set successfully !`});
+             $.toast({ class: 'success', message: `Webhook configurado correctamente`});
           } else {
-             $.toast({ class: 'error', message: `Problem setting webhook: ${result.error}`});
+             $.toast({ class: 'error', message: `Problema al configurar el webhook: ${result.error}`});
           }
         });
         return true;
@@ -626,7 +626,7 @@ function modalPairPhone() {
 }
 
 function handleRegularLogin(token,notifications=false) {
-  console.log('Regular login with token:', token);
+  console.log('Ingreso normal con token:', token);
   setLocalStorageItem('token', token, 6);
   removeLocalStorageItem('isAdmin');
   $('.adminlogin').hide();
@@ -650,7 +650,7 @@ function handleRegularLogin(token,notifications=false) {
       updateUser();
     } else {
       removeLocalStorageItem('token');
-      showError("Invalid credentials");
+      showError("Credenciales inválidas");
       $('#loginToken').focus();
     }
   });
@@ -696,7 +696,7 @@ function updateAdmin() {
 }
 
 function handleAdminLogin(token,notifications=false) {
-  console.log('Admin login with token:', token);
+  console.log('Acceso de administrador con token:', token);
   setLocalStorageItem('admintoken', token, 6);
   setLocalStorageItem('isAdmin', true, 6);
   const currentInstance = getLocalStorageItem("currentInstance");
@@ -802,10 +802,10 @@ async function performDelete(id, preserveDevices = false) {
     } else if (!preserveDevices && response.status === 409 && data.error_code === 'ambiguous_device_ownership') {
       offerRecovery = true;
     } else {
-      showError(data.error || 'Error deleting instance');
+      showError(data.error || 'Error al eliminar la instancia');
     }
   } catch (error) {
-    showError('Could not delete instance. Check your connection and try again.');
+    showError('No se pudo eliminar la instancia. Revisa tu conexión e inténtalo de nuevo.');
   } finally {
     deletionInProgress = false;
     buttons.removeClass('disabled');
@@ -823,7 +823,7 @@ async function performDelete(id, preserveDevices = false) {
 function showDeleteSuccess(preserveDevices = false) {
   $('body').toast({
     class: 'success',
-    message: preserveDevices ? 'Instance deleted; WhatsApp credentials preserved' : 'Instance deleted successfully',
+    message: preserveDevices ? 'Instancia eliminada; credenciales de WhatsApp conservadas' : 'Instancia eliminada correctamente',
     position: 'top right',
     showProgress: 'bottom'
   });
@@ -865,6 +865,19 @@ async function copyInstanceField(elementId, btn) {
     showError('No se pudo copiar.');
   }
 }
+
+async function copySendMessageCode(btn) {
+  const code = btn.closest('.send-message-guide')?.querySelector('code')?.textContent || '';
+  const ok = await copyTextValue(code);
+  const original = btn.innerHTML;
+  btn.innerHTML = ok ? '<i class="check icon"></i> Copiado' : '<i class="times icon"></i> Error';
+  setTimeout(() => { btn.innerHTML = original; }, 1500);
+  if (ok) {
+    showSuccess('Código copiado al portapapeles.');
+  } else {
+    showError('No se pudo copiar el código.');
+  }
+}
 function openDashboard(id,token) {
   setLocalStorageItem('currentInstance', id, 6);
   setLocalStorageItem('token', token, 6);
@@ -901,9 +914,9 @@ async function sendTextMessage() {
   const phone = document.getElementById('messagesendphone').value.trim();
   const body = document.getElementById('messagesendtext').value;
   const mentionAll = document.getElementById('messageMentionAll').checked;
-  if (!phone || !body.trim()) throw new Error('Enter a recipient and message.');
+  if (!phone || !body.trim()) throw new Error('Ingresa un destinatario y un mensaje.');
   if (mentionAll && !/^\d+(?:-\d+)?@g\.us$/.test(phone)) {
-    throw new Error('Mention-all requires a group JID ending in @g.us.');
+    throw new Error('Mencionar a todos requiere un JID de grupo que termine en @g.us.');
   }
   const response = await fetch(baseUrl + '/chat/send/text', {
     method: 'POST',
@@ -959,12 +972,12 @@ function doUserAvatar() {
       document.getElementById("userAvatarContainer").classList.remove('hidden');
       if (data.success && data.data && data.data.url) {
         const userAvatarDiv = document.getElementById('userAvatarContainer');
-        userAvatarDiv.innerHTML=`<img src="${data.data.url}" alt="Profile Picture" class="user-avatar">`;
+        userAvatarDiv.innerHTML=`<img src="${data.data.url}" alt="Foto de perfil" class="user-avatar">`;
       } else {
-          document.getElementById('userAvatarContainer').innerHTML = 'No user avatar found';
+          document.getElementById('userAvatarContainer').innerHTML = 'No se encontró avatar de usuario';
       }
     }).catch(error => {
-      document.getElementById('userAvatarContainer').innerHTML = 'Error fetching user avatar';
+      document.getElementById('userAvatarContainer').innerHTML = 'Error al consultar el avatar';
       console.error('Error:', error);
     });
   }
@@ -988,8 +1001,8 @@ function doUserInfo() {
               userElement.className = 'user-entry';
               
               const phoneNumber = userJid.split('@')[0];
-              userElement.innerHTML += `<strong>Phone: ${phoneNumber}</strong><br>`;
-              userElement.innerHTML += `Status: ${userData.Status || 'Not available'}<br>`;
+              userElement.innerHTML += `<strong>Teléfono: ${phoneNumber}</strong><br>`;
+              userElement.innerHTML += `Status: ${userData.Status || 'No disponible'}<br>`;
               userElement.innerHTML += `Verified Name: ${userData.VerifiedName || 'Not verified'}<br>`;
               if (userData.Devices && userData.Devices.length > 0) {
                   userElement.innerHTML += `Devices: ${userData.Devices.length}<br>`;
@@ -997,10 +1010,10 @@ function doUserInfo() {
               userInfoDiv.appendChild(userElement);
           }
       } else {
-          document.getElementById('userInfoContainer').innerHTML = 'No user data found';
+          document.getElementById('userInfoContainer').innerHTML = 'No se encontraron datos del usuario';
       }
     }).catch(error => {
-      document.getElementById('userInfoContainer').innerHTML = 'Error fetching user info';
+      document.getElementById('userInfoContainer').innerHTML = 'Error al consultar la información del usuario';
       console.error('Error:', error);
     });
   }
@@ -1082,7 +1095,7 @@ async function getUsers() {
 }
 
 async function getWebhook(token='') {
-  console.log("Getting webhook...");
+  console.log("Consultando webhook...");
   if(token=='') {
     token = getLocalStorageItem('token');
   }
@@ -1103,7 +1116,7 @@ async function getWebhook(token='') {
 }
 
 async function getContacts() {
-  console.log("Getting contacts...");
+  console.log("Consultando contactos...");
   const token = getLocalStorageItem('token');
   const myHeaders = new Headers();
   myHeaders.append('token', token);
@@ -1120,19 +1133,19 @@ async function getContacts() {
           PushName: contact.PushName || "",
           Phone: phone.split('@')[0] // Remove the @s.whatsapp.net part
       }));
-      downloadJson(transformedContacts, 'contacts.json');
+      downloadJson(transformedContacts, 'contactos.json');
       return transformedContacts;
     } else {
-      throw new Error(`API returned code ${data.code}`);
+      throw new Error(`La API devolvió el código ${data.code}`);
     }
   } catch (error) {
-    console.error("Error fetching contacts:", error);
+    console.error("Error al consultar contactos:", error);
     throw error;
   }
 }
 
 async function userAvatar(phone) {
-  console.log("Requesting user avatar...");
+  console.log("Consultando avatar...");
   const token = getLocalStorageItem('token');
   const myHeaders = new Headers();
   myHeaders.append('token', token);
@@ -1147,7 +1160,7 @@ async function userAvatar(phone) {
 }
 
 async function userInfo(phone) {
-  console.log("Requesting user info...");
+  console.log("Consultando información del usuario...");
   const token = getLocalStorageItem('token');
   const myHeaders = new Headers();
   myHeaders.append('token', token);
@@ -1162,7 +1175,7 @@ async function userInfo(phone) {
 }
 
 async function pairPhone(phone) {
-  console.log("Requesting pairing code...");
+  console.log("Solicitando código de vinculación...");
   const token = getLocalStorageItem('token');
   const myHeaders = new Headers();
   myHeaders.append('token', token);
@@ -1306,7 +1319,7 @@ function formatPasskeyCode(publicKey) {
 function copyPasskeyCode() {
   const code = document.getElementById('passkeyCodeBlock').textContent;
   navigator.clipboard.writeText(code).then(() => {
-    $.toast({ class: 'success', message: 'Code copied to clipboard!' });
+    $.toast({ class: 'success', message: 'Código copiado al portapapeles' });
   }).catch(() => {
     const textarea = document.createElement('textarea');
     textarea.value = code;
@@ -1314,7 +1327,7 @@ function copyPasskeyCode() {
     textarea.select();
     document.execCommand('copy');
     document.body.removeChild(textarea);
-    $.toast({ class: 'success', message: 'Code copied to clipboard!' });
+    $.toast({ class: 'success', message: 'Código copiado al portapapeles' });
   });
 }
 
@@ -1334,7 +1347,7 @@ function showPasskeyModal(publicKey) {
 async function submitPasskeyResponse() {
   const input = document.getElementById('passkeyResponseInput').value.trim();
   if (!input) {
-    $.toast({ class: 'error', message: 'Paste the console result before sending.' });
+    $.toast({ class: 'error', message: 'Pega el resultado de la consola antes de enviar.' });
     return;
   }
 
@@ -1342,7 +1355,7 @@ async function submitPasskeyResponse() {
   try {
     parsed = JSON.parse(input);
   } catch (e) {
-    $.toast({ class: 'error', message: 'Invalid JSON. Check the format and try again.' });
+    $.toast({ class: 'error', message: 'JSON inválido. Revisa el formato e inténtalo de nuevo.' });
     return;
   }
 
@@ -1364,7 +1377,7 @@ async function submitPasskeyResponse() {
     const errorDetail = data.errors?.error || data.error;
 
     if (!res.ok || !data.success) {
-      $.toast({ class: 'error', message: 'Error sending passkey: ' + (errorDetail || 'Unknown error') });
+      $.toast({ class: 'error', message: 'Error al enviar la passkey: ' + (errorDetail || 'Error desconocido') });
       btn.classList.remove('loading');
       return;
     }
@@ -1372,7 +1385,7 @@ async function submitPasskeyResponse() {
     const status = data.data?.status || data.status;
 
     if (status === 'passkey_finished') {
-      $.toast({ class: 'success', message: 'Channel connected successfully!' });
+      $.toast({ class: 'success', message: 'Canal conectado correctamente' });
       $('#modalPasskeyPairing').modal('hide');
       updateInterval = 5000;
       btn.classList.remove('loading');
@@ -1380,7 +1393,7 @@ async function submitPasskeyResponse() {
     }
 
     if (status === 'passkey_response_sent') {
-      $.toast({ class: 'info', message: 'Response sent! Awaiting WhatsApp confirmation...' });
+      $.toast({ class: 'info', message: 'Respuesta enviada. Esperando confirmación de WhatsApp...' });
 
       // Now call passkey-confirm to trigger the pairing code display
       const confirmRes = await fetch(baseUrl + "/session/passkey-confirm", {
@@ -1392,7 +1405,7 @@ async function submitPasskeyResponse() {
       const confirmError = confirmData.errors?.error || confirmData.error;
 
       if (!confirmRes.ok || !confirmData.success) {
-        $.toast({ class: 'error', message: 'Error confirming: ' + (confirmError || 'Unknown') });
+        $.toast({ class: 'error', message: 'Error al confirmar: ' + (confirmError || 'Desconocido') });
         btn.classList.remove('loading');
         return;
       }
@@ -1401,28 +1414,28 @@ async function submitPasskeyResponse() {
 
       if (confirmStatus === 'passkey_finished') {
         // Connected immediately (SkipHandoffUX was true)
-        $.toast({ class: 'success', message: 'Channel connected successfully!' });
+        $.toast({ class: 'success', message: 'Canal conectado correctamente' });
         $('#modalPasskeyPairing').modal('hide');
         updateInterval = 5000;
       } else if (confirmStatus === 'passkey_confirmed') {
         // Confirmation sent — now wait for status to change via polling
-        $.toast({ class: 'success', message: 'Passkey confirmed! Waiting for connection...' });
-        document.getElementById('passkeyCodeBlock').textContent = 'Waiting for connection...';
+        $.toast({ class: 'success', message: 'Passkey confirmada. Esperando conexión...' });
+        document.getElementById('passkeyCodeBlock').textContent = 'Esperando conexión...';
         document.getElementById('passkeyResponseInput').value = '';
-        document.getElementById('passkeyResponseInput').placeholder = 'Waiting for WhatsApp to confirm...';
+        document.getElementById('passkeyResponseInput').placeholder = 'Esperando confirmación de WhatsApp...';
 
         // Start polling — the modal stays open until loggedIn becomes true
         startPasskeyPolling(token);
       } else {
-        $.toast({ class: 'success', message: 'Passkey confirmed. Waiting for connection...' });
+        $.toast({ class: 'success', message: 'Passkey confirmada. Esperando conexión...' });
         $('#modalPasskeyPairing').modal('hide');
       }
     } else {
-      $.toast({ class: 'success', message: 'Passkey response sent.' });
+      $.toast({ class: 'success', message: 'Respuesta de passkey enviada.' });
       $('#modalPasskeyPairing').modal('hide');
     }
   } catch (err) {
-    $.toast({ class: 'error', message: 'Network error: ' + err.message });
+    $.toast({ class: 'error', message: 'Error de red: ' + err.message });
   }
 
   btn.classList.remove('loading');
@@ -1446,7 +1459,7 @@ function startPasskeyPolling(token) {
         if (data.data.loggedIn) {
           // Connected!
           clearPasskeyPolling();
-          $.toast({ class: 'success', message: 'Channel connected successfully!' });
+          $.toast({ class: 'success', message: 'Canal conectado correctamente' });
           $('#modalPasskeyPairing').modal('hide');
           updateInterval = 5000;
         } else if (!data.data.passkeyPending) {
@@ -1465,7 +1478,7 @@ function startPasskeyPolling(token) {
     clearPasskeyPolling();
     const modalVisible = $('#modalPasskeyPairing').modal('is active');
     if (modalVisible) {
-      $.toast({ class: 'warning', message: 'Passkey polling timed out. Check connection status.' });
+      $.toast({ class: 'warning', message: 'Se agotó el tiempo de espera de la passkey. Revisa el estado de conexión.' });
     }
   }, 60000);
 }
@@ -1530,7 +1543,7 @@ function populateInstances(instances) {
   const card = `
       <div class="ui fluid card hidden no-hover" id="instance-card-${instance.id}">
           <div class="content">
-              <div class="ui ${instance.loggedIn ? 'one' : 'two'} column stackable grid">
+              <div class="ui two column stackable grid">
                   <!-- Left Column - Instance Info -->
                   <div class="column">
                       <div class="header">
@@ -1574,39 +1587,25 @@ function populateInstances(instances) {
                       </div>
                   </div>
                   
-                  <!-- Right Column - QR Code / Passkey (only shown if not logged in) -->
-                  ${!instance.loggedIn ? `
-                  <div class="column qr-column">
-                      ${instance.passkeyPending && instance.publicKey ? `
-                      <!-- Passkey Mode -->
-                      <div class="ui segment passkey-box">
-                        <i class="key icon passkey-icon"></i>
-                        <h4 class="ui header">Se requiere passkey</h4>
-                        <p class="passkey-note">
-                          WhatsApp solicitó verificación con passkey.
-                        </p>
-                        <button class="ui orange button passkey-setup-btn" data-passkey-index="${idx}">
-                          <i class="key icon"></i> Configurar passkey
-                        </button>
+                  <!-- Right Column - Guía rápida para enviar mensajes -->
+                  <div class="column guide-column">
+                      <div class="ui segment send-message-guide">
+                          <div class="guide-title"><i class="send icon"></i> Cómo enviar un mensaje</div>
+                          <p class="guide-note">Copia este ejemplo, cambia el token y el número del destinatario.</p>
+                          <pre class="guide-code"><code>curl -X POST ${baseUrl}/chat/send/text \\
+  -H "token: TU_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{"Phone":"51927106331","Body":"Hola desde DriloWap"}'</code></pre>
+                          <button type="button" class="ui mini basic button guide-copy-btn" onclick="copySendMessageCode(this)">
+                            <i class="copy icon"></i> Copiar código
+                          </button>
+                          ${instance.passkeyPending && instance.publicKey ? `
+                          <button type="button" class="ui mini orange button passkey-setup-btn" data-passkey-index="${idx}">
+                            <i class="key icon"></i> Configurar passkey
+                          </button>
+                          ` : ``}
                       </div>
-                      ` : `
-                      <!-- QR Code Mode -->
-                      <div class="ui segment qr-box">
-                        ${instance.qrcode ? 
-                          `<img src="${instance.qrcode}" alt="Código QR de conexión">
-                      </div>
-                      <div>
-                        Abre WhatsApp en tu teléfono y toca<br/><i class="ellipsis vertical icon"></i>&gt; Dispositivos vinculados &gt; Vincular dispositivo.
-                          ` : 
-                                `<div class="ui icon header">
-                                    <i class="qrcode icon qr-placeholder-icon"></i>
-                                    <div class="sub header">El código QR aparecerá aquí</div>
-                                </div>`
-                           }
-                      </div>
-                      `}
-                    </div>
-                    ` : ``}
+                  </div>
                 </div>
             </div>
             
@@ -1707,7 +1706,7 @@ function showAdminUser() {
   indicator.className = 'item admin';
   indicator.innerHTML = `
     <i class="user shield icon"></i>
-    <div class="ui mini label">ADMIN</div>
+    <div class="ui mini label">ADMINISTRADOR</div>
   `;
 }
   
@@ -1718,7 +1717,7 @@ function showRegularUser() {
   indicator.className = 'item user';
   indicator.innerHTML = `
     <i class="user icon"></i>
-    <div class="ui mini label">USER</div>
+    <div class="ui mini label">USUARIO</div>
   `;
 }
 
@@ -1804,7 +1803,7 @@ async function loadS3Config() {
       }
     }
   } catch (error) {
-    console.error('Error loading S3 config:', error);
+    console.error('Error al cargar la configuración S3:', error);
     $('#deleteS3Config').hide();
   }
 }
@@ -1837,15 +1836,15 @@ async function saveS3Config() {
     
     const data = await res.json();
     if (data.success) {
-      showSuccess('S3 configuration saved successfully');
+      showSuccess('Configuración S3 guardada correctamente');
       // Show delete button since we now have a configuration
       $('#deleteS3Config').show();
       $('#modalS3Config').modal('hide');
     } else {
-      showError('Failed to save S3 configuration: ' + (data.error || 'Unknown error'));
+      showError('No se pudo guardar la configuración S3: ' + (data.error || 'Error desconocido'));
     }
   } catch (error) {
-    showError('Error saving S3 configuration');
+    showError('Error al guardar la configuración S3');
     console.error('Error:', error);
   }
 }
@@ -1866,12 +1865,12 @@ async function testS3Connection() {
     
     const data = await res.json();
     if (data.success) {
-      showSuccess('S3 connection test successful!');
+      showSuccess('Prueba de conexión S3 correcta');
     } else {
-      showError('S3 connection test failed: ' + (data.error || 'Unknown error'));
+      showError('La prueba de conexión S3 falló: ' + (data.error || 'Error desconocido'));
     }
   } catch (error) {
-    showError('Error testing S3 connection');
+    showError('Error al probar la conexión S3');
     console.error('Error:', error);
   } finally {
     $('#testS3Connection').removeClass('loading disabled');
@@ -1880,7 +1879,7 @@ async function testS3Connection() {
 
 async function deleteS3Config() {
   // Show confirmation dialog
-  if (!confirm('Are you sure you want to delete the S3 configuration? This action cannot be undone.')) {
+  if (!confirm('¿Seguro que deseas eliminar la configuración S3? Esta acción no se puede deshacer.')) {
     return;
   }
   
@@ -1899,7 +1898,7 @@ async function deleteS3Config() {
     
     const data = await res.json();
     if (data.success) {
-      showSuccess('S3 configuration deleted successfully');
+      showSuccess('Configuración S3 eliminada correctamente');
       
       // Clear all form fields
       $('#s3Endpoint').val('');
@@ -1917,10 +1916,10 @@ async function deleteS3Config() {
       
       $('#modalS3Config').modal('hide');
     } else {
-      showError('Failed to delete S3 configuration: ' + (data.error || 'Unknown error'));
+      showError('No se pudo eliminar la configuración S3: ' + (data.error || 'Error desconocido'));
     }
   } catch (error) {
-    showError('Error deleting S3 configuration');
+    showError('Error al eliminar la configuración S3');
     console.error('Error:', error);
   } finally {
     $('#deleteS3Config').removeClass('loading disabled');
@@ -1952,7 +1951,7 @@ async function loadHistoryConfig() {
       }
     }
   } catch (error) {
-    console.error('Error loading history config:', error);
+    console.error('Error al cargar la configuración del historial:', error);
   }
 }
 
@@ -1966,7 +1965,7 @@ async function saveHistoryConfig() {
   const syncDays = Number($('#historySyncDays').val());
   if (!Number.isInteger(historyConfig) || historyConfig < 0 ||
       !Number.isInteger(syncDays) || syncDays < 0 || syncDays > 365) {
-    showError('History must be a non-negative integer and sync days must be between 0 and 365.');
+    showError('El historial debe ser un entero no negativo y los días de sincronización deben estar entre 0 y 365.');
     return;
   }
   
@@ -1984,13 +1983,13 @@ async function saveHistoryConfig() {
     
     const data = await res.json();
     if (data.success) {
-      showSuccess('History configuration saved. Sync days apply on the next pairing.');
+      showSuccess('Configuración del historial guardada. Los días de sincronización se aplicarán en la próxima vinculación.');
       $('#modalHistoryConfig').modal('hide');
     } else {
-      showError('Failed to save history configuration: ' + (data.error || 'Unknown error'));
+      showError('No se pudo guardar la configuración del historial: ' + (data.error || 'Error desconocido'));
     }
   } catch (error) {
-    showError('Error saving history configuration');
+    showError('Error al guardar la configuración del historial');
     console.error('Error:', error);
   }
 }
@@ -2046,7 +2045,7 @@ async function loadProxyConfig() {
       }
     }
   } catch (error) {
-    console.error('Error loading proxy config:', error);
+    console.error('Error al cargar la configuración del proxy:', error);
   }
 }
 
@@ -2077,13 +2076,13 @@ async function saveProxyConfig() {
       
       const data = await res.json();
       if (data.success) {
-        showSuccess('Proxy disabled successfully');
+        showSuccess('Proxy desactivado correctamente');
         $('#modalProxyConfig').modal('hide');
       } else {
-        showError('Failed to disable proxy: ' + (data.error || 'Unknown error'));
+        showError('No se pudo desactivar el proxy: ' + (data.error || 'Error desconocido'));
       }
     } catch (error) {
-      showError('Error disabling proxy');
+      showError('Error al desactivar el proxy');
       console.error('Error:', error);
     }
     return;
@@ -2091,13 +2090,13 @@ async function saveProxyConfig() {
   
   // If enabled, validate proxy URL
   if (!proxyUrl) {
-    showError('Proxy URL is required when proxy is enabled');
+    showError('La URL del proxy es obligatoria cuando el proxy está activado');
     return;
   }
   
   // Validate proxy URL has correct protocol
   if (!proxyUrl.startsWith('http://') && !proxyUrl.startsWith('https://') && !proxyUrl.startsWith('socks5://')) {
-    showError('Proxy URL must start with http://, https://, or socks5://');
+    showError('La URL del proxy debe empezar con http://, https:// o socks5://');
     return;
   }
   
@@ -2116,13 +2115,13 @@ async function saveProxyConfig() {
     
     const data = await res.json();
     if (data.success) {
-      showSuccess('Proxy configuration saved successfully');
+      showSuccess('Configuración del proxy guardada correctamente');
       $('#modalProxyConfig').modal('hide');
     } else {
-      showError('Failed to save proxy configuration: ' + (data.error || 'Unknown error'));
+      showError('No se pudo guardar la configuración del proxy: ' + (data.error || 'Error desconocido'));
     }
   } catch (error) {
-    showError('Error saving proxy configuration');
+    showError('Error al guardar la configuración del proxy');
     console.error('Error:', error);
   }
 }
@@ -2155,7 +2154,7 @@ async function loadHmacConfig() {
       $('#hmacKey').val('');
     }
   } catch (error) {
-    console.error('Error loading HMAC config:', error);
+    console.error('Error al cargar la configuración HMAC:', error);
     $('#deleteHmacConfig').hide();
     $('#hmacKey').val('');
   }
@@ -2170,12 +2169,12 @@ async function saveHmacConfig() {
   const hmacKey = $('#hmacKey').val().trim();
   
   if (!hmacKey) {
-    showError('HMAC key is required');
+    showError('La clave HMAC es obligatoria');
     return;
   }
   
   if (hmacKey.length < 32) {
-    showError('HMAC key must be at least 32 characters long');
+    showError('La clave HMAC debe tener al menos 32 caracteres');
     return;
   }
   
@@ -2193,21 +2192,21 @@ async function saveHmacConfig() {
     const response = await res.json();
     
     if (res.ok && response.Details) {
-      showSuccess('HMAC configuration saved successfully');
+      showSuccess('Configuración HMAC guardada correctamente');
       $('#deleteHmacConfig').show();
       $('#modalHmacConfig').modal('hide');
     } else {
-      showError('Failed to save HMAC configuration: ' + (response.error || 'Unknown error'));
+      showError('No se pudo guardar la configuración HMAC: ' + (response.error || 'Error desconocido'));
     }
   } catch (error) {
-    showError('Error saving HMAC configuration');
+    showError('Error al guardar la configuración HMAC');
     console.error('Error:', error);
   }
 }
 
 async function deleteHmacConfig() {
   // Show confirmation dialog
-  if (!confirm('Are you sure you want to delete the HMAC configuration? This action cannot be undone.')) {
+  if (!confirm('¿Seguro que deseas eliminar la configuración HMAC? Esta acción no se puede deshacer.')) {
     return;
   }
   
@@ -2228,7 +2227,7 @@ async function deleteHmacConfig() {
     
     // This endpoint returns Details directly, without a success wrapper.
     if (res.ok && response.Details) {
-      showSuccess('HMAC configuration deleted successfully');
+      showSuccess('Configuración HMAC eliminada correctamente');
       
       // Clear form field
       $('#hmacKey').val('');
@@ -2238,10 +2237,10 @@ async function deleteHmacConfig() {
       
       $('#modalHmacConfig').modal('hide');
     } else {
-      showError('Failed to delete HMAC configuration: ' + (response.error || 'Unknown error'));
+      showError('No se pudo eliminar la configuración HMAC: ' + (response.error || 'Error desconocido'));
     }
   } catch (error) {
-    showError('Error deleting HMAC configuration');
+    showError('Error al eliminar la configuración HMAC');
     console.error('Error:', error);
   } finally {
     $('#deleteHmacConfig').removeClass('loading disabled');
@@ -2316,23 +2315,23 @@ function appendProfileField(container, label, value) {
   const title = document.createElement('strong');
   title.textContent = label + ': ';
   row.appendChild(title);
-  row.appendChild(document.createTextNode(value || 'Not provided'));
+  row.appendChild(document.createTextNode(value || 'No proporcionado'));
   container.appendChild(row);
 }
 
 function renderBusinessProfile(container, profile) {
   container.textContent = '';
-  appendProfileField(container, 'Account', profile.JID);
-  appendProfileField(container, 'Address', profile.Address);
-  appendProfileField(container, 'Email', profile.Email);
-  appendProfileField(container, 'Business hours timezone', profile.BusinessHoursTimeZone);
-  for (const [label, value] of [['Categories', profile.Categories], ['Profile details', profile.ProfileOptions], ['Business hours', profile.BusinessHours]]) {
+  appendProfileField(container, 'Cuenta', profile.JID);
+  appendProfileField(container, 'Dirección', profile.Address);
+  appendProfileField(container, 'Correo electrónico', profile.Email);
+  appendProfileField(container, 'Zona horaria del horario comercial', profile.BusinessHoursTimeZone);
+  for (const [label, value] of [['Categorías', profile.Categories], ['Detalles del perfil', profile.ProfileOptions], ['Horario comercial', profile.BusinessHours]]) {
     const details = document.createElement('details');
     const summary = document.createElement('summary');
     summary.textContent = label;
     const pre = document.createElement('pre');
     pre.style.whiteSpace = 'pre-wrap';
-    pre.textContent = JSON.stringify(value || (label === 'Profile details' ? {} : []), null, 2);
+    pre.textContent = JSON.stringify(value || (label === 'Detalles del perfil' ? {} : []), null, 2);
     details.appendChild(summary);
     details.appendChild(pre);
     container.appendChild(details);
@@ -2346,12 +2345,12 @@ async function doBusinessProfile() {
   const request = ++businessProfileRequest;
   container.classList.remove('hidden');
   if (!/^\+?\d+(?:@(s\.whatsapp\.net|lid))?$/.test(phone)) {
-    container.textContent = 'Enter an international phone number or individual PN/LID JID.';
+    container.textContent = 'Ingresa un número internacional o un JID individual PN/LID.';
     return;
   }
   button.disabled = true;
   button.classList.add('loading');
-  container.textContent = 'Looking up business profile…';
+  container.textContent = 'Consultando perfil comercial…';
   try {
     const response = await fetch(baseUrl + '/user/business-profile', {
       method: 'POST',
@@ -2361,12 +2360,12 @@ async function doBusinessProfile() {
     const result = await response.json();
     if (request !== businessProfileRequest) return;
     if (!response.ok || !result.success || !result.data) {
-      container.textContent = `Business profile unavailable: ${result.error || 'No profile returned'}`;
+      container.textContent = `Perfil comercial no disponible: ${result.error || 'No se devolvió ningún perfil'}`;
       return;
     }
     renderBusinessProfile(container, result.data);
   } catch (error) {
-    if (request === businessProfileRequest) container.textContent = 'Unable to fetch business profile. Please try again.';
+    if (request === businessProfileRequest) container.textContent = 'No se pudo consultar el perfil comercial. Inténtalo de nuevo.';
   } finally {
     if (request === businessProfileRequest) {
       button.disabled = false;

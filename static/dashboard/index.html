@@ -22,7 +22,7 @@
           <form id="loginForm" class="ui form mb-4">
             <div class="field mb-4 text-left">
               <label for="loginToken">Token de acceso</label>
-              <input type="password" id="loginToken" placeholder="Escribe tu token" autocomplete="current-password">
+              <input type="password" id="loginToken" placeholder"Escribe tu token" autocomplete="current-password">
             </div>
             <div class="field text-left login-admin-check">
               <div class="ui checkbox">
@@ -136,8 +136,8 @@
   <!-- Dashboard -->
   <div class="ui container fluid p1 hidden maingrid" id="mainDashboard">
 
-    <div class="ui horizontal divider widget">Configuración</div>
-    <div class="ui three column stackable grid cards">
+    <div class="ui horizontal divider widget is-hidden">Configuración</div>
+    <div class="ui three column stackable grid cards is-hidden">
       <div class="purple card hidden widget widget-clickable" id="s3Config">
         <div class="content"><a class="ui purple right ribbon label">Config</a>
           <div class="header">Almacenamiento S3</div>
@@ -170,8 +170,8 @@
       </div>
     </div>
 
-    <div class="ui horizontal divider widget">Usuario</div>
-    <div class="ui three column stackable grid cards">
+    <div class="ui horizontal divider widget is-hidden">Usuario</div>
+    <div class="ui three column stackable grid cards is-hidden">
       <div class="red card hidden widget widget-clickable" id="userInfo">
         <div class="content"><a class="ui red right ribbon label">Usuario</a>
           <div class="header">Información de usuario</div>
@@ -192,9 +192,9 @@
       </div>
     </div>
 
-    <div class="ui horizontal divider widget">Chat</div>
+    <div class="ui horizontal divider widget is-hidden">Chat</div>
 
-    <div class="ui three column stackable grid cards">
+    <div class="ui three column stackable grid cards is-hidden">
       <div class="blue card hidden widget widget-clickable" id="sendTextMessage">
         <div class="content"><a class="ui blue right ribbon label">Chat</a>
           <div class="header">Enviar mensaje</div>
@@ -209,8 +209,8 @@
       </div>
     </div>
 
-    <div class="ui horizontal divider widget">Grupos</div>
-    <div class="ui three column stackable grid cards">
+    <div class="ui horizontal divider widget is-hidden">Grupos</div>
+    <div class="ui three column stackable grid cards is-hidden">
       <div class="green card hidden widget widget-clickable" id="groupsList">
         <div class="content"><a class="ui green right ribbon label">Grupos</a>
           <div class="header">Lista de grupos</div>
@@ -262,28 +262,28 @@
       <div class="ui stackable grid">
         <div class="six wide column">
           <div class="ui icon input fluid">
-            <input type="text" id="groupsSearch" placeholder="Search groups by name or description...">
+            <input type="text" id="groupsSearch" placeholder"Buscar grupos por nombre o descripción...">
             <i class="search icon"></i>
           </div>
         </div>
         <div class="four wide column">
           <select class="ui fluid dropdown" id="groupsFilter">
-            <option value="">All Groups</option>
-            <option value="normal">Normal Groups</option>
-            <option value="community">Communities</option>
-            <option value="community_group">Community Groups</option>
+            <option value="">Todos los grupos</option>
+            <option value="normal">Grupos normales</option>
+            <option value="community">Comunidades</option>
+            <option value="community_group">Grupos de comunidad</option>
           </select>
         </div>
         <div class="three wide column">
           <div class="ui basic buttons fluid">
             <button class="ui button" id="refreshGroups">
-              <i class="refresh icon"></i> Refresh
+              <i class="refresh icon"></i> Actualizar
             </button>
           </div>
         </div>
         <div class="three wide column">
           <button class="ui green button fluid" id="createNewGroup">
-            <i class="plus icon"></i> Create Group
+            <i class="plus icon"></i> Crear grupo
           </button>
         </div>
       </div>
@@ -291,7 +291,7 @@
 
     <!-- Groups Loading -->
     <div class="ui active inverted dimmer" id="groupsLoading">
-      <div class="ui text loader">Loading groups...</div>
+      <div class="ui text loader">Cargando grupos...</div>
     </div>
 
     <!-- Groups List Container -->
@@ -299,14 +299,14 @@
       <!-- Groups will be populated here -->
     </div>
 
-    <!-- No Groups Message -->
+    <!-- No Groups Mensaje -->
     <div class="ui placeholder segment hidden" id="noGroupsMessage">
       <div class="ui icon header">
         <i class="users icon"></i>
-        No groups found
+        No se encontraron grupos
       </div>
       <div class="inline">
-        <div class="ui primary button" id="createFirstGroup">Create your first group</div>
+        <div class="ui primary button" id="createFirstGroup">Crea tu primer grupo</div>
       </div>
     </div>
   </div>
@@ -314,18 +314,18 @@
   <!-- Session Modals -->
 
   <div class="ui modal" id="modalLoginWithCode"><i class="close icon"></i>
-    <div class="header"> Getting Pair Code </div>
+    <div class="header"> Obtener código de vinculación </div>
     <div class="content">
       <div class="ui message info">
-        <div class="header" id="pairInfo">How to pair?</div>
+        <div class="header" id="pairInfo">¿Cómo vincular?</div>
         <ol id="pairHelp">
-          <li>Open your Whatsapp</li>
-          <li>Link a device</li>
-          <li>Link with pair code</li>
+          <li>Abre WhatsApp</li>
+          <li>Vincula un dispositivo</li>
+          <li>Vincular con código</li>
         </ol>
       </div>
       <div class="ui form">
-        <div class="field"><label>Phone</label><input id="pairphoneinput" type="text" placeholder="Type your phone number"><small>Press Enter to submit</small></div>
+        <div class="field"><label>Teléfono</label><input id="pairphoneinput" type="text" placeholder"Escribe tu número de teléfono"><small>Presiona Ingresar para continuar</small></div>
       </div>
     </div>
   </div>
@@ -337,88 +337,89 @@
     <div class="content">
       <div class="ui form">
         <div class="field">
-          <label>Webhook Events</label>
+          <label>Eventos del webhook</label>
           <select id="webhookEvents" class="ui fluid dropdown" multiple="">
-            <option value="">Select Events</option>
-            <!-- Messages and Communication -->
-            <option value="Message">Message</option>
-            <option value="UndecryptableMessage">Undecryptable Message</option>
-            <option value="Receipt">Receipt</option>
-            <option value="MediaRetry">Media Retry</option>
-            <!-- Groups and Contacts -->
-            <option value="GroupInfo">Group Info</option>
-            <option value="JoinedGroup">Joined Group</option>
-            <option value="Picture">Picture</option>
-            <option value="BlocklistChange">Blocklist Change</option>
-            <option value="Blocklist">Blocklist</option>
-            <!-- Connection and Session -->
-            <option value="Connected">Connected</option>
-            <option value="Disconnected">Disconnected</option>
-            <option value="ConnectFailure">Connect Failure</option>
-            <option value="KeepAliveRestored">Keep Alive Restored</option>
-            <option value="KeepAliveTimeout">Keep Alive Timeout</option>
-            <option value="LoggedOut">Logged Out</option>
-            <option value="ClientOutdated">Client Outdated</option>
-            <option value="TemporaryBan">Temporary Ban</option>
-            <option value="StreamError">Stream Error</option>
-            <option value="StreamReplaced">Stream Replaced</option>
-            <option value="PairSuccess">Pair Success</option>
-            <option value="PairError">Pair Error</option>
-            <option value="QR">QR</option>
-            <option value="QRScannedWithoutMultidevice">QR Scanned Without Multidevice</option>
-            <!-- Chat and Contact Changes -->
-            <option value="Archive">Chat Archived / Unarchived</option>
-            <option value="Pin">Chat Pinned / Unpinned</option>
-            <option value="Mute">Chat Mute Changed</option>
-            <option value="Star">Message Starred / Unstarred</option>
-            <option value="DeleteChat">Chat Deleted</option>
-            <option value="ClearChat">Chat Cleared</option>
-            <option value="MarkChatAsRead">Chat Read / Unread</option>
-            <option value="DeleteForMe">Message Deleted For Me</option>
-            <option value="Contact">Contact Changed</option>
-            <option value="PushName">Contact Push Name Changed</option>
-            <option value="BusinessName">Contact Business Name Changed</option>
-            <!-- Privacy and Settings -->
-            <option value="PrivacySettings">Privacy Settings</option>
-            <option value="PushNameSetting">Push Name Setting</option>
-            <option value="UserAbout">User About</option>
-            <!-- Synchronization and State -->
-            <option value="AppState">App State</option>
-            <option value="AppStateSyncComplete">App State Sync Complete</option>
-            <option value="HistorySync">History Sync</option>
-            <option value="OfflineSyncCompleted">Offline Sync Completed</option>
-            <option value="OfflineSyncPreview">Offline Sync Preview</option>
-            <!-- Chat and Contact State -->
-            <option value="LabelEdit">Label Edit</option>
-            <option value="LabelAssociationChat">Label Association Chat</option>
-            <option value="LabelAssociationMessage">Label Association Message</option>
-            <option value="PollVote">Poll Vote</option>
-            <!-- Calls -->
-            <option value="CallOffer">Call Offer</option>
-            <option value="CallAccept">Call Accept</option>
-            <option value="CallReject">Call Reject</option>
-            <option value="CallTerminate">Call Terminate</option>
-            <option value="CallOfferNotice">Call Offer Notice</option>
-            <option value="CallRelayLatency">Call Relay Latency</option>
-            <!-- Presence and Activity -->
-            <option value="Presence">Presence</option>
-            <option value="ChatPresence">Chat Presence</option>
-            <!-- Identity -->
-            <option value="IdentityChange">Identity Change</option>
-            <!-- Errors -->
-            <option value="CATRefreshError">CAT Refresh Error</option>
-            <!-- Newsletter (WhatsApp Channels) -->
-            <option value="NewsletterJoin">Newsletter Join</option>
-            <option value="NewsletterLeave">Newsletter Leave</option>
-            <option value="NewsletterMuteChange">Newsletter Mute Change</option>
-            <option value="NewsletterLiveUpdate">Newsletter Live Update</option>
-            <!-- Facebook/Meta Bridge -->
-            <option value="FBMessage">FB Message</option>
-            <!-- Special -->
-            <option value="All">All Events</option>
-          </select>
+
+                <option value="">Selecciona eventos</option>
+                <!-- Mensajes y comunicación -->
+                <option value="Message">Mensaje</option>
+                <option value="UndecryptableMessage">Mensaje no descifrable</option>
+                <option value="Receipt">Confirmación</option>
+                <option value="MediaRetry">Reintento de multimedia</option>
+                <!-- Grupos y contactos -->
+                <option value="GroupInfo">Información de grupo</option>
+                <option value="JoinedGroup">Se unió a grupo</option>
+                <option value="Picture">Foto</option>
+                <option value="BlocklistChange">Cambio en lista de bloqueo</option>
+                <option value="Blocklist">Lista de bloqueo</option>
+                <!-- Conexión y sesión -->
+                <option value="Connected">Conectado</option>
+                <option value="Disconnected">Desconectado</option>
+                <option value="ConnectFailure">Fallo de conexión</option>
+                <option value="KeepAliveRestored">Keep alive restaurado</option>
+                <option value="KeepAliveTimeout">Tiempo de espera de keep alive</option>
+                <option value="LoggedOut">Sesión cerrada</option>
+                <option value="ClientOutdated">Cliente desactualizado</option>
+                <option value="TemporaryBan">Bloqueo temporal</option>
+                <option value="StreamError">Error de stream</option>
+                <option value="StreamReplaced">Stream reemplazado</option>
+                <option value="PairSuccess">Vinculación exitosa</option>
+                <option value="PairError">Error de vinculación</option>
+                <option value="QR">QR</option>
+                <option value="QRScannedWithoutMultidevice">QR escaneado sin multidispositivo</option>
+                <!-- Cambios de chat y contacto -->
+                <option value="Archive">Chat archivado / desarchivado</option>
+                <option value="Pin">Chat fijado / desfijado</option>
+                <option value="Mute">Silencio de chat cambiado</option>
+                <option value="Star">Mensaje destacado / no destacado</option>
+                <option value="DeleteChat">Chat eliminado</option>
+                <option value="ClearChat">Chat limpiado</option>
+                <option value="MarkChatAsRead">Chat leído / no leído</option>
+                <option value="DeleteForMe">Mensaje eliminado para mí</option>
+                <option value="Contact">Contacto cambiado</option>
+                <option value="PushName">Nombre de contacto cambiado</option>
+                <option value="BusinessName">Nombre comercial cambiado</option>
+                <!-- Privacidad y configuración -->
+                <option value="PrivacySettings">Configuración de privacidad</option>
+                <option value="PushNameSetting">Configuración de nombre</option>
+                <option value="UserAbout">Estado del usuario</option>
+                <!-- Sincronización y estado -->
+                <option value="AppState">Estado de app</option>
+                <option value="AppStateSyncComplete">Sincronización de estado completada</option>
+                <option value="HistorySync">Sincronización de historial</option>
+                <option value="OfflineSyncCompleted">Sincronización offline completada</option>
+                <option value="OfflineSyncPreview">Vista previa de sincronización offline</option>
+                <!-- Etiquetas y estado de chat -->
+                <option value="LabelEdit">Etiqueta editada</option>
+                <option value="LabelAssociationChat">Asociación de etiqueta a chat</option>
+                <option value="LabelAssociationMessage">Asociación de etiqueta a mensaje</option>
+                <option value="PollVote">Voto en encuesta</option>
+                <!-- Llamadas -->
+                <option value="CallOffer">Oferta de llamada</option>
+                <option value="CallAccept">Llamada aceptada</option>
+                <option value="CallReject">Llamada rechazada</option>
+                <option value="CallTerminate">Llamada finalizada</option>
+                <option value="CallOfferNotice">Aviso de llamada</option>
+                <option value="CallRelayLatency">Latencia de relé de llamada</option>
+                <!-- Presencia y actividad -->
+                <option value="Presence">Presencia</option>
+                <option value="ChatPresence">Presencia en chat</option>
+                <!-- Identidad -->
+                <option value="IdentityChange">Cambio de identidad</option>
+                <!-- Errores -->
+                <option value="CATRefreshError">Error de actualización CAT</option>
+                <!-- Newsletter (Canales de WhatsApp) -->
+                <option value="NewsletterJoin">Unión a canal</option>
+                <option value="NewsletterLeave">Salida de canal</option>
+                <option value="NewsletterMuteChange">Cambio de silencio en canal</option>
+                <option value="NewsletterLiveUpdate">Actualización en vivo de canal</option>
+                <!-- Facebook/Meta Bridge -->
+                <option value="FBMessage">Mensaje de Facebook</option>
+                <!-- Especial -->
+                <option value="All">Todos los eventos</option>
+              </select>
         </div>
-        <div class="field"><label>Webhook URL</label><input id="webhookinput" type="text" placeholder="Type webhook URL"></div>
+        <div class="field"><label>URL del webhook</label><input id="webhookinput" type="text" placeholder"Escribe la URL del webhook"></div>
       </div>
     <br>
     <br>
@@ -427,168 +428,168 @@
     <br>
     </div>
     <div class="actions">
-      <div class="ui cancel button secondary">Close</div>
-      <div class="ui positive right labeled icon button">Set<i class="checkmark icon"></i></div>
+      <div class="ui cancel button secondary">Cerrar</div>
+      <div class="ui positive right labeled icon button">Guardar<i class="checkmark icon"></i></div>
     </div>
   </div>
 
-  <!-- S3 Configuration Modal -->
+  <!-- Configuración S3 Modal -->
   <div class="ui modal" id="modalS3Config"><i class="close icon"></i>
-    <div class="header"> S3 Configuration </div>
+    <div class="header"> Configuración S3 </div>
     <div class="content">
       <div class="ui info message">
-        <div class="header">S3 Storage Configuration</div>
-        <p>Configure S3-compatible storage for media files. This includes AWS S3, MinIO, DigitalOcean Spaces, and other S3-compatible services.</p>
+        <div class="header">Configuración de almacenamiento S3</div>
+        <p>Configura el almacenamiento compatible con S3 para archivos multimedia. Incluye AWS S3, MinIO, DigitalOcean Spaces y otros servicios compatibles.</p>
       </div>
       <div class="ui form">
         <div class="field">
-          <label>S3 Endpoint URL</label>
-          <input id="s3Endpoint" type="text" placeholder="https://s3.amazonaws.com or custom endpoint">
-          <small>For AWS S3, use the default. For MinIO/others, use your custom endpoint.</small>
+          <label>URL del endpoint S3</label>
+          <input id="s3Endpoint" type="text" placeholder"https://s3.amazonaws.com o endpoint personalizado">
+          <small>Para AWS S3 usa el valor predeterminado. Para MinIO u otros, usa tu endpoint personalizado.</small>
         </div>
         <div class="field">
-          <label>Access Key ID</label>
-          <input id="s3AccessKey" type="text" placeholder="Your S3 access key ID">
+          <label>ID de clave de acceso</label>
+          <input id="s3AccessKey" type="text" placeholder"Tu ID de clave de acceso S3">
         </div>
         <div class="field">
-          <label>Secret Access Key</label>
-          <input id="s3SecretKey" type="password" placeholder="Your S3 secret access key">
+          <label>Clave secreta de acceso</label>
+          <input id="s3SecretKey" type="password" placeholder"Tu clave secreta de acceso S3">
         </div>
         <div class="field">
-          <label>Bucket Name</label>
-          <input id="s3Bucket" type="text" placeholder="Your S3 bucket name">
+          <label>Nombre del bucket</label>
+          <input id="s3Bucket" type="text" placeholder"Nombre de tu bucket S3">
         </div>
         <div class="field">
-          <label>Region</label>
-          <input id="s3Region" type="text" placeholder="us-east-1 (optional for some providers)">
-          <small>Required for AWS S3. Optional for MinIO and other providers.</small>
+          <label>Región</label>
+          <input id="s3Region" type="text" placeholder"us-east-1 (opcional para algunos proveedores)">
+          <small>Requerida para AWS S3. Opcional para MinIO y otros proveedores.</small>
         </div>
         <div class="field">
-          <label>Public URL (Optional)</label>
-          <input id="s3PublicUrl" type="text" placeholder="https://cdn.example.com">
-          <small>Public URL for accessing files (if different from endpoint).</small>
+          <label>URL pública (opcional)</label>
+          <input id="s3PublicUrl" type="text" placeholder"https://cdn.ejemplo.com">
+          <small>URL pública para acceder a archivos (si es diferente al endpoint).</small>
         </div>
         <div class="field">
-          <label>Media Delivery</label>
+          <label>Entrega de multimedia</label>
           <select class="ui dropdown" id="s3MediaDelivery">
-            <option value="base64">Base64 (Default)</option>
-            <option value="s3">S3 URL only</option>
-            <option value="both">Both Base64 and S3 URL</option>
+            <option value="base64">Base64 (predeterminado)</option>
+            <option value="s3">Solo URL de S3</option>
+            <option value="both">Base64 y URL de S3</option>
           </select>
-          <small>How media should be delivered in webhook events.</small>
+          <small>Cómo se entregan los archivos multimedia en los webhooks.</small>
         </div>
         <div class="field">
-          <label>Retention Days</label>
-          <input id="s3RetentionDays" type="number" min="1" value="30" placeholder="30">
-          <small>Number of days to retain files in S3 before deletion.</small>
+          <label>Días de retención</label>
+          <input id="s3RetentionDays" type="number" min="1" value="30" placeholder"30">
+          <small>Cantidad de días para conservar archivos en S3 antes de eliminarlos.</small>
         </div>
         <div class="field">
           <div class="ui toggle checkbox">
             <input type="checkbox" id="s3ForcePathStyle">
-            <label>Force Path Style</label>
+            <label>Forzar estilo de ruta</label>
           </div>
-          <small>Enable for MinIO and some S3-compatible providers.</small>
+          <small>Actívalo para MinIO y algunos proveedores compatibles con S3.</small>
         </div>
       </div>
     </div>
     <div class="actions">
-      <div class="ui cancel button secondary">Cancel</div>
-      <div class="ui button" id="testS3Connection">Test Connection</div>
-      <div class="ui red button" id="deleteS3Config">Delete Configuration</div>
-      <div class="ui positive right labeled icon button" id="saveS3Config">Save<i class="checkmark icon"></i></div>
+      <div class="ui cancel button secondary">Cancelar</div>
+      <div class="ui button" id="testS3Connection">Probar conexión</div>
+      <div class="ui red button" id="deleteS3Config">Eliminar configuración</div>
+      <div class="ui positive right labeled icon button" id="saveS3Config">Guardar<i class="checkmark icon"></i></div>
     </div>
   </div>
 
-  <!-- History Configuration Modal -->
+  <!-- Configuración del historial Modal -->
   <div class="ui modal" id="modalHistoryConfig"><i class="close icon"></i>
-    <div class="header"> History Configuration </div>
+    <div class="header"> Configuración del historial </div>
     <div class="content">
       <div class="ui info message">
-        <div class="header">Message History</div>
-        <p>Number of messages to keep in history database. Set to zero to disable history.</p>
+        <div class="header">Historial de mensajes</div>
+        <p>Cantidad de mensajes que se conservan en la base de datos del historial. Usa 0 para desactivar el historial.</p>
       </div>
       <div class="ui form">
         <div class="field" id="messageHistoryField">
-          <label>History</label>
-          <input id="history" type="number" min="0" step="1" placeholder="0">
+          <label>Historial</label>
+          <input id="history" type="number" min="0" step="1" placeholder"0">
         </div>
         <div class="field">
-          <label>History requested on next pairing (days)</label>
+          <label>Historial solicitado en la próxima vinculación (días)</label>
           <input id="historySyncDays" type="number" min="0" max="365" step="1" value="0">
-          <small>0 uses WhatsApp defaults. Save before starting a new pairing; an existing QR must be restarted. Availability depends on the phone.</small>
+          <small>0 usa los valores predeterminados de WhatsApp. Guarda antes de iniciar una nueva vinculación; un QR existente debe reiniciarse. La disponibilidad depende del teléfono.</small>
         </div>
       </div>
     </div>
     <div class="actions">
-      <div class="ui cancel button secondary">Cancel</div>
-      <div class="ui positive right labeled icon button" id="saveProxyConfig">Save<i class="checkmark icon"></i></div>
+      <div class="ui cancel button secondary">Cancelar</div>
+      <div class="ui positive right labeled icon button" id="saveProxyConfig">Guardar<i class="checkmark icon"></i></div>
     </div>
   </div>
 
 
-  <!-- Proxy Configuration Modal -->
+  <!-- Configuración de proxy Modal -->
   <div class="ui modal" id="modalProxyConfig"><i class="close icon"></i>
-    <div class="header"> Proxy Configuration </div>
+    <div class="header"> Configuración de proxy </div>
     <div class="content">
       <div class="ui info message">
-        <div class="header">Proxy Settings</div>
-        <p>Configure HTTP/HTTPS or SOCKS5 proxy for WhatsApp connections. Optionally route webhook deliveries through the same proxy or send them directly to your backend.</p>
+        <div class="header">Configuración del proxy</div>
+        <p>Configura un proxy HTTP/HTTPS o SOCKS5 para las conexiones de WhatsApp. Opcionalmente envía los webhooks por el mismo proxy o directo a tu backend.</p>
       </div>
       <div class="ui form">
         <div class="field">
           <div class="ui toggle checkbox" id="proxyEnabledToggle">
             <input type="checkbox" id="proxyEnabled">
-            <label>Enable Proxy</label>
+            <label>Activar proxy</label>
           </div>
-          <small>Enable or disable proxy for this instance.</small>
+          <small>Activa o desactiva el proxy para esta instancia.</small>
         </div>
         <div class="field" id="proxyUrlField">
-          <label>Proxy URL</label>
-          <input id="proxyUrl" type="text" placeholder="http://proxy.example.com:8080 or socks5://user:pass@proxy.example.com:1080">
-          <small>Include protocol (http://, https://, or socks5://) and port. Authentication can be included in URL format.</small>
+          <label>URL del proxy</label>
+          <input id="proxyUrl" type="text" placeholder"http://proxy.ejemplo.com:8080 o socks5://usuario:clave@proxy.ejemplo.com:1080">
+          <small>Incluye protocolo (http://, https:// o socks5://) y puerto. La autenticación puede ir en la URL.</small>
         </div>
         <div class="field" id="proxyWebhookUseProxyField">
           <div class="ui toggle checkbox" id="proxyWebhookUseProxyToggle">
             <input type="checkbox" id="proxyWebhookUseProxy" checked>
-            <label>Use proxy for webhook delivery</label>
+            <label>Usar proxy para webhooks</label>
           </div>
-          <small>When enabled, outgoing webhook POSTs use the configured proxy. Disable to reach your application backend directly while WhatsApp traffic still uses the proxy.</small>
+          <small>Si está activo, los webhooks salen por el proxy configurado. Desactívalo para llegar directo a tu backend mientras WhatsApp sigue usando el proxy.</small>
         </div>
       </div>
     </div>
     <div class="actions">
-      <div class="ui cancel button secondary">Cancel</div>
-      <div class="ui positive right labeled icon button" id="saveProxyConfig">Save<i class="checkmark icon"></i></div>
+      <div class="ui cancel button secondary">Cancelar</div>
+      <div class="ui positive right labeled icon button" id="saveProxyConfig">Guardar<i class="checkmark icon"></i></div>
     </div>
   </div>
 
-  <!-- HMAC Configuration Modal -->
+  <!-- Configuración HMAC Modal -->
   <div class="ui modal" id="modalHmacConfig"><i class="close icon"></i>
-    <div class="header"> HMAC Configuration </div>
+    <div class="header"> Configuración HMAC </div>
     <div class="content">
       <div class="ui info message">
-        <div class="header">HMAC Key Settings</div>
-        <p>Configure HMAC key for webhook security. This key will be used to verify webhook authenticity.</p>
+        <div class="header">Configuración de la clave HMAC</div>
+        <p>Configura la clave HMAC para la seguridad de los webhooks. Esta clave se usa para verificar su autenticidad.</p>
       </div>
       <div class="ui warning message">
-        <div class="header">Important Security Notice</div>
+        <div class="header">Aviso importante de seguridad</div>
         <p>
-          <strong>The HMAC key will be hidden after saving for security reasons.</strong><br>
-          • You won't be able to view it again<br>
-          • Save a copy in a secure location before proceeding<br>
-          • If lost, you'll need to generate a new key
+          <strong>La clave HMAC se ocultará después de guardar por seguridad.</strong><br>
+          • No podrás verla de nuevo<br>
+          • Guarda una copia en un lugar seguro antes de continuar<br>
+          • Si la pierdes, tendrás que generar una nueva
         </p>
       </div>
       <div class="ui form">
         <div class="field">
-          <label>HMAC Key</label>
-          <input id="hmacKey" type="password" placeholder="Enter your HMAC key (minimum 32 characters)">
-          <small>Minimum 32 characters for security. Keep this key secret!</small>
+          <label>Clave HMAC</label>
+          <input id="hmacKey" type="password" placeholder"Ingresa tu clave HMAC (mínimo 32 caracteres)">
+          <small>Mínimo 32 caracteres por seguridad. Mantén esta clave en secreto.</small>
         </div>
         <div class="field">
           <div class="ui buttons">
             <button class="ui primary button" id="generateHmacKey">
-              <i class="random icon"></i> Generate Random Key
+              <i class="random icon"></i> Generar clave aleatoria
             </button>
             <button class="ui black button" id="showHmacKey">
               <i class="eye icon"></i> Mostrar clave
@@ -601,9 +602,9 @@
       </div>
     </div>
     <div class="actions">
-      <div class="ui cancel button secondary">Cancel</div>
-      <div class="ui red button" id="deleteHmacConfig">Delete Configuration</div>
-      <div class="ui positive right labeled icon button" id="saveHmacConfig">Save<i class="checkmark icon"></i></div>
+      <div class="ui cancel button secondary">Cancelar</div>
+      <div class="ui red button" id="deleteHmacConfig">Eliminar configuración</div>
+      <div class="ui positive right labeled icon button" id="saveHmacConfig">Guardar<i class="checkmark icon"></i></div>
     </div>
   </div>
 
@@ -619,12 +620,12 @@
           <div class="form-grid">
             <div class="field">
               <label>Nombre <span class="required">*</span></label>
-              <input type="text" name="name" placeholder="Nombre de la instancia" required>
+              <input type="text" name="name" placeholder"Nombre de la instancia" required>
             </div>
             <div class="field">
               <label>Token <span class="required">*</span></label>
               <div class="ui action input">
-                <input type="text" name="token" id="instanceTokenInput" placeholder="Token de autenticación" required>
+                <input type="text" name="token" id="instanceTokenInput" placeholder"Token de autenticación" required>
                 <button type="button" class="ui primary button" id="generateTokenBtn">
                   <i class="random icon"></i> Generar
                 </button>
@@ -632,11 +633,12 @@
             </div>
             <div class="field span-2">
               <label>URL del webhook</label>
-              <input type="url" name="webhook_url" placeholder="https://ejemplo.com/webhook">
+              <input type="url" name="webhook_url" placeholder"https://ejemplo.com/webhook">
             </div>
             <div class="field span-2">
               <label>Eventos <span class="required">*</span></label>
               <select name="events" id="webhookEventsInstance" class="ui fluid dropdown" multiple="" required>
+
                 <option value="">Selecciona eventos</option>
                 <!-- Mensajes y comunicación -->
                 <option value="Message">Mensaje</option>
@@ -718,7 +720,7 @@
             </div>
             <div class="field">
               <label>Historial de mensajes</label>
-              <input type="number" name="history" min="0" value="0" placeholder="0">
+              <input type="number" name="history" min="0" value="0" placeholder"0">
               <small class="field-help">Cantidad de mensajes a guardar por chat. Usa 0 para desactivar.</small>
             </div>
             <div class="field">
@@ -729,7 +731,7 @@
           </div>
         </div>
 
-        <!-- Proxy Configuration -->
+        <!-- Configuración de proxy -->
         <div class="form-section">
           <h4 class="ui dividing header form-section-title">Configuración de proxy (opcional)</h4>
           <div class="form-grid">
@@ -747,7 +749,7 @@
             </div>
             <div class="field span-2 is-hidden" id="addInstanceProxyUrlField">
               <label>URL del proxy</label>
-              <input type="text" name="proxy_url" placeholder="http://proxy.ejemplo.com:8080 o socks5://usuario:clave@proxy.ejemplo.com:1080">
+              <input type="text" name="proxy_url" placeholder"http://proxy.ejemplo.com:8080 o socks5://usuario:clave@proxy.ejemplo.com:1080">
               <small class="field-help">Incluye protocolo (http://, https:// o socks5://) y puerto.</small>
             </div>
             <div class="field span-2 is-hidden" id="addInstanceProxyWebhookUseProxyField">
@@ -765,7 +767,7 @@
           </div>
         </div>
 
-        <!-- S3 Configuration -->
+        <!-- Configuración S3 -->
         <div class="form-section">
           <h4 class="ui dividing header form-section-title">Almacenamiento S3 (opcional)</h4>
           <div class="form-grid">
@@ -786,29 +788,29 @@
             <div class="form-grid">
               <div class="field span-2">
                 <label>URL del endpoint S3</label>
-                <input type="text" name="s3_endpoint" placeholder="https://s3.amazonaws.com o endpoint personalizado">
+                <input type="text" name="s3_endpoint" placeholder"https://s3.amazonaws.com o endpoint personalizado">
                 <small class="field-help">Para AWS S3 puedes dejarlo vacío. Para MinIO u otros, usa tu endpoint.</small>
               </div>
               <div class="field">
-                <label>Access Key ID</label>
-                <input type="text" name="s3_access_key" placeholder="Tu access key ID">
+                <label>ID de clave de acceso</label>
+                <input type="text" name="s3_access_key" placeholder"Tu access key ID">
               </div>
               <div class="field">
-                <label>Secret Access Key</label>
-                <input type="password" name="s3_secret_key" placeholder="Tu secret access key">
+                <label>Clave secreta de acceso</label>
+                <input type="password" name="s3_secret_key" placeholder"Tu secret access key">
               </div>
               <div class="field">
                 <label>Bucket</label>
-                <input type="text" name="s3_bucket" placeholder="Nombre del bucket">
+                <input type="text" name="s3_bucket" placeholder"Nombre del bucket">
               </div>
               <div class="field">
                 <label>Región</label>
-                <input type="text" name="s3_region" placeholder="us-east-1">
+                <input type="text" name="s3_region" placeholder"us-east-1">
                 <small class="field-help">Requerida para AWS S3. Opcional para MinIO y otros.</small>
               </div>
               <div class="field span-2">
                 <label>URL pública (opcional)</label>
-                <input type="text" name="s3_public_url" placeholder="https://cdn.ejemplo.com">
+                <input type="text" name="s3_public_url" placeholder"https://cdn.ejemplo.com">
                 <small class="field-help">URL pública para acceder a los archivos (si es diferente al endpoint).</small>
               </div>
               <div class="field">
@@ -822,7 +824,7 @@
               </div>
               <div class="field">
                 <label>Días de retención</label>
-                <input type="number" name="s3_retention_days" min="1" value="30" placeholder="30">
+                <input type="number" name="s3_retention_days" min="1" value="30" placeholder"30">
                 <small class="field-help">Días antes de eliminar archivos en S3.</small>
               </div>
               <div class="field span-2">
@@ -841,7 +843,7 @@
           </div>
         </div>
 
-        <!-- HMAC Configuration -->
+        <!-- Configuración HMAC -->
         <div class="form-section">
           <h4 class="ui dividing header form-section-title">Configuración HMAC (opcional)</h4>
           <div class="form-grid">
@@ -867,7 +869,7 @@
           </div>
           <div class="field is-hidden" id="addInstanceHmacKeyField">
             <label>Clave HMAC</label>
-            <input type="password" name="hmac_key" placeholder="Ingresa una clave HMAC (mínimo 32 caracteres)">
+            <input type="password" name="hmac_key" placeholder"Ingresa una clave HMAC (mínimo 32 caracteres)">
             <small class="field-help">Mínimo 32 caracteres. Mantén esta clave en secreto.</small>
             <div class="ui buttons form-actions-note">
               <button type="button" class="ui primary button" id="generateHmacKeyInstance">
@@ -895,7 +897,7 @@
     </div>
   </div>
 
-  <!-- Instance Delete Confirmation Modal -->
+  <!-- Instance Eliminar Confirmation Modal -->
 
   <div class="ui small modal" id="deleteInstanceModal">
     <div class="header">Eliminar instancia</div>
@@ -931,11 +933,11 @@
       <form class="ui form" id="proxyPoolForm" onsubmit="return false;">
         <div class="field">
           <label>Etiqueta</label>
-          <input type="text" id="proxyPoolLabel" placeholder="residencial-1">
+          <input type="text" id="proxyPoolLabel" placeholder"residencial-1">
         </div>
         <div class="required field">
           <label>URL del proxy</label>
-          <input type="text" id="proxyPoolUrl" placeholder="socks5://usuario:clave@203.0.113.10:1080 o http://203.0.113.10:3128">
+          <input type="text" id="proxyPoolUrl" placeholder"socks5://usuario:clave@203.0.113.10:1080 o http://203.0.113.10:3128">
           <small id="proxyPoolUrlHelp" class="field-help">Solo se admiten proxies http:// y socks5://.</small>
         </div>
         <div class="required field">
@@ -972,112 +974,112 @@
   <!-- User Modals -->
 
   <div class="ui modal" id="modalUserInfo"><i class="close icon"></i>
-    <div class="header"> User Info </div>
+    <div class="header"> Información de usuario </div>
     <div class="content">
       <div class="ui message info hidden" id="userInfoContainer"></div>
       <div class="ui form">
-        <div class="field"><label for="userinfoinput">Phone or account JID</label><input id="userinfoinput" type="text" placeholder="5491112345678 or account@lid"></div>
-        <button type="button" class="ui teal button" id="getBusinessProfile">Get Business Profile</button>
+        <div class="field"><label for="userinfoinput">Teléfono o JID de la cuenta</label><input id="userinfoinput" type="text" placeholder"5491112345678 o cuenta@lid"></div>
+        <button type="button" class="ui teal button" id="getBusinessProfile">Obtener perfil comercial</button>
         <div class="ui message hidden" id="businessProfileContainer" role="status" aria-live="polite"></div>
       </div>
     </div>
     <div class="actions">
-      <div class="ui cancel button secondary">Close</div>
-      <div class="ui positive right labeled icon button">Get Info<i class="checkmark icon"></i></div>
+      <div class="ui cancel button secondary">Cerrar</div>
+      <div class="ui positive right labeled icon button">Consultar<i class="checkmark icon"></i></div>
     </div>
   </div>
 
   <div class="ui modal" id="modalUserAvatar"><i class="close icon"></i>
-    <div class="header"> User Avatar </div>
+    <div class="header"> Avatar de usuario </div>
     <div class="content">
       <div class="ui message info hidden" id="userAvatarContainer"></div>
       <div class="ui form">
-        <div class="field"><label>Phone</label><input id="useravatarinput" type="text" placeholder="Type phone number"></div>
+        <div class="field"><label>Teléfono</label><input id="useravatarinput" type="text" placeholder"Escribe el número de teléfono"></div>
       </div>
     </div>
     <div class="actions">
-      <div class="ui cancel button secondary">Close</div>
-      <div class="ui positive right labeled icon button">Get Avatar<i class="checkmark icon"></i></div>
+      <div class="ui cancel button secondary">Cerrar</div>
+      <div class="ui positive right labeled icon button">Consultar avatar<i class="checkmark icon"></i></div>
     </div>
   </div>
 
-  <!-- Message Modals -->
+  <!-- Mensaje Modals -->
 
   <div class="ui modal" id="modalSendTextMessage"><i class="close icon"></i>
-    <div class="header"> Send Text Message </div>
+    <div class="header"> Enviar mensaje de texto </div>
     <div class="content">
       <div class="ui message info hidden" id="sendMessageContainer"></div>
       <div class="ui form">
-        <div class="field"><label>Phone</label><input id="messagesendphone" type="text" placeholder="Type phone number"></div>
-        <div class="field"><label>Message</label><textarea id="messagesendtext"></textarea></div>
+        <div class="field"><label>Teléfono</label><input id="messagesendphone" type="text" placeholder"Escribe el número de teléfono"></div>
+        <div class="field"><label>Mensaje</label><textarea id="messagesendtext"></textarea></div>
         <div class="field">
-          <div class="ui checkbox"><input type="checkbox" id="messageMentionAll" disabled><label for="messageMentionAll">Mention all group members</label></div>
-          <p id="mentionAllHelp">Enter a group JID ending in @g.us to enable this. Members are mentioned without adding phone numbers to the message.</p>
+          <div class="ui checkbox"><input type="checkbox" id="messageMentionAll" disabled><label for="messageMentionAll">Mencionar a todos los miembros</label></div>
+          <p id="mentionAllHelp">Ingresa un JID de grupo que termine en @g.us para activar esta opción. Se menciona a todos los miembros sin agregar números de teléfono al mensaje.</p>
         </div>
       </div>
     </div>
     <div class="actions">
-      <div class="ui cancel button secondary">Close</div>
-      <div class="ui positive right labeled icon button">Send<i class="checkmark icon"></i></div>
+      <div class="ui cancel button secondary">Cerrar</div>
+      <div class="ui positive right labeled icon button">Enviar<i class="checkmark icon"></i></div>
     </div>
   </div>
 
   <div class="ui modal" id="modalDeleteMessage"><i class="close icon"></i>
-    <div class="header"> Delete Message </div>
+    <div class="header"> Eliminar mensaje </div>
     <div class="content">
       <div class="ui message info hidden" id="deleteMessageContainer"></div>
       <div class="ui form">
-        <div class="field"><label>Phone</label><input id="messagedeletephone" type="text" placeholder="Type phone number"></div>
-        <div class="field"><label>Message ID</label><input id="messagedeleteid" type="text" placeholder="Type the message id"></div>
+        <div class="field"><label>Teléfono</label><input id="messagedeletephone" type="text" placeholder"Escribe el número de teléfono"></div>
+        <div class="field"><label>ID del mensaje</label><input id="messagedeleteid" type="text" placeholder"Escribe el ID del mensaje"></div>
       </div>
     </div>
     <div class="actions">
-      <div class="ui cancel button secondary">Close</div>
-      <div class="ui positive right labeled icon button">Delete<i class="trash icon"></i></div>
+      <div class="ui cancel button secondary">Cerrar</div>
+      <div class="ui positive right labeled icon button">Eliminar<i class="trash icon"></i></div>
     </div>
   </div>
 
   <!-- Groups Modals -->
 
-  <!-- Group Details Modal -->
+  <!-- Detalles del grupo Modal -->
   <div class="ui large modal" id="modalGroupDetails">
     <i class="close icon"></i>
     <div class="header">
       <i class="users icon"></i>
-      <span id="groupDetailsTitle">Group Details</span>
+      <span id="groupDetailsTitle">Detalles del grupo</span>
     </div>
     <div class="content">
       <div class="ui stackable grid">
         <div class="sixteen wide column">
           <div class="ui relaxed list">
             <div class="item">
-              <div class="header">Group Name</div>
+              <div class="header">Nombre del grupo</div>
               <div id="groupDetailsName">-</div>
             </div>
             <div class="item">
-              <div class="header">Description</div>
+              <div class="header">Descripción</div>
               <div id="groupDetailsDescription">-</div>
             </div>
             <div class="item">
-              <div class="header">Participants</div>
+              <div class="header">Participantes</div>
               <div id="groupDetailsParticipants">-</div>
             </div>
             <div class="item">
-              <div class="header">Created</div>
+              <div class="header">Creado</div>
               <div id="groupDetailsCreated">-</div>
             </div>
           </div>
         </div>
       </div>
       
-      <!-- Participants List -->
+      <!-- Participantes List -->
       <div class="ui divider"></div>
       <h4 class="ui header">
         <i class="users icon"></i>
-        Participants
+        Participantes
       </h4>
       <div class="ui relaxed divided list" id="groupParticipantsList">
-        <!-- Participants will be populated here -->
+        <!-- Participantes will be populated here -->
       </div>
     </div>
     <div class="actions">
@@ -1087,10 +1089,10 @@
           <h5 class="ui header">Acciones básicas</h5>
           <div class="ui fluid buttons">
             <button class="ui blue button" id="editGroupInfoBtn">
-              <i class="edit icon"></i> Edit Info
+              <i class="edit icon"></i> Editar información
         </button>
             <button class="ui green button" id="manageParticipantsBtn">
-              <i class="users icon"></i> Participants
+              <i class="users icon"></i> Participantes
         </button>
           </div>
         </div>
@@ -1100,54 +1102,54 @@
           <h5 class="ui header">Acciones de administrador</h5>
           <div class="ui fluid buttons">
             <button class="ui orange button" id="groupSettingsBtn">
-          <i class="settings icon"></i> Settings
+          <i class="settings icon"></i> Configuración
         </button>
             <button class="ui purple button" id="groupInviteLinkBtn">
-              <i class="linkify icon"></i> Invite Link
+              <i class="linkify icon"></i> Enlace de invitación
             </button>
           </div>
         </div>
         
-        <!-- Danger Zone -->
+        <!-- Zona de riesgo -->
         <div class="sixteen wide column">
           <div class="ui divider"></div>
-          <h5 class="ui red header">Danger Zone</h5>
+          <h5 class="ui red header">Zona de riesgo</h5>
           <button class="ui red button fluid" id="leaveGroupBtn">
-          <i class="sign out icon"></i> Leave Group
+          <i class="sign out icon"></i> Salir del grupo
         </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Create Group Modal -->
+  <!-- Crear grupo Modal -->
   <div class="ui modal" id="modalCreateGroup">
     <i class="close icon"></i>
     <div class="header">
       <i class="plus icon"></i>
-      Create New Group
+      Crear nuevo grupo
     </div>
     <div class="content">
       <form class="ui form" id="createGroupForm">
         <div class="field">
-          <label>Group Name <span class="required">*</span></label>
-          <input type="text" name="groupName" placeholder="Enter group name" required maxlength="25">
+          <label>Nombre del grupo <span class="required">*</span></label>
+          <input type="text" name="groupName" placeholder"Escribe el nombre del grupo" required maxlength="25">
         </div>
         <div class="field">
-          <label>Participants <span class="required">*</span></label>
+          <label>Participantes <span class="required">*</span></label>
           <div class="ui info message" id="contactsStatus" style="display: none;">
             <i class="info circle icon"></i>
-            <span id="contactsStatusText">Click "Load Contacts" to populate the participants list.</span>
+            <span id="contactsStatusText">Haz clic en "Cargar contactos" para llenar la lista de participantes.</span>
           </div>
           <div class="ui fluid action input" style="margin-bottom: 10px;">
             <button type="button" class="ui blue button" id="loadContactsBtn">
-              <i class="users icon"></i> Load Contacts
+              <i class="users icon"></i> Cargar contactos
             </button>
           </div>
           <div class="ui fluid multiple search selection dropdown" id="participantsDropdown">
             <input type="hidden" name="participants">
             <i class="dropdown icon"></i>
-            <div class="default text">Select participants</div>
+            <div class="default text">Selecciona participantes</div>
             <div class="menu">
               <!-- Contacts will be populated here -->
             </div>
@@ -1157,9 +1159,9 @@
       </form>
     </div>
     <div class="actions">
-      <div class="ui black deny button">Cancel</div>
+      <div class="ui black deny button">Cancelar</div>
       <div class="ui positive right labeled icon button" id="createGroupSubmit">
-        Create Group
+        Crear grupo
         <i class="checkmark icon"></i>
       </div>
     </div>
@@ -1170,19 +1172,19 @@
     <i class="close icon"></i>
     <div class="header">
       <i class="add user icon"></i>
-      Join Group
+      Unirse al grupo
     </div>
     <div class="content">
       <form class="ui form" id="joinGroupForm">
         <div class="field">
-          <label>Invite Link or Code</label>
-          <input type="text" name="inviteCode" placeholder="Paste invite link or enter code" required>
+          <label>Enlace o código de invitación</label>
+          <input type="text" name="inviteCode" placeholder"Pega el enlace de invitación o escribe el código" required>
           <div class="ui description">
-            Paste the full WhatsApp invite link or just the invite code
+            Pega el enlace completo de WhatsApp o solo el código de invitación
           </div>
         </div>
         <div class="ui info message hidden" id="groupPreviewContainer">
-          <div class="header">Group Preview</div>
+          <div class="header">Vista previa del grupo</div>
           <div id="groupPreviewContent">
             <!-- Group preview will be shown here -->
           </div>
@@ -1191,12 +1193,12 @@
       </form>
     </div>
     <div class="actions">
-      <div class="ui black deny button">Cancel</div>
+      <div class="ui black deny button">Cancelar</div>
       <div class="ui button" id="previewGroupBtn">
-        <i class="eye icon"></i> Preview Group
+        <i class="eye icon"></i> Vista previa del grupo
       </div>
       <div class="ui positive right labeled icon button" id="joinGroupSubmit">
-        Join Group
+        Unirse al grupo
         <i class="checkmark icon"></i>
       </div>
     </div>
@@ -1207,36 +1209,36 @@
     <i class="close icon"></i>
     <div class="header">
       <i class="edit icon"></i>
-      Edit Group
+      Editar grupo
     </div>
     <div class="content">
       <form class="ui form" id="editGroupForm">
         <div class="field">
-          <label>Group Name</label>
-          <input type="text" name="editGroupName" placeholder="Enter group name" maxlength="25">
+          <label>Nombre del grupo</label>
+          <input type="text" name="editGroupName" placeholder"Escribe el nombre del grupo" maxlength="25">
         </div>
         <div class="field">
-          <label>Group Description</label>
-          <textarea name="editGroupDescription" placeholder="Enter group description" rows="3"></textarea>
+          <label>Descripción del grupo</label>
+          <textarea name="editGroupDescripción" placeholder"Escribe la descripción del grupo" rows="3"></textarea>
         </div>
         <div class="field">
-          <label>Group Photo</label>
+          <label>Foto del grupo</label>
           <div class="ui segment">
             <div class="ui stackable grid">
               <div class="four wide column center aligned">
                 <img id="currentGroupPhoto" class="ui small circular image" src="" alt="Current Photo" style="display: none;">
                 <div id="noCurrentPhoto" class="ui icon header">
                   <i class="users icon"></i>
-                  No Photo
+                  Sin foto
                 </div>
               </div>
               <div class="twelve wide column">
                 <div class="ui buttons">
                   <button type="button" class="ui button" id="changePhotoBtn">
-                    <i class="camera icon"></i> Change Photo
+                    <i class="camera icon"></i> Cambiar foto
                   </button>
                   <button type="button" class="ui negative button" id="removePhotoBtn">
-                    <i class="trash icon"></i> Remove Photo
+                    <i class="trash icon"></i> Quitar foto
                   </button>
                 </div>
                 <input type="file" id="editGroupPhotoInput" accept="image/*" style="display: none;">
@@ -1248,60 +1250,60 @@
       </form>
     </div>
     <div class="actions">
-      <div class="ui black deny button">Cancel</div>
+      <div class="ui black deny button">Cancelar</div>
       <div class="ui positive right labeled icon button" id="saveGroupChanges">
-        Save Changes
+        Guardar cambios
         <i class="checkmark icon"></i>
       </div>
     </div>
   </div>
 
-  <!-- Group Settings Modal -->
+  <!-- Group Guardartings Modal -->
   <div class="ui modal" id="modalGroupSettings">
     <i class="close icon"></i>
     <div class="header">
       <i class="settings icon"></i>
-      Group Settings
+      Configuración del grupo
     </div>
     <div class="content">
       <div class="ui form">
-        <h4 class="ui dividing header">Message Permissions</h4>
+        <h4 class="ui dividing header">Permisos de mensajes</h4>
         <div class="field">
           <div class="ui toggle checkbox" id="announceOnlyToggle">
             <input type="checkbox">
-            <label>Only admins can send messages</label>
+            <label>Solo los administradores pueden enviar mensajes</label>
           </div>
           <div class="ui description">
-            When enabled, only group admins can send messages to this group.
+            Si está activo, solo los administradores pueden enviar mensajes a este grupo.
           </div>
         </div>
         
-        <h4 class="ui dividing header">Group Information</h4>
+        <h4 class="ui dividing header">Información del grupo</h4>
         <div class="field">
           <div class="ui toggle checkbox" id="editInfoToggle">
             <input type="checkbox">
-            <label>Only admins can edit group info</label>
+            <label>Solo los administradores pueden editar la información del grupo</label>
           </div>
           <div class="ui description">
-            When enabled, only group admins can edit group name, description, and photo.
+            Si está activo, solo los administradores pueden editar el nombre, la descripción y la foto del grupo.
           </div>
         </div>
         
-        <h4 class="ui dividing header">Disappearing Messages</h4>
+        <h4 class="ui dividing header">Mensajes temporales</h4>
         <div class="field">
-          <label>Message Timer</label>
+          <label>Temporizador de mensajes</label>
           <select class="ui dropdown" id="disappearingTimerSelect">
-            <option value="off">Off</option>
-            <option value="24h">24 hours</option>
-            <option value="7d">7 days</option>
-            <option value="90d">90 days</option>
+            <option value="off">Desactivado</option>
+            <option value="24h">24 horas</option>
+            <option value="7d">7 días</option>
+            <option value="90d">90 días</option>
           </select>
           <div class="ui description">
-            Messages will automatically disappear after the selected time.
+            Los mensajes desaparecerán automáticamente después del tiempo seleccionado.
           </div>
         </div>
 
-        <h4 class="ui dividing header">Group Photo</h4>
+        <h4 class="ui dividing header">Foto del grupo</h4>
         <div class="field">
           <div class="ui segment">
             <div class="ui stackable grid">
@@ -1309,17 +1311,17 @@
                 <div id="currentGroupPhotoContainer">
                   <div class="ui icon header">
                     <i class="users icon"></i>
-                    No Photo
+                    Sin foto
                   </div>
                 </div>
               </div>
               <div class="twelve wide column">
                 <div class="ui buttons">
                   <button type="button" class="ui button" id="changeGroupPhotoBtn">
-                    <i class="camera icon"></i> Change Photo
+                    <i class="camera icon"></i> Cambiar foto
             </button>
                   <button type="button" class="ui negative button" id="removeGroupPhotoBtn">
-                    <i class="trash icon"></i> Remove Photo
+                    <i class="trash icon"></i> Quitar foto
             </button>
                 </div>
                 <input type="file" id="groupPhotoInput" accept="image/*" style="display: none;">
@@ -1330,61 +1332,61 @@
       </div>
     </div>
     <div class="actions">
-      <div class="ui black deny button">Close</div>
+      <div class="ui black deny button">Cerrar</div>
       <div class="ui positive right labeled icon button" id="saveGroupSettingsBtn">
-        Save Settings
+        Guardar configuración
         <i class="checkmark icon"></i>
       </div>
     </div>
   </div>
 
-  <!-- Manage Participants Modal -->
+  <!-- Manage Participantes Modal -->
   <div class="ui large modal" id="modalManageParticipants">
     <i class="close icon"></i>
     <div class="header">
       <i class="users icon"></i>
-      Manage Participants
+      Administrar participantes
     </div>
     <div class="content">
       <div class="ui stackable grid">
-        <!-- Add Participants Section -->
+        <!-- Add Participantes Section -->
         <div class="eight wide column">
           <h4 class="ui header">
             <i class="plus icon"></i>
-            Add Participants
+            Agregar participantes
           </h4>
           <div class="ui form">
             <div class="field">
-              <label>Load Contacts</label>
+              <label>Cargar contactos</label>
               <button type="button" class="ui blue button fluid" id="loadContactsForParticipantsBtn">
-                <i class="users icon"></i> Load Contacts
+                <i class="users icon"></i> Cargar contactos
               </button>
               <div class="ui info message" id="participantsContactsStatus" style="display: none;">
-                <span id="participantsContactsStatusText">Click "Load Contacts" to populate the list.</span>
+                <span id="participantsContactsStatusText">Haz clic en "Cargar contactos" para llenar la lista.</span>
               </div>
             </div>
             <div class="field">
-              <label>Select Contacts to Add</label>
+              <label>Selecciona contactos para agregar</label>
               <div class="ui fluid multiple search selection dropdown" id="addParticipantsDropdown">
-                <input type="hidden" name="newParticipants">
+                <input type="hidden" name="newParticipantes">
                 <i class="dropdown icon"></i>
-                <div class="default text">Select contacts to add</div>
+                <div class="default text">Selecciona contactos</div>
                 <div class="menu">
                   <!-- Available contacts will be populated here -->
                 </div>
               </div>
             </div>
             <button class="ui green button fluid" id="addParticipantsBtn">
-              <i class="plus icon"></i> Add Selected Participants
+              <i class="plus icon"></i> Agregar participantes seleccionados
             </button>
           </div>
         </div>
         
-        <!-- Current Participants Section -->
+        <!-- Current Participantes Section -->
         <div class="eight wide column">
           <h4 class="ui header">
             <i class="users icon"></i>
-            Current Participants
+            Participantes actuales
           </h4>
           <div class="ui relaxed divided list" id="manageParticipantsList">
             <!-- Current participants will be populated here -->
@@ -1393,49 +1395,49 @@
       </div>
     </div>
     <div class="actions">
-      <div class="ui black deny button">Close</div>
+      <div class="ui black deny button">Cerrar</div>
     </div>
   </div>
 
   <!-- Confirmation Modal -->
   <div class="ui small modal" id="confirmationModal">
-    <div class="header" id="confirmationTitle">Confirm Action</div>
+    <div class="header" id="confirmationTitle">Confirmar acción</div>
     <div class="content">
-      <p id="confirmationMessage">Are you sure you want to perform this action?</p>
+      <p id="confirmationMessage">¿Seguro que deseas realizar esta acción?</p>
     </div>
     <div class="actions">
       <div class="ui negative button">No</div>
       <div class="ui positive right labeled icon button" id="confirmationYes">
-        Yes
+        Sí
         <i class="checkmark icon"></i>
       </div>
     </div>
   </div>
 
-  <!-- Edit Group Info Modal -->
+  <!-- Edit Información de grupo Modal -->
   <div class="ui modal" id="modalEditGroupInfo">
     <i class="close icon"></i>
     <div class="header">
       <i class="edit icon"></i>
-      Edit Group Information
+      Editar información del grupo
     </div>
     <div class="content">
       <form class="ui form" id="editGroupInfoForm">
         <div class="field">
-          <label>Group Name</label>
-          <input type="text" name="groupName" id="editGroupNameInput" placeholder="Enter group name" maxlength="25" required>
+          <label>Nombre del grupo</label>
+          <input type="text" name="groupName" id="editGroupNameInput" placeholder"Escribe el nombre del grupo" maxlength="25" required>
         </div>
         <div class="field">
-          <label>Group Description</label>
-          <textarea name="groupDescription" id="editGroupDescriptionInput" placeholder="Enter group description" rows="3"></textarea>
+          <label>Descripción del grupo</label>
+          <textarea name="groupDescripción" id="editGroupDescriptionInput" placeholder"Escribe la descripción del grupo" rows="3"></textarea>
         </div>
         <div class="ui error message"></div>
       </form>
     </div>
     <div class="actions">
-      <div class="ui black deny button">Cancel</div>
+      <div class="ui black deny button">Cancelar</div>
       <div class="ui positive right labeled icon button" id="saveGroupInfoBtn">
-        Save Changes
+        Guardar cambios
         <i class="checkmark icon"></i>
       </div>
     </div>
@@ -1446,58 +1448,58 @@
     <i class="close icon"></i>
     <div class="header">
       <i class="linkify icon"></i>
-      Group Invite Link
+      Enlace de invitación del grupo
     </div>
     <div class="content">
       <div class="ui segment">
-        <h4 class="ui header">Current Invite Link</h4>
+        <h4 class="ui header">Enlace de invitación actual</h4>
         <div class="ui action input fluid">
-          <input type="text" id="currentInviteLink" readonly placeholder="Loading...">
+          <input type="text" id="currentInviteLink" readonly placeholder"Cargando...">
           <button type="button" class="ui icon button" id="copyInviteLinkBtn">
             <i class="copy icon"></i>
           </button>
         </div>
         <div class="ui description">
-          Share this link to invite people to join the group.
+          Comparte este enlace para invitar a otras personas al grupo.
         </div>
       </div>
       
       <div class="ui warning message">
-        <div class="header">Reset Invite Link</div>
-        <p>Resetting the invite link will invalidate the current link and create a new one. Anyone with the old link will no longer be able to join.</p>
+        <div class="header">Restablecer enlace de invitación</div>
+        <p>Restablecer el enlace invalidará el enlace actual y creará uno nuevo. Nadie podrá unirse con el enlace anterior.</p>
         <button class="ui orange button" id="resetInviteLinkBtn">
-          <i class="refresh icon"></i> Reset Link
+          <i class="refresh icon"></i> Restablecer enlace
         </button>
       </div>
     </div>
     <div class="actions">
-      <div class="ui button">Close</div>
+      <div class="ui button">Cerrar</div>
     </div>
   </div>
 
   <!-- Passkey Pairing Modal -->
   <div class="ui modal" id="modalPasskeyPairing"><i class="close icon"></i>
     <div class="header">
-      <i class="key icon"></i> Passkey Pairing
+      <i class="key icon"></i> Vinculación con passkey
     </div>
     <div class="content">
       <div class="ui warning message">
         <div class="header">
-          <i class="info circle icon"></i> Passkey Authentication Required
+          <i class="info circle icon"></i> Se requiere autenticación con passkey
         </div>
-        <p>After scanning the QR code, WhatsApp requested passkey verification. Follow the steps below to complete the connection.</p>
+        <p>Después de escanear el QR, WhatsApp solicitó verificación con passkey. Sigue los pasos para completar la conexión.</p>
       </div>
 
-      <h4 class="ui header">Step 1 — Copy and run the code in your browser console</h4>
-      <p>Open <strong>https://web.whatsapp.com</strong>, press <kbd style="padding:2px 6px;border:1px solid #ccc;border-radius:3px;background:#f5f5f5;">F12</kbd>, paste in the console and press <kbd style="padding:2px 6px;border:1px solid #ccc;border-radius:3px;background:#f5f5f5;">Enter</kbd>.</p>
+      <h4 class="ui header">Paso 1: copia y ejecuta el código en la consola del navegador</h4>
+      <p>Abrir <strong>https://web.whatsapp.com</strong>, presiona <kbd style="padding:2px 6px;border:1px solid #ccc;border-radius:3px;background:#f5f5f5;">F12</kbd>, pega en la consola y presiona <kbd style="padding:2px 6px;border:1px solid #ccc;border-radius:3px;background:#f5f5f5;">Ingresar</kbd>.</p>
       <div class="ui segment" style="position:relative;">
-        <pre id="passkeyCodeBlock" style="max-height:200px;overflow:auto;white-space:pre-wrap;word-break:break-all;background:#1e1e1e;color:#d4d4d4;padding:12px;border-radius:4px;font-size:12px;">Loading...</pre>
+        <pre id="passkeyCodeBlock" style="max-height:200px;overflow:auto;white-space:pre-wrap;word-break:break-all;background:#1e1e1e;color:#d4d4d4;padding:12px;border-radius:4px;font-size:12px;">Cargando...</pre>
         <button class="ui small button" style="position:absolute;top:8px;right:8px;" onclick="copyPasskeyCode()">
-          <i class="copy icon"></i> Copy
+          <i class="copy icon"></i> Copiar
         </button>
       </div>
 
-      <h4 class="ui header" style="margin-top:20px;">Step 2 — Paste the console result here</h4>
+      <h4 class="ui header" style="margin-top:20px;">Paso 2: pega aquí el resultado de la consola</h4>
       <div class="ui form">
         <div class="field">
           <textarea id="passkeyResponseInput" rows="4" placeholder='Paste the JSON returned by the console here...'></textarea>
@@ -1505,9 +1507,9 @@
       </div>
     </div>
     <div class="actions">
-      <div class="ui cancel button secondary">Close</div>
+      <div class="ui cancel button secondary">Cerrar</div>
       <div class="ui positive right labeled icon button" id="sendPasskeyBtn" onclick="submitPasskeyResponse()">
-        Send Response
+        Enviar respuesta
         <i class="checkmark icon"></i>
       </div>
     </div>

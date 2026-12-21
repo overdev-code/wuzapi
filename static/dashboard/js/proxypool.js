@@ -127,7 +127,7 @@ function openProxyPoolModal(id) {
   // The API never returns the proxy password, so editing starts from an empty
   // field and the URL is only sent when the admin types a new one.
   $('#proxyPoolUrl').val('');
-  $('#proxyPoolUrl').attr('placeholder', entry ? entry.proxy_url : 'socks5://user:pass@203.0.113.10:1080 or http://203.0.113.10:3128');
+  $('#proxyPoolUrl').attr('placeholder', entry ? entry.proxy_url : 'socks5://usuario:clave@203.0.113.10:1080 o http://203.0.113.10:3128');
   $('#proxyPoolUrlHelp').text(entry
     ? 'Déjalo vacío para conservar la URL actual. Una URL nueva se aplicará en la próxima conexión.'
     : 'Solo se admiten proxies http:// y socks5://.');
@@ -220,7 +220,7 @@ async function deleteProxyPoolEntry(id) {
       setProxyPoolError('#proxyPoolError', result.error || 'No se pudo eliminar el proxy');
     }
   } catch (error) {
-    setProxyPoolError('#proxyPoolError', 'Failed to delete proxy');
+    setProxyPoolError('#proxyPoolError', 'No se pudo eliminar el proxy');
   }
   proxyPoolDeletingId = null;
 }
@@ -243,10 +243,10 @@ async function releaseProxyPool(userId) {
 function instanceProxyLabel(instance) {
   if (instance.proxy_pool_id) {
     const name = proxyPoolEntryName(instance.proxy_pool_id);
-    return `<div class="ui teal horizontal label" title="Assigned from the proxy pool"><i class="sitemap icon"></i><span class="proxy-pool-name" data-proxy-pool-id="${instance.proxy_pool_id}">${escapeHtml(name)}</span></div>`;
+    return `<div class="ui teal horizontal label" title="Asignado desde el pool de proxies"><i class="sitemap icon"></i><span class="proxy-pool-name" data-proxy-pool-id="${instance.proxy_pool_id}">${escapeHtml(name)}</span></div>`;
   }
   if (instance.proxy_config && instance.proxy_config.enabled) {
-    return '<div class="ui blue horizontal label" title="Proxy set on the instance">Custom</div>';
+    return '<div class="ui blue horizontal label" title="Proxy configurado en la instancia">Personalizado</div>';
   }
   return '<span style="color: #888;">None</span>';
 }

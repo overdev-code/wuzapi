@@ -29,25 +29,25 @@ function getGroupTypeInfo(groupData) {
     switch (tipo) {
         case "COMMUNITY":
             return {
-                label: "Community",
+                label: "Comunidad",
                 icon: "building",
                 color: "purple",
-                description: "Main community"
+                description: "Comunidad principal"
             };
         case "COMMUNITY_GROUP":
             return {
-                label: "Community Group",
+                label: "Grupo de comunidad",
                 icon: "users",
                 color: "blue",
-                description: "Group within community"
+                description: "Grupo dentro de una comunidad"
             };
         case "NORMAL_GROUP":
         default:
             return {
-                label: "Group",
+                label: "Grupo",
                 icon: "users",
                 color: "green",
-                description: "Regular group"
+                description: "Grupo normal"
             };
     }
 }
@@ -155,7 +155,7 @@ function initializeGroupsModals() {
             
             // Show success state
             statusDiv.removeClass('info').addClass('success');
-            statusText.html('<i class="check icon"></i> Contacts loaded successfully! You can now select participants.');
+            statusText.html('<i class="check icon"></i> Contactos cargados correctamente. Ya puedes seleccionar participantes.');
             
             // Hide status after 3 seconds
             setTimeout(() => {
@@ -165,7 +165,7 @@ function initializeGroupsModals() {
         } catch (error) {
             console.error('Error loading contacts:', error);
             statusDiv.removeClass('info').addClass('error');
-            statusText.html('<i class="exclamation triangle icon"></i> Failed to load contacts. Please try again.');
+            statusText.html('<i class="exclamation triangle icon"></i> No se pudieron cargar los contactos. Inténtalo de nuevo.');
         } finally {
             button.removeClass('loading').prop('disabled', false);
         }
@@ -186,7 +186,7 @@ function initializeGroupsModals() {
             populateAddParticipantsDropdown();
             
             statusDiv.removeClass('info').addClass('success');
-            statusText.html('<i class="check icon"></i> Contacts loaded successfully!');
+            statusText.html('<i class="check icon"></i> Contactos cargados correctamente.');
             
             setTimeout(() => {
                 statusDiv.fadeOut();
@@ -195,7 +195,7 @@ function initializeGroupsModals() {
         } catch (error) {
             console.error('Error loading contacts:', error);
             statusDiv.removeClass('info').addClass('error');
-            statusText.html('<i class="exclamation triangle icon"></i> Failed to load contacts. Please try again.');
+            statusText.html('<i class="exclamation triangle icon"></i> No se pudieron cargar los contactos. Inténtalo de nuevo.');
         } finally {
             button.removeClass('loading').prop('disabled', false);
         }
@@ -314,12 +314,12 @@ async function loadGroups() {
             groupsCache = response.data;
             displayGroups(response.data.Groups || []);
         } else {
-            showError('Failed to load groups: ' + (response.error || 'Unknown error'));
+            showError('No se pudieron cargar los grupos: ' + (response.error || 'Error desconocido'));
             $('#noGroupsMessage').removeClass('hidden');
         }
     } catch (error) {
         console.error('Error loading groups:', error);
-        showError('Error loading groups');
+        showError('Error al cargar los grupos');
         $('#noGroupsMessage').removeClass('hidden');
     } finally {
         $('#groupsLoading').removeClass('active');
@@ -381,42 +381,42 @@ function createGroupListItem(group) {
     const typeInfo = getGroupTypeInfo(group);
     
     // Format creation date
-    const createdDate = group.GroupCreated ? new Date(group.GroupCreated).toLocaleDateString('en-US') : 'Unknown';
+    const createdDate = group.GroupCreated ? new Date(group.GroupCreated).toLocaleDateString('en-US') : 'Desconocido';
     
     // Truncate topic if too long
-    const topic = group.Topic || 'No description';
+    const topic = group.Topic || 'Sin descripción';
     const truncatedTopic = truncateText(topic, 100);
     
     // User role badge
     let userRoleBadge = '';
     if (isSuperAdmin) {
-        userRoleBadge = '<span class="ui mini red label"><i class="shield icon"></i>Super Admin</span>';
+        userRoleBadge = '<span class="ui mini red label"><i class="shield icon"></i>Superadministrador</span>';
     } else if (isAdmin) {
-        userRoleBadge = '<span class="ui mini orange label"><i class="star icon"></i>Admin</span>';
+        userRoleBadge = '<span class="ui mini orange label"><i class="star icon"></i>Administrador</span>';
     }
     
     // Build features badges
     let featureBadges = '';
     if (group.IsAnnounce) {
-        featureBadges += '<span class="ui mini grey label"><i class="announcement icon"></i>Admins only</span>';
+        featureBadges += '<span class="ui mini grey label"><i class="announcement icon"></i>Solo administradores</span>';
     }
     if (group.IsLocked) {
-        featureBadges += '<span class="ui mini grey label"><i class="lock icon"></i>Locked</span>';
+        featureBadges += '<span class="ui mini grey label"><i class="lock icon"></i>Bloqueado</span>';
     }
     if (group.IsEphemeral && group.DisappearingTimer) {
         const timerText = formatDisappearingTimer(group.DisappearingTimer);
-        featureBadges += `<span class="ui mini grey label"><i class="clock icon"></i>Disappears in ${timerText}</span>`;
+        featureBadges += `<span class="ui mini grey label"><i class="clock icon"></i>Desaparece en ${timerText}</span>`;
     }
     if (group.IsJoinApprovalRequired) {
-        featureBadges += '<span class="ui mini grey label"><i class="checkmark icon"></i>Approval required</span>';
+        featureBadges += '<span class="ui mini grey label"><i class="checkmark icon"></i>Aprobación requerida</span>';
     }
     
     // Show linked parent for community groups
     let parentInfo = '';
-    if (typeInfo.label === 'Community Group' && group.LinkedParentJID) {
+    if (typeInfo.label === 'Grupo de comunidad' && group.LinkedParentJID) {
         const parentGroup = groupsCache.Groups ? groupsCache.Groups.find(g => g.JID === group.LinkedParentJID) : null;
-        const parentName = parentGroup ? parentGroup.Name : 'Unknown Community';
-        parentInfo = `<div class="meta"><i class="sitemap icon"></i>Part of: ${escapeHtml(parentName)}</div>`;
+        const parentName = parentGroup ? parentGroup.Name : 'Comunidad desconocida';
+        parentInfo = `<div class="meta"><i class="sitemap icon"></i>Parte de: ${escapeHtml(parentName)}</div>`;
     }
     
     return `
@@ -428,24 +428,24 @@ function createGroupListItem(group) {
                 <div class="eleven wide column">
                     <div class="content">
                         <div class="header">
-                            ${escapeHtml(group.Name || 'Unnamed group')}
+                            ${escapeHtml(group.Name || 'Grupo sin nombre')}
                             <span class="ui mini ${typeInfo.color} basic label">${typeInfo.label}</span>
                             ${userRoleBadge}
                         </div>
                         ${parentInfo}
                         <div class="description group-description" data-full-text="${escapeHtml(topic)}">
                             ${escapeHtml(truncatedTopic)}
-                            ${topic.length > 100 ? ' <a href="#" class="read-more-link" onclick="toggleDescription(this)">Read more</a>' : ''}
+                            ${topic.length > 100 ? ' <a href="#" class="read-more-link" onclick="toggleDescription(this)">Leer más</a>' : ''}
                         </div>
                         <div class="meta">
-                            <span><i class="users icon"></i>${participantCount} participants</span>
-                            ${admins.length > 0 ? `<span><i class="star icon"></i>${admins.length} admins</span>` : ''}
-                            ${superAdmins.length > 0 ? `<span><i class="shield icon"></i>${superAdmins.length} super admins</span>` : ''}
-                            <span><i class="calendar icon"></i>Created ${createdDate}</span>
+                            <span><i class="users icon"></i>${participantCount} participantes</span>
+                            ${admins.length > 0 ? `<span><i class="star icon"></i>${admins.length} administradores</span>` : ''}
+                            ${superAdmins.length > 0 ? `<span><i class="shield icon"></i>${superAdmins.length} superadministradores</span>` : ''}
+                            <span><i class="calendar icon"></i>Creado ${createdDate}</span>
                         </div>
                         <div class="meta">
                             <span><i class="hashtag icon"></i><code>${group.JID}</code></span>
-                            <a href="#" onclick="copyGroupId(event, '${group.JID}')"><i class="copy icon"></i>Copy ID</a>
+                            <a href="#" onclick="copyGroupId(event, '${group.JID}')"><i class="copy icon"></i>Copiar ID</a>
                         </div>
                         <div class="meta">
                             ${featureBadges}
@@ -455,11 +455,11 @@ function createGroupListItem(group) {
                 <div class="four wide column right aligned">
                     <div class="ui small buttons">
                         <button class="ui primary button" onclick="viewGroupDetails('${group.JID}')">
-                            <i class="eye icon"></i> View
+                            <i class="eye icon"></i> Ver
                         </button>
                         ${(isAdmin || isSuperAdmin) ? 
                             `<button class="ui secondary button" onclick="manageGroup('${group.JID}')">
-                                <i class="settings icon"></i> Manage
+                                <i class="settings icon"></i> Administrar
                             </button>` : ''
                         }
                     </div>
@@ -480,7 +480,7 @@ async function viewGroupDetails(groupJID) {
             populateGroupDetailsModal(response.data);
             $('#modalGroupDetails').modal('show');
         } else {
-            showError('Failed to load group details: ' + (response.error || response.message || 'Unknown error'));
+            showError('No se pudo cargar los detalles del grupo: ' + (response.error || response.message || 'Error desconocido'));
         }
     } catch (error) {
         console.error('Error loading group details:', error);
@@ -506,9 +506,9 @@ function populateGroupDetailsModal(groupData) {
         });
     }
     
-    $('#groupDetailsTitle').text(groupData.Name || 'Group Details');
-    $('#groupDetailsName').text(groupData.Name || 'Unnamed group');
-    $('#groupDetailsDescription').text(groupData.Topic || 'No description');
+    $('#groupDetailsTitle').text(groupData.Name || 'Detalles del grupo');
+    $('#groupDetailsName').text(groupData.Name || 'Grupo sin nombre');
+    $('#groupDetailsDescription').text(groupData.Topic || 'Sin descripción');
     $('#groupDetailsParticipants').text((groupData.Participants || []).length + ' participants');
     
     // Format creation date
@@ -516,24 +516,24 @@ function populateGroupDetailsModal(groupData) {
         year: 'numeric',
         month: 'long',
         day: 'numeric'
-    }) : 'Unknown';
+    }) : 'Desconocido';
     $('#groupDetailsCreated').text(createdDate);
 
     // Show group type and features
     let featuresText = `${typeInfo.label}`;
-    if (groupData.IsAnnounce) featuresText += ', Admins only';
-    if (groupData.IsLocked) featuresText += ', Locked';
+    if (groupData.IsAnnounce) featuresText += ', Solo administradores';
+    if (groupData.IsLocked) featuresText += ', Bloqueado';
     if (groupData.IsEphemeral && groupData.DisappearingTimer) {
         const timerText = formatDisappearingTimer(groupData.DisappearingTimer);
-        featuresText += `, Disappearing messages (${timerText})`;
+        featuresText += `, Mensajes temporales (${timerText})`;
     }
-    if (groupData.IsJoinApprovalRequired) featuresText += ', Approval required';
+    if (groupData.IsJoinApprovalRequired) featuresText += ', Aprobación requerida';
     
     // Add group features info
     if ($('#groupDetailsFeatures').length === 0) {
         $('#groupDetailsCreated').parent().after(`
             <div class="item">
-                <div class="header">Type & Features</div>
+                <div class="header">Tipo y características</div>
                 <div id="groupDetailsFeatures">${featuresText}</div>
             </div>
         `);
@@ -542,14 +542,14 @@ function populateGroupDetailsModal(groupData) {
     }
 
     // Show linked parent for community groups
-    if (typeInfo.label === 'Community Group' && groupData.LinkedParentJID) {
+    if (typeInfo.label === 'Grupo de comunidad' && groupData.LinkedParentJID) {
         const parentGroup = groupsCache.Groups ? groupsCache.Groups.find(g => g.JID === groupData.LinkedParentJID) : null;
-        const parentName = parentGroup ? parentGroup.Name : 'Unknown Community';
+        const parentName = parentGroup ? parentGroup.Name : 'Comunidad desconocida';
         
         if ($('#groupDetailsParent').length === 0) {
             $('#groupDetailsFeatures').parent().after(`
                 <div class="item">
-                    <div class="header">Parent Community</div>
+                    <div class="header">Comunidad principal</div>
                     <div id="groupDetailsParent">${escapeHtml(parentName)}</div>
                 </div>
             `);
@@ -579,7 +579,7 @@ function populateGroupDetailsModal(groupData) {
 
     if (groupData.Participants && groupData.Participants.length > 0) {
         groupData.Participants.forEach(participant => {
-            const phone = participant.JID ? participant.JID.split('@')[0] : 'Unknown';
+            const phone = participant.JID ? participant.JID.split('@')[0] : 'Desconocido';
             const participantIsAdmin = participant.IsAdmin || false;
             const participantIsSuperAdmin = participant.IsSuperAdmin || false;
             const currentUserPhone = extractPhoneFromJID(currentUserJID);
@@ -594,8 +594,8 @@ function populateGroupDetailsModal(groupData) {
                 
                 // Remove button - available for admins
                 buttons.push(`
-                    <button class="ui mini red button" onclick="removeParticipant('${participant.JID}')" title="Remove from group">
-                        <i class="minus icon"></i> Remove
+                    <button class="ui mini red button" onclick="removeParticipant('${participant.JID}')" title="Eliminar del grupo">
+                        <i class="minus icon"></i> Eliminar
                     </button>
                 `);
                 
@@ -605,23 +605,23 @@ function populateGroupDetailsModal(groupData) {
                     if (!participantIsAdmin && !participantIsSuperAdmin) {
                         // Promote to admin
                         buttons.push(`
-                            <button class="ui mini orange button" onclick="promoteParticipant('${participant.JID}')" title="Promote to admin">
-                                <i class="star icon"></i> Promote
+                            <button class="ui mini orange button" onclick="promoteParticipant('${participant.JID}')" title="Ascender a administrador">
+                                <i class="star icon"></i> Ascender
                             </button>
                         `);
                     } else if (participantIsAdmin && !participantIsSuperAdmin) {
                         // Demote from admin
                         buttons.push(`
-                            <button class="ui mini grey button" onclick="demoteParticipant('${participant.JID}')" title="Demote from admin">
-                                <i class="star outline icon"></i> Demote
+                            <button class="ui mini grey button" onclick="demoteParticipant('${participant.JID}')" title="Degradar de administrador">
+                                <i class="star outline icon"></i> Degradar
                             </button>
                         `);
                     }
                 } else if (isAdmin && !participantIsAdmin && !participantIsSuperAdmin) {
                     // Regular admins can only promote regular users to admin
                     buttons.push(`
-                        <button class="ui mini orange button" onclick="promoteParticipant('${participant.JID}')" title="Promote to admin">
-                            <i class="star icon"></i> Promote
+                        <button class="ui mini orange button" onclick="promoteParticipant('${participant.JID}')" title="Ascender a administrador">
+                            <i class="star icon"></i> Ascender
                         </button>
                     `);
                 }
@@ -644,9 +644,9 @@ function populateGroupDetailsModal(groupData) {
                         </div>
                         <div class="participant-actions">
                             <div class="participant-labels">
-                                ${participantIsSuperAdmin ? '<span class="ui mini red label"><i class="shield icon"></i>Super Admin</span>' : 
-                                  participantIsAdmin ? '<span class="ui mini orange label"><i class="star icon"></i>Admin</span>' : ''}
-                                ${isCurrentUser ? '<span class="ui mini blue label">You</span>' : ''}
+                                ${participantIsSuperAdmin ? '<span class="ui mini red label"><i class="shield icon"></i>Superadministrador</span>' : 
+                                  participantIsAdmin ? '<span class="ui mini orange label"><i class="star icon"></i>Administrador</span>' : ''}
+                                ${isCurrentUser ? '<span class="ui mini blue label">Tú</span>' : ''}
                             </div>
                             ${actionButtons}
                         </div>
@@ -656,12 +656,12 @@ function populateGroupDetailsModal(groupData) {
             participantsList.append(participantItem);
         });
     } else {
-        participantsList.append('<div class="item">No participants found</div>');
+        participantsList.append('<div class="item">No se encontraron participantes</div>');
     }
 }
 
 function createParticipantItem(participant) {
-    const phone = participant.JID ? participant.JID.split('@')[0] : 'Unknown';
+    const phone = participant.JID ? participant.JID.split('@')[0] : 'Desconocido';
     const isAdmin = participant.IsAdmin || false;
     const isSuperAdmin = participant.IsSuperAdmin || false;
     
@@ -680,9 +680,9 @@ function createParticipantItem(participant) {
                 </div>
                 <div class="participant-actions">
                     <div class="participant-labels">
-                        ${isSuperAdmin ? '<span class="ui mini red label"><i class="shield icon"></i>Super Admin</span>' : 
-                          isAdmin ? '<span class="ui mini orange label"><i class="star icon"></i>Admin</span>' : ''}
-                        ${isCurrentUser ? '<span class="ui mini blue label">You</span>' : ''}
+                        ${isSuperAdmin ? '<span class="ui mini red label"><i class="shield icon"></i>Superadministrador</span>' : 
+                          isAdmin ? '<span class="ui mini orange label"><i class="star icon"></i>Administrador</span>' : ''}
+                        ${isCurrentUser ? '<span class="ui mini blue label">Tú</span>' : ''}
                     </div>
                 </div>
             </div>
@@ -693,9 +693,9 @@ function createParticipantItem(participant) {
 function copyGroupId(event, jid) {
     event.preventDefault();
     navigator.clipboard.writeText(jid).then(() => {
-        $.toast({ class: 'success', message: 'Group ID copied to clipboard!' });
+        $.toast({ class: 'success', message: 'ID del grupo copiado al portapapeles.' });
     }).catch(() => {
-        $.toast({ class: 'error', message: 'Failed to copy group ID' });
+        $.toast({ class: 'error', message: 'No se pudo copiar el ID del grupo' });
     });
 }
 
@@ -717,11 +717,11 @@ function filterGroups() {
         }
         
         // Apply type filter
-        if (filterType === 'community' && !groupType.includes('community')) {
+        if (filterType === 'community' && !groupType.includes('comunidad')) {
             showItem = false;
-        } else if (filterType === 'normal' && groupType !== 'group') {
+        } else if (filterType === 'normal' && groupType !== 'grupo') {
             showItem = false;
-        } else if (filterType === 'community_group' && groupType !== 'community group') {
+        } else if (filterType === 'community_group' && groupType !== 'grupo de comunidad') {
             showItem = false;
         }
         
@@ -744,11 +744,11 @@ function showCreateGroupModal() {
     
     // Reset dropdown
     dropdown.dropdown('clear');
-    dropdown.find('.menu').html('<div class="item disabled">No contacts loaded</div>');
+    dropdown.find('.menu').html('<div class="item disabled">No hay contactos cargados</div>');
     
     // Show initial status message
     statusDiv.show().removeClass('success error').addClass('info');
-    statusText.html('<i class="info circle icon"></i> Click "Load Contacts" to populate the participants list.');
+    statusText.html('<i class="info circle icon"></i> Haz clic en "Cargar contactos" para llenar la lista de participantes.');
     
     $('#modalCreateGroup').modal('show');
 }
@@ -785,10 +785,10 @@ function populateParticipantsDropdown() {
         });
         
         // Update dropdown placeholder
-        $('#participantsDropdown .default.text').text('Select participants');
+        $('#participantsDropdown .default.text').text('Selecciona participantes');
     } else {
-        dropdown.append('<div class="item disabled">No contacts loaded. Click "Load Contacts" to populate the list.</div>');
-        $('#participantsDropdown .default.text').text('Load contacts first');
+        dropdown.append('<div class="item disabled">No hay contactos cargados. Haz clic en "Cargar contactos" para llenar la lista.</div>');
+        $('#participantsDropdown .default.text').text('Carga los contactos primero');
     }
     
     $('#participantsDropdown').dropdown('refresh');
@@ -803,7 +803,7 @@ async function createGroup() {
         const participants = $('#participantsDropdown').dropdown('get value');
         
         if (!groupName || !participants || participants.length === 0) {
-            showError('Please fill in all required fields');
+            showError('Completa todos los campos obligatorios');
             return;
         }
         
@@ -832,11 +832,11 @@ async function createGroup() {
             $('#participantsDropdown').dropdown('clear');
             loadGroups(); // Refresh groups list
         } else {
-            showError('Failed to create group: ' + (response.error || 'Unknown error'));
+            showError('No se pudo crear el grupo: ' + (response.error || 'Error desconocido'));
         }
     } catch (error) {
         console.error('Error creating group:', error);
-        showError('Error creating group');
+        showError('Error al crear el grupo');
     }
 }
 
@@ -848,7 +848,7 @@ async function previewGroup() {
     try {
         const inviteCode = $('input[name="inviteCode"]').val().trim();
         if (!inviteCode) {
-            showError('Please enter an invite code or link');
+            showError('Ingresa un código o enlace de invitación');
             return;
         }
         
@@ -860,11 +860,11 @@ async function previewGroup() {
         if (response.success && response.data) {
             displayGroupPreview(response.data);
         } else {
-            showError('Failed to get group preview: ' + (response.error || 'Invalid invite code'));
+            showError('No se pudo obtener la vista previa: ' + (response.error || 'Código de invitación inválido'));
         }
     } catch (error) {
         console.error('Error previewing group:', error);
-        showError('Error previewing group');
+        showError('Error al obtener la vista previa');
     }
 }
 
@@ -880,8 +880,8 @@ function displayGroupPreview(groupData) {
                 </div>
             </div>
             <div class="twelve wide column">
-                <h4>${escapeHtml(groupData.Name || 'Unnamed Group')}</h4>
-                <p>${escapeHtml(groupData.Topic || 'No description')}</p>
+                <h4>${escapeHtml(groupData.Name || 'Grupo sin nombre')}</h4>
+                <p>${escapeHtml(groupData.Topic || 'Sin descripción')}</p>
                 <p><strong>Participants:</strong> ${groupData.Size || 0}</p>
             </div>
         </div>
@@ -894,7 +894,7 @@ async function joinGroup() {
     try {
         const inviteCode = $('input[name="inviteCode"]').val().trim();
         if (!inviteCode) {
-            showError('Please enter an invite code or link');
+            showError('Ingresa un código o enlace de invitación');
             return;
         }
         
@@ -909,11 +909,11 @@ async function joinGroup() {
             $('#groupPreviewContainer').addClass('hidden');
             loadGroups(); // Refresh groups list
         } else {
-            showError('Failed to join group: ' + (response.error || 'Unknown error'));
+            showError('No se pudo unir al grupo: ' + (response.error || 'Error desconocido'));
         }
     } catch (error) {
         console.error('Error joining group:', error);
-        showError('Error joining group');
+        showError('Error al unirse al grupo');
     }
 }
 
@@ -1111,11 +1111,11 @@ function toggleDescription(element) {
     const descriptionDiv = element.parentElement;
     const fullText = descriptionDiv.getAttribute('data-full-text');
     
-    if (element.textContent.trim() === 'Read more') {
-        descriptionDiv.innerHTML = escapeHtml(fullText) + ' <a href="#" class="read-more-link" onclick="toggleDescription(this)">Read less</a>';
+    if (element.textContent.trim() === 'Leer más') {
+        descriptionDiv.innerHTML = escapeHtml(fullText) + ' <a href="#" class="read-more-link" onclick="toggleDescription(this)">Leer menos</a>';
     } else {
         const truncated = truncateText(fullText, 100);
-        descriptionDiv.innerHTML = escapeHtml(truncated) + ' <a href="#" class="read-more-link" onclick="toggleDescription(this)">Read more</a>';
+        descriptionDiv.innerHTML = escapeHtml(truncated) + ' <a href="#" class="read-more-link" onclick="toggleDescription(this)">Leer más</a>';
     }
 }
 
@@ -1123,7 +1123,7 @@ function openGroupChat(groupJID) {
     // This would open the chat interface for the group
     // Implementation depends on your chat interface
     //console.log('Opening chat for group:', groupJID);
-    showSuccess('Chat functionality would be opened here');
+    showSuccess('Aquí se abriría la función de chat');
 }
 
 function manageGroup(groupJID) {
@@ -1204,7 +1204,7 @@ function showGroupSettingsModal() {
 function showGroupInviteLinkModal() {
     if (!currentGroupId) return;
     
-    $('#currentInviteLink').val('Loading...');
+    $('#currentInviteLink').val('Cargando...');
     $('#modalGroupInviteLink').modal('show');
     
     // Load current invite link
@@ -1212,11 +1212,11 @@ function showGroupInviteLinkModal() {
         if (response.success && response.data && response.data.InviteLink) {
             $('#currentInviteLink').val(response.data.InviteLink);
         } else {
-            $('#currentInviteLink').val('Failed to load invite link');
+            $('#currentInviteLink').val('No se pudo cargar el enlace de invitación');
         }
     }).catch(error => {
         console.error('Error loading invite link:', error);
-        $('#currentInviteLink').val('Error loading invite link');
+        $('#currentInviteLink').val('Error al cargar el enlace de invitación');
     });
 }
 
@@ -1244,7 +1244,7 @@ function populateCurrentParticipantsList() {
         const currentUserIsAdmin = checkIfUserIsAdmin(groupData, currentUserJID);
         
         groupData.Participants.forEach(participant => {
-            const phone = participant.JID ? participant.JID.split('@')[0] : 'Unknown';
+            const phone = participant.JID ? participant.JID.split('@')[0] : 'Desconocido';
             const participantIsAdmin = participant.IsAdmin || false;
             const participantIsSuperAdmin = participant.IsSuperAdmin || false;
             const currentUserPhone = extractPhoneFromJID(currentUserJID);
@@ -1259,8 +1259,8 @@ function populateCurrentParticipantsList() {
                 
                 // Remove button - available for admins
                 buttons.push(`
-                    <button class="ui mini red button" onclick="removeParticipant('${participant.JID}')" title="Remove from group">
-                        <i class="minus icon"></i> Remove
+                    <button class="ui mini red button" onclick="removeParticipant('${participant.JID}')" title="Eliminar del grupo">
+                        <i class="minus icon"></i> Eliminar
                     </button>
                 `);
                 
@@ -1270,23 +1270,23 @@ function populateCurrentParticipantsList() {
                     if (!participantIsAdmin && !participantIsSuperAdmin) {
                         // Promote to admin
                         buttons.push(`
-                            <button class="ui mini orange button" onclick="promoteParticipant('${participant.JID}')" title="Promote to admin">
-                                <i class="star icon"></i> Promote
+                            <button class="ui mini orange button" onclick="promoteParticipant('${participant.JID}')" title="Ascender a administrador">
+                                <i class="star icon"></i> Ascender
                             </button>
                         `);
                     } else if (participantIsAdmin && !participantIsSuperAdmin) {
                         // Demote from admin
                         buttons.push(`
-                            <button class="ui mini grey button" onclick="demoteParticipant('${participant.JID}')" title="Demote from admin">
-                                <i class="star outline icon"></i> Demote
+                            <button class="ui mini grey button" onclick="demoteParticipant('${participant.JID}')" title="Degradar de administrador">
+                                <i class="star outline icon"></i> Degradar
                             </button>
                         `);
                     }
                 } else if (currentUserIsAdmin && !participantIsAdmin && !participantIsSuperAdmin) {
                     // Regular admins can only promote regular users to admin
                     buttons.push(`
-                        <button class="ui mini orange button" onclick="promoteParticipant('${participant.JID}')" title="Promote to admin">
-                            <i class="star icon"></i> Promote
+                        <button class="ui mini orange button" onclick="promoteParticipant('${participant.JID}')" title="Ascender a administrador">
+                            <i class="star icon"></i> Ascender
                         </button>
                     `);
                 }
@@ -1309,9 +1309,9 @@ function populateCurrentParticipantsList() {
                         </div>
                         <div class="participant-actions">
                             <div class="participant-labels">
-                                ${participantIsSuperAdmin ? '<span class="ui mini red label"><i class="shield icon"></i>Super Admin</span>' : 
-                                  participantIsAdmin ? '<span class="ui mini orange label"><i class="star icon"></i>Admin</span>' : ''}
-                                ${isCurrentUser ? '<span class="ui mini blue label">You</span>' : ''}
+                                ${participantIsSuperAdmin ? '<span class="ui mini red label"><i class="shield icon"></i>Superadministrador</span>' : 
+                                  participantIsAdmin ? '<span class="ui mini orange label"><i class="star icon"></i>Administrador</span>' : ''}
+                                ${isCurrentUser ? '<span class="ui mini blue label">Tú</span>' : ''}
                             </div>
                             ${actionButtons}
                         </div>
@@ -1343,10 +1343,10 @@ function populateAddParticipantsDropdown() {
             }
         });
         
-        $('#addParticipantsDropdown .default.text').text('Select contacts to add');
+        $('#addParticipantsDropdown .default.text').text('Selecciona contactos para agregar');
     } else {
-        dropdown.append('<div class="item disabled">No contacts loaded. Click "Load Contacts" to populate the list.</div>');
-        $('#addParticipantsDropdown .default.text').text('Load contacts first');
+        dropdown.append('<div class="item disabled">No hay contactos cargados. Haz clic en "Cargar contactos" para llenar la lista.</div>');
+        $('#addParticipantsDropdown .default.text').text('Carga los contactos primero');
     }
     
     $('#addParticipantsDropdown').dropdown('refresh');
@@ -1360,7 +1360,7 @@ async function saveGroupInfo() {
     const groupDescription = $('#editGroupDescriptionInput').val().trim();
     
     if (!groupName) {
-        showError('Group name is required');
+        showError('El nombre del grupo es obligatorio');
         return;
     }
     
@@ -1368,14 +1368,14 @@ async function saveGroupInfo() {
         // Update group name
         const nameResponse = await updateGroupName(currentGroupId, groupName);
         if (!nameResponse.success) {
-            throw new Error('Failed to update group name: ' + (nameResponse.error || 'Unknown error'));
+            throw new Error('No se pudo actualizar el nombre del grupo: ' + (nameResponse.error || 'Error desconocido'));
         }
         
         // Update group description if provided
         if (groupDescription) {
             const topicResponse = await updateGroupTopic(currentGroupId, groupDescription);
             if (!topicResponse.success) {
-                throw new Error('Failed to update group description: ' + (topicResponse.error || 'Unknown error'));
+                throw new Error('No se pudo actualizar la descripción del grupo: ' + (topicResponse.error || 'Error desconocido'));
             }
         }
         
@@ -1404,19 +1404,19 @@ async function saveGroupSettings() {
         // Update announce setting
         const announceResponse = await updateGroupAnnounce(currentGroupId, announceOnly);
         if (!announceResponse.success) {
-            throw new Error('Failed to update announce setting');
+            throw new Error('No se pudo actualizar la configuración de anuncios');
         }
         
         // Update locked setting
         const lockedResponse = await updateGroupLocked(currentGroupId, locked);
         if (!lockedResponse.success) {
-            throw new Error('Failed to update locked setting');
+            throw new Error('No se pudo actualizar la configuración de bloqueo');
         }
         
         // Update disappearing timer
         const ephemeralResponse = await updateGroupEphemeral(currentGroupId, disappearingTimer);
         if (!ephemeralResponse.success) {
-            throw new Error('Failed to update disappearing timer');
+            throw new Error('No se pudo actualizar el temporizador de mensajes');
         }
         
         showSuccess('Group settings updated successfully!');
@@ -1438,7 +1438,7 @@ async function addParticipants() {
     
     const selectedParticipants = $('#addParticipantsDropdown').dropdown('get value');
     if (!selectedParticipants || selectedParticipants.length === 0) {
-        showError('Please select participants to add');
+        showError('Selecciona participantes para agregar');
         return;
     }
     
@@ -1462,7 +1462,7 @@ async function addParticipants() {
                 viewGroupDetails(currentGroupId);
             }, 1000);
         } else {
-            throw new Error(response.error || 'Unknown error');
+            throw new Error(response.error || 'Error desconocido');
         }
         
     } catch (error) {
@@ -1474,7 +1474,7 @@ async function addParticipants() {
 async function removeParticipant(participantJID) {
     if (!currentGroupId || !participantJID) return;
     
-    if (!confirm('Are you sure you want to remove this participant from the group?')) {
+    if (!confirm('¿Seguro que deseas eliminar a este participante del grupo?')) {
         return;
     }
     
@@ -1496,7 +1496,7 @@ async function removeParticipant(participantJID) {
                 viewGroupDetails(currentGroupId);
             }, 1000);
         } else {
-            throw new Error(response.error || 'Unknown error');
+            throw new Error(response.error || 'Error desconocido');
         }
         
     } catch (error) {
@@ -1508,7 +1508,7 @@ async function removeParticipant(participantJID) {
 async function promoteParticipant(participantJID) {
     if (!currentGroupId || !participantJID) return;
     
-    if (!confirm('Are you sure you want to promote this participant to admin?')) {
+    if (!confirm('¿Seguro que deseas ascender a este participante a administrador?')) {
         return;
     }
     
@@ -1529,7 +1529,7 @@ async function promoteParticipant(participantJID) {
                 viewGroupDetails(currentGroupId);
             }, 1000);
         } else {
-            throw new Error(response.error || 'Unknown error');
+            throw new Error(response.error || 'Error desconocido');
         }
         
     } catch (error) {
@@ -1541,7 +1541,7 @@ async function promoteParticipant(participantJID) {
 async function demoteParticipant(participantJID) {
     if (!currentGroupId || !participantJID) return;
     
-    if (!confirm('Are you sure you want to demote this admin to regular participant?')) {
+    if (!confirm('¿Seguro que deseas degradar a este administrador a participante normal?')) {
         return;
     }
     
@@ -1562,7 +1562,7 @@ async function demoteParticipant(participantJID) {
                 viewGroupDetails(currentGroupId);
             }, 1000);
         } else {
-            throw new Error(response.error || 'Unknown error');
+            throw new Error(response.error || 'Error desconocido');
         }
         
     } catch (error) {
@@ -1573,8 +1573,8 @@ async function demoteParticipant(participantJID) {
 
 async function copyInviteLink() {
     const inviteLink = $('#currentInviteLink').val();
-    if (!inviteLink || inviteLink === 'Loading...' || inviteLink.includes('Failed') || inviteLink.includes('Error')) {
-        showError('No valid invite link to copy');
+    if (!inviteLink || inviteLink === 'Cargando...' || inviteLink.includes('Failed') || inviteLink.includes('Error')) {
+        showError('No hay un enlace válido para copiar');
         return;
     }
     
@@ -1583,14 +1583,14 @@ async function copyInviteLink() {
         showSuccess('Invite link copied to clipboard!');
     } catch (error) {
         console.error('Error copying to clipboard:', error);
-        showError('Failed to copy invite link');
+        showError('No se pudo copiar el enlace de invitación');
     }
 }
 
 async function resetInviteLink() {
     if (!currentGroupId) return;
     
-    if (!confirm('Are you sure you want to reset the invite link? This will invalidate the current link.')) {
+    if (!confirm('¿Seguro que deseas restablecer el enlace? El enlace actual dejará de ser válido.')) {
         return;
     }
     
@@ -1603,12 +1603,12 @@ async function resetInviteLink() {
             $('#currentInviteLink').val(response.data.InviteLink);
             showSuccess('Invite link reset successfully!');
         } else {
-            throw new Error(response.error || 'Unknown error');
+            throw new Error(response.error || 'Error desconocido');
         }
         
     } catch (error) {
         console.error('Error resetting invite link:', error);
-        $('#currentInviteLink').val('Error resetting invite link');
+        $('#currentInviteLink').val('Error al restablecer el enlace de invitación');
         showError('Error resetting invite link: ' + error.message);
     }
 }
@@ -1616,7 +1616,7 @@ async function resetInviteLink() {
 async function removeGroupPhoto() {
     if (!currentGroupId) return;
     
-    if (!confirm('Are you sure you want to remove the group photo?')) {
+    if (!confirm('¿Seguro que deseas quitar la foto del grupo?')) {
         return;
     }
     
@@ -1631,7 +1631,7 @@ async function removeGroupPhoto() {
                 viewGroupDetails(currentGroupId);
             }, 1000);
         } else {
-            throw new Error(response.error || 'Unknown error');
+            throw new Error(response.error || 'Error desconocido');
         }
         
     } catch (error) {
@@ -1642,7 +1642,7 @@ async function removeGroupPhoto() {
 
 async function uploadGroupPhoto(file) {
     if (!currentGroupId || !file) {
-        showError('No group selected or file provided');
+        showError('No se seleccionó un grupo o no se proporcionó un archivo');
         return;
     }
     
@@ -1667,7 +1667,7 @@ async function uploadGroupPhoto(file) {
         uploadButton = document.querySelector('#changeGroupPhotoBtn');
         if (uploadButton) {
             uploadButton.disabled = true;
-            uploadButton.innerHTML = '<i class="spinner loading icon"></i> Processing...';
+            uploadButton.innerHTML = '<i class="spinner loading icon"></i> Procesando...';
         }
         
         console.log('Starting group photo upload process...');
@@ -1683,7 +1683,7 @@ async function uploadGroupPhoto(file) {
         const processedImage = await fileToBase64(file);
         
         if (!processedImage) {
-            throw new Error('Failed to process image file');
+            throw new Error('No se pudo procesar el archivo de imagen');
         }
         
         console.log('Image processed successfully, uploading to server...');
@@ -1697,7 +1697,7 @@ async function uploadGroupPhoto(file) {
         
         // Update button text
         if (uploadButton) {
-            uploadButton.innerHTML = '<i class="spinner loading icon"></i> Uploading...';
+            uploadButton.innerHTML = '<i class="spinner loading icon"></i> Subiendo...';
         }
         
         const response = await updateGroupPhoto(currentGroupId, processedImage.base64);
@@ -1711,7 +1711,7 @@ async function uploadGroupPhoto(file) {
                 viewGroupDetails(currentGroupId);
             }, 1500);
         } else {
-            const errorMsg = response.error || 'Failed to update group photo';
+            const errorMsg = response.error || 'No se pudo actualizar la foto del grupo';
             console.error('Server error:', errorMsg);
             
             // If the error suggests a format issue, provide helpful feedback
@@ -1719,7 +1719,7 @@ async function uploadGroupPhoto(file) {
                 throw new Error('Image encoding error. Please try a different image file.');
             } else if (errorMsg.includes('format') || errorMsg.includes('data:image')) {
                 throw new Error('Image format error. Please ensure the image is in a supported format (JPEG, PNG, GIF, WebP).');
-            } else if (errorMsg.includes('Internal server error')) {
+            } else if (errorMsg.includes('Error interno del servidor')) {
                 throw new Error('Server error occurred. Please try again or contact support if the problem persists.');
             } else {
                 throw new Error(errorMsg);
@@ -1730,12 +1730,12 @@ async function uploadGroupPhoto(file) {
         console.error('Error uploading group photo:', error);
         
         // Provide more specific error messages
-        let errorMessage = 'Error uploading group photo';
-        if (error.message.includes('Network error')) {
+        let errorMessage = 'Error al subir la foto del grupo';
+        if (error.message.includes('Error de red')) {
             errorMessage = 'Network error. Please check your connection and try again.';
-        } else if (error.message.includes('Invalid image format')) {
+        } else if (error.message.includes('Formato de imagen inválido')) {
             errorMessage = 'Invalid image format. Please try a different image.';
-        } else if (error.message.includes('Failed to process')) {
+        } else if (error.message.includes('No se pudo procesar')) {
             errorMessage = 'Failed to process image. Please try a different image file.';
         } else if (error.message) {
             errorMessage += ': ' + error.message;
@@ -1747,7 +1747,7 @@ async function uploadGroupPhoto(file) {
         // Reset button state
         if (uploadButton) {
             uploadButton.disabled = false;
-            uploadButton.innerHTML = '<i class="upload icon"></i> Change Photo';
+            uploadButton.innerHTML = '<i class="upload icon"></i> Cambiar foto';
         }
     }
 }
@@ -1755,7 +1755,7 @@ async function uploadGroupPhoto(file) {
 function confirmLeaveGroup() {
     if (!currentGroupId) return;
     
-    if (!confirm('Are you sure you want to leave this group? This action cannot be undone.')) {
+    if (!confirm('¿Seguro que deseas salir de este grupo? Esta acción no se puede deshacer.')) {
         return;
     }
     
@@ -1777,7 +1777,7 @@ async function leaveGroup() {
                 loadGroups();
             }, 1000);
         } else {
-            throw new Error(response.error || 'Unknown error');
+            throw new Error(response.error || 'Error desconocido');
         }
         
     } catch (error) {
@@ -1875,7 +1875,7 @@ function fileToBase64(file) {
                     
                     // Additional validation - check minimum size
                     if (decodedData.length < 10) {
-                        throw new Error('Generated image data is too small');
+                        throw new Error('Los datos de imagen generados son demasiado pequeños');
                     }
                     
                     // Format-specific validation
@@ -1945,7 +1945,7 @@ function fileToBase64(file) {
             
         } catch (error) {
             console.error('Error creating object URL:', error);
-            reject(new Error('Failed to process image file'));
+            reject(new Error('No se pudo procesar el archivo de imagen'));
         }
     });
 }
@@ -2163,7 +2163,7 @@ async function updateGroupPhoto(groupJID, photoBase64) {
             };
         } else {
             // Handle error responses - provide detailed error information
-            let errorMessage = 'Unknown server error';
+            let errorMessage = 'Error desconocido del servidor';
             
             if (data.error) {
                 errorMessage = data.error;
