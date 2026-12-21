@@ -1469,36 +1469,43 @@ function startPasskeyPolling(token) {
 }
 
 function populateInstances(instances) {
-  const tableBody = $('#instances-body');
-  const cardsContainer = $('#instances-cards'); // Assuming you have a container for cards
-  tableBody.empty();
+  const listContainer = $('#instances-list');
+  const cardsContainer = $('#instances-cards'); // Container for instance detail cards
+  listContainer.empty();
   cardsContainer.empty();
   const currentInstance = getLocalStorageItem('currentInstance');
 
   if(instances.length==0) {
-    const nodatarow = '<tr><td class="table-empty-cell" colspan="6">No se encontraron instancias</td></tr>'
-    tableBody.append(nodatarow);
+    listContainer.append('<div class="empty-table-message">No se encontraron instancias</div>');
   }
   instances.forEach((instance, idx) => {
 
   const row = `
-      <tr>
-        <td>${instance.id}</td>
-        <td>${instance.name}</td>
-        <td><i class="${instance.connected ? 'check green' : 'times red'} icon"></i> <span class="status ${instance.connected}">${instance.connected ? 'Sí' : 'No'}</span></td>
-        <td><i class="${instance.loggedIn ? 'check green' : 'times red'} icon"></i> <span class="status ${instance.loggedIn}">${instance.loggedIn ? 'Sí' : 'No'}</span></td>
-        <td>${instanceProxyLabel(instance)}</td>
-        <td>
+      <div class="instance-list-card">
+        <div class="instance-list-card-top">
+          <div class="instance-list-name">${instance.name || 'Sin nombre'}</div>
+          <div class="instance-list-badges">
+            <span class="ui ${instance.connected ? 'green' : 'red'} tiny label">${instance.connected ? 'Conectado' : 'Desconectado'}</span>
+            <span class="ui ${instance.loggedIn ? 'green' : 'grey'} tiny label">${instance.loggedIn ? 'Sesión iniciada' : 'Sin sesión'}</span>
+          </div>
+        </div>
+        <div class="instance-list-meta">
+          <div class="instance-list-meta-item">
+            <span class="instance-list-meta-label">Proxy</span>
+            <span class="instance-list-meta-value">${instanceProxyLabel(instance)}</span>
+          </div>
+        </div>
+        <div class="instance-list-actions">
           <button class="ui primary button dashboard-button is-hidden" onclick="openDashboard('${instance.id}', '${instance.token}')">
             <i class="external alternate icon"></i> Abrir
           </button>
-          <button class="ui negative button dashboard-button" onclick="deleteInstance('${instance.id}')">
+          <button class="ui negative basic button dashboard-button" onclick="deleteInstance('${instance.id}')">
             <i class="trash alternate icon"></i> Eliminar
           </button>
-        </td>
-      </tr>
+        </div>
+      </div>
   `;
-  tableBody.append(row);
+  listContainer.append(row);
 
   const infoItem = (label, value, full = false) => `
                           <div class="instance-info-item ${full ? 'full' : ''}">

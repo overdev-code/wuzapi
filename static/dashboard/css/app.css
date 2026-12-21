@@ -1081,6 +1081,7 @@ a#menulogout, a:visited#menulogout {
   box-shadow: 0 6px 18px rgba(17, 27, 33, 0.05);
   padding: 20px;
   margin-bottom: 24px;
+  position: relative;
 }
 
 .panel-card-header {
@@ -1431,4 +1432,71 @@ a#menulogout, a:visited#menulogout {
   .instance-info-section {
     grid-column: span 1;
   }
+}
+
+/* Instances list cards */
+.instances-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+.instance-list-card {
+  background: #ffffff;
+  border: 1px solid #e7ecef;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 4px 12px rgba(17, 27, 33, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.instance-list-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.instance-list-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1f2d36;
+  word-break: break-word;
+}
+.instance-list-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.instance-list-meta {
+  display: grid;
+  gap: 10px;
+}
+.instance-list-meta-item {
+  background: #f8fafc;
+  border: 1px solid #edf1f4;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.instance-list-meta-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+.instance-list-meta-value {
+  color: #2f3f48;
+  word-break: break-word;
+}
+.instance-list-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.instance-list-actions .button {
+  margin: 0 !important;
 }
