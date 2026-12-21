@@ -136,97 +136,97 @@
   <!-- Dashboard -->
   <div class="ui container fluid p1 hidden maingrid" id="mainDashboard">
 
-    <div class="ui horizontal divider widget"> Configuration </div>
+    <div class="ui horizontal divider widget">Configuración</div>
     <div class="ui three column stackable grid cards">
-      <div class="purple card hidden widget" style="cursor: pointer;" id="s3Config">
+      <div class="purple card hidden widget widget-clickable" id="s3Config">
         <div class="content"><a class="ui purple right ribbon label">Config</a>
-          <div class="header">S3 Storage</div>
-          <div class="description">Configure S3-compatible storage for media files.</div>
+          <div class="header">Almacenamiento S3</div>
+          <div class="description">Configura el almacenamiento compatible con S3 para tus archivos.</div>
         </div>
       </div>
-      <div class="purple card hidden widget" style="cursor: pointer;" id="proxyConfig">
+      <div class="purple card hidden widget widget-clickable" id="proxyConfig">
         <div class="content"><a class="ui purple right ribbon label">Config</a>
-          <div class="header">Proxy Settings</div>
-          <div class="description">Configure proxy for WhatsApp and webhook delivery.</div>
+          <div class="header">Proxy</div>
+          <div class="description">Configura el proxy para WhatsApp y el envío de webhooks.</div>
         </div>
       </div>
-      <div class="purple card hidden widget" style="cursor: pointer;" id="webhookConfig">
+      <div class="purple card hidden widget widget-clickable" id="webhookConfig">
         <div class="content"><a class="ui purple right ribbon label">Config</a>
-          <div class="header">Webhook Events</div>
-          <div class="description">Configure webhook URL and event subscriptions.</div>
+          <div class="header">Webhook y eventos</div>
+          <div class="description">Define la URL del webhook y los eventos que quieres recibir.</div>
         </div>
       </div>
-      <div class="purple card hidden widget" style="cursor: pointer;" id="historyConfig">
+      <div class="purple card hidden widget widget-clickable" id="historyConfig">
         <div class="content"><a class="ui purple right ribbon label">Config</a>
-          <div class="header">Message History</div>
-          <div class="description">Configure message history.</div>
+          <div class="header">Historial de mensajes</div>
+          <div class="description">Configura cuántos mensajes se guardan por chat.</div>
         </div>
       </div>
-      <div class="purple card hidden widget" style="cursor: pointer;" id="hmacConfig">
+      <div class="purple card hidden widget widget-clickable" id="hmacConfig">
         <div class="content"><a class="ui purple right ribbon label">Config</a>
-          <div class="header">HMAC Key</div>
-          <div class="description">Configure HMAC key for webhook security.</div>
+          <div class="header">Clave HMAC</div>
+          <div class="description">Configura la clave HMAC para validar tus webhooks.</div>
         </div>
       </div>
     </div>
 
-    <div class="ui horizontal divider widget"> User </div>
+    <div class="ui horizontal divider widget">Usuario</div>
     <div class="ui three column stackable grid cards">
-      <div class="red card hidden widget" style="cursor: pointer;" id="userInfo">
-        <div class="content"><a class="ui red right ribbon label">User</a>
-          <div class="header">User Info</div>
-          <div class="description"> Search users by phone number.</div>
+      <div class="red card hidden widget widget-clickable" id="userInfo">
+        <div class="content"><a class="ui red right ribbon label">Usuario</a>
+          <div class="header">Información de usuario</div>
+          <div class="description">Consulta información por número de teléfono.</div>
         </div>
       </div>
-      <div class="red card hidden widget" style="cursor: pointer;" id="userAvatar">
-        <div class="content"><a class="ui red right ribbon label">User</a>
-          <div class="header">User Avatar</div>
-          <div class="description"> Get user Avatar by phone number.</div>
+      <div class="red card hidden widget widget-clickable" id="userAvatar">
+        <div class="content"><a class="ui red right ribbon label">Usuario</a>
+          <div class="header">Avatar de usuario</div>
+          <div class="description">Obtén la foto de perfil por número de teléfono.</div>
         </div>
       </div>
-      <div class="red card hidden widget" style="cursor: pointer;" id="userContacts">
-        <div class="content"><a class="ui red right ribbon label">User</a>
-          <div class="header">Get Contacts</div>
-          <div class="description"> Get all contacts.</div>
+      <div class="red card hidden widget widget-clickable" id="userContacts">
+        <div class="content"><a class="ui red right ribbon label">Usuario</a>
+          <div class="header">Contactos</div>
+          <div class="description">Consulta todos los contactos disponibles.</div>
         </div>
       </div>
     </div>
 
-    <div class="ui horizontal divider widget"> Chat </div>
+    <div class="ui horizontal divider widget">Chat</div>
 
     <div class="ui three column stackable grid cards">
-      <div class="blue card hidden widget" style="cursor: pointer;" id="sendTextMessage">
+      <div class="blue card hidden widget widget-clickable" id="sendTextMessage">
         <div class="content"><a class="ui blue right ribbon label">Chat</a>
-          <div class="header">Send Text Message</div>
-          <div class="description"> Sends a text message.</div>
+          <div class="header">Enviar mensaje</div>
+          <div class="description">Envía un mensaje de texto.</div>
         </div>
       </div>
-      <div class="blue card hidden widget" style="cursor: pointer;" id="deleteMessage">
+      <div class="blue card hidden widget widget-clickable" id="deleteMessage">
         <div class="content"><a class="ui blue right ribbon label">Chat</a>
-          <div class="header">Delete Message</div>
-          <div class="description"> Deletes your sent message.</div>
+          <div class="header">Eliminar mensaje</div>
+          <div class="description">Elimina un mensaje enviado.</div>
         </div>
       </div>
     </div>
 
-    <div class="ui horizontal divider widget"> Groups </div>
+    <div class="ui horizontal divider widget">Grupos</div>
     <div class="ui three column stackable grid cards">
-      <div class="green card hidden widget" style="cursor: pointer;" id="groupsList">
-        <div class="content"><a class="ui green right ribbon label">Groups</a>
-          <div class="header">List Groups</div>
-          <div class="description">View all your WhatsApp groups.</div>
+      <div class="green card hidden widget widget-clickable" id="groupsList">
+        <div class="content"><a class="ui green right ribbon label">Grupos</a>
+          <div class="header">Lista de grupos</div>
+          <div class="description">Mira todos tus grupos de WhatsApp.</div>
         </div>
       </div>
-      <div class="green card hidden widget" style="cursor: pointer;" id="createGroup">
-        <div class="content"><a class="ui green right ribbon label">Groups</a>
-          <div class="header">Create Group</div>
-          <div class="description">Create a new WhatsApp group.</div>
+      <div class="green card hidden widget widget-clickable" id="createGroup">
+        <div class="content"><a class="ui green right ribbon label">Grupos</a>
+          <div class="header">Crear grupo</div>
+          <div class="description">Crea un nuevo grupo de WhatsApp.</div>
         </div>
       </div>
-      <div class="green card hidden widget" style="cursor: pointer;" id="joinGroup">
-        <div class="content"><a class="ui green right ribbon label">Groups</a>
-          <div class="header">Join Group</div>
-          <div class="description">Join a group using invite link.</div>
+      <div class="green card hidden widget widget-clickable" id="joinGroup">
+        <div class="content"><a class="ui green right ribbon label">Grupos</a>
+          <div class="header">Unirse a grupo</div>
+          <div class="description">Únete a un grupo con un enlace de invitación.</div>
         </div>
       </div>
     </div>
@@ -243,14 +243,14 @@
             <h1 class="ui header">
               <i class="users icon"></i>
               <div class="content">
-                Groups Manager
-                <div class="sub header">Manage your WhatsApp groups</div>
+                Administrador de grupos
+                <div class="sub header">Administra tus grupos de WhatsApp</div>
               </div>
             </h1>
           </div>
           <div class="right floated right aligned six wide column">
             <button class="ui primary button" id="backToDashboard">
-              <i class="left arrow icon"></i> Back to Dashboard
+              <i class="left arrow icon"></i> Volver al panel
             </button>
           </div>
         </div>

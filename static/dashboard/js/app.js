@@ -856,7 +856,7 @@ async function copyInstanceField(elementId, btn) {
   const ok = await copyTextValue(el.textContent || '');
   if (btn) {
     const original = btn.innerHTML;
-    btn.innerHTML = ok ? '<i class="check icon"></i> Copiado' : '<i class="times icon"></i> Error';
+    btn.innerHTML = ok ? '<i class="check icon"></i>' : '<i class="times icon"></i>';
     setTimeout(() => { btn.innerHTML = original; }, 1500);
   }
   if (ok) {
@@ -1496,7 +1496,7 @@ function populateInstances(instances) {
             <span class="instance-list-meta-label">Token</span>
             <div class="token-row">
               <span class="instance-list-meta-value instance-meta-id" id="list-token-${instance.id}">${instance.token || 'No disponible'}</span>
-              ${instance.token ? `<button type="button" class="ui mini basic button copy-token-btn" onclick="copyInstanceField('list-token-${instance.id}', this)"><i class="copy icon"></i> Copiar</button>` : ''}
+              ${instance.token ? `<button type="button" class="ui mini basic icon button copy-token-btn" title="Copiar token" aria-label="Copiar token" onclick="copyInstanceField('list-token-${instance.id}', this)"><i class="copy icon"></i></button>` : ''}
             </div>
           </div>
           <div class="instance-list-meta-item">
@@ -1521,9 +1521,10 @@ function populateInstances(instances) {
                               <div class="instance-info-label">${label}</div>
                               <div class="instance-info-value">${value}</div>
                           </div>`;
-  const sectionTitle = (title) => `
+  const sectionTitle = (title, configId) => `
                           <div class="instance-info-section">
                               <span>${title}</span>
+                              ${configId ? `<button type="button" class="ui mini basic button section-edit-btn" onclick="document.getElementById('${configId}').click()"><i class="edit icon"></i> Editar</button>` : ''}
                           </div>`;
   const statusPill = (ok, yes, no) => `<span class="ui ${ok ? 'green' : 'grey'} tiny basic label instance-status-label">${ok ? yes : no}</span>`;
   const card = `
@@ -1551,23 +1552,23 @@ function populateInstances(instances) {
                       </div>
 
                       <div class="instance-info-grid">
-                          ${sectionTitle('Conexión')}
-                          ${infoItem('Token', `<div class="token-row"><span class="instance-meta-id" id="instance-token-${instance.id}">${instance.token || 'No disponible'}</span>${instance.token ? `<button type="button" class="ui mini basic button copy-token-btn" onclick="copyInstanceField('instance-token-${instance.id}', this)"><i class="copy icon"></i> Copiar</button>` : ''}</div>`, true)}
+                          ${sectionTitle('Conexión', 'historyConfig')}
+                          ${infoItem('Token', `<div class="token-row"><span class="instance-meta-id" id="instance-token-${instance.id}">${instance.token || 'No disponible'}</span>${instance.token ? `<button type="button" class="ui mini basic icon button copy-token-btn" title="Copiar token" aria-label="Copiar token" onclick="copyInstanceField('instance-token-${instance.id}', this)"><i class="copy icon"></i></button>` : ''}</div>`, true)}
                           ${infoItem('JID', `<span class="instance-meta-id">${instance.jid || 'No disponible'}</span>`)}
                           ${infoItem('Historial de mensajes', `${instance.history || 0} mensajes por chat`)}
 
-                          ${sectionTitle('Webhook')}
+                          ${sectionTitle('Webhook', 'webhookConfig')}
                           ${infoItem('URL del webhook', instance.webhook || 'No configurado', true)}
-                          ${infoItem('HMAC', statusPill(!!instance.hmac_configured, 'Configurado', 'No configurado'))}
+                          ${infoItem('HMAC', `<div class="token-row">${statusPill(!!instance.hmac_configured, 'Configurado', 'No configurado')}<button type="button" class="ui mini basic button section-edit-btn" onclick="document.getElementById('hmacConfig').click()"><i class="edit icon"></i> Editar</button></div>`)}
                           ${infoItem('Eventos suscritos', instance.events || 'No configurado')}
 
-                          ${sectionTitle('Proxy')}
+                          ${sectionTitle('Proxy', 'proxyConfig')}
                           ${infoItem('Proxy', statusPill(!!instance.proxy_config.enabled, 'Activado', 'Desactivado'))}
                           ${infoItem('URL del proxy', instance.proxy_config.proxy_url || 'No configurado')}
                           ${instance.proxy_pool_id ? infoItem('Pool de proxy', `${instanceProxyLabel(instance)} ${getLocalStorageItem('isAdmin') && !instance.connected ? `<button class="ui mini orange button instance-release-btn" onclick="releaseProxyPool('${instance.id}')" title="Liberar este espacio del pool; se asignará otro proxy del pool en la próxima conexión">Liberar</button>` : ''}`, true) : ''}
                           ${infoItem('Proxy para webhook', instance.proxy_config.webhook_use_proxy === false ? 'Omitir proxy' : 'Usar proxy', !instance.proxy_pool_id)}
 
-                          ${sectionTitle('Almacenamiento S3')}
+                          ${sectionTitle('Almacenamiento S3', 's3Config')}
                           ${infoItem('S3', statusPill(!!instance.s3_config.enabled, 'Activado', 'Desactivado'))}
                           ${infoItem('Endpoint de S3', instance.s3_config.endpoint || 'No configurado')}
                       </div>

@@ -1511,3 +1511,38 @@ a#menulogout, a:visited#menulogout {
   background: #e0f2ef !important;
   color: #006b58 !important;
 }
+
+.token-row .instance-meta-id {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.copy-token-btn.ui.icon.button {
+  flex: 0 0 auto;
+}
+
+.instance-info-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.section-edit-btn.ui.button {
+  margin: 0 !important;
+  padding: 7px 10px !important;
+  font-size: 0.78rem !important;
+  background: #eef7f5 !important;
+  color: #008069 !important;
+  border: 1px solid #b9deda !important;
+  box-shadow: none !important;
+}
+.section-edit-btn.ui.button:hover {
+  background: #e0f2ef !important;
+}
+
+.widget-clickable {
+  cursor: pointer;
+}
