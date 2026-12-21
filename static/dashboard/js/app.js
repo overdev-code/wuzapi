@@ -1587,8 +1587,9 @@ function populateInstances(instances) {
                       </div>
                   </div>
                   
-                  <!-- Right Column - Guía rápida para enviar mensajes -->
+                  <!-- Right Column - QR para vincular o guía para enviar mensajes -->
                   <div class="column guide-column">
+                      ${instance.connected === true && instance.loggedIn === true ? `
                       <div class="ui segment send-message-guide">
                           <div class="guide-title"><i class="send icon"></i> Cómo enviar un mensaje</div>
                           <p class="guide-note">Copia este ejemplo, cambia el token y el número del destinatario.</p>
@@ -1599,12 +1600,32 @@ function populateInstances(instances) {
                           <button type="button" class="ui mini basic button guide-copy-btn" onclick="copySendMessageCode(this)">
                             <i class="copy icon"></i> Copiar código
                           </button>
-                          ${instance.passkeyPending && instance.publicKey ? `
-                          <button type="button" class="ui mini orange button passkey-setup-btn" data-passkey-index="${idx}">
-                            <i class="key icon"></i> Configurar passkey
-                          </button>
-                          ` : ``}
                       </div>
+                      ` : `
+                      ${instance.passkeyPending && instance.publicKey ? `
+                      <div class="ui segment passkey-box">
+                        <i class="key icon passkey-icon"></i>
+                        <h4 class="ui header">Se requiere passkey</h4>
+                        <p class="passkey-note">WhatsApp solicitó verificación con passkey.</p>
+                        <button type="button" class="ui orange button passkey-setup-btn" data-passkey-index="${idx}">
+                          <i class="key icon"></i> Configurar passkey
+                        </button>
+                      </div>
+                      ` : `
+                      <div class="qr-login">
+                        <div class="ui segment qr-box">
+                          ${instance.qrcode ? `<img src="${instance.qrcode}" alt="Código QR de conexión">` : `
+                          <div class="ui icon header">
+                            <i class="qrcode icon qr-placeholder-icon"></i>
+                            <div class="sub header">El código QR aparecerá aquí</div>
+                          </div>`}
+                        </div>
+                        <div class="qr-help">
+                          Abre WhatsApp en tu teléfono y toca <i class="ellipsis vertical icon"></i> Dispositivos vinculados &gt; Vincular dispositivo.
+                        </div>
+                      </div>
+                      `}
+                      `}
                   </div>
                 </div>
             </div>
