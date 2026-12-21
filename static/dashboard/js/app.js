@@ -1503,7 +1503,7 @@ function populateInstances(instances) {
           <button class="ui primary button dashboard-button is-hidden" onclick="openDashboard('${instance.id}', '${instance.token}')">
             <i class="external alternate icon"></i> Abrir
           </button>
-          <button class="ui negative basic button dashboard-button" onclick="deleteInstance('${instance.id}')">
+          <button class="ui negative button dashboard-button" onclick="deleteInstance('${instance.id}')">
             <i class="trash alternate icon"></i> Eliminar
           </button>
         </div>
