@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WuzAPI</title>
+  <title>DriloWap</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fomantic-ui@2.9.4/dist/semantic.min.css">
   <link rel="stylesheet" href="css/app.css">
 </head>
@@ -16,36 +16,27 @@
         <div class="content">
           <div class="center aligned mb-4">
             <i class="whatsapp icon bi-whatsapp"></i> 
-            <h2 class="ui header">WuzAPI Manager</h2>
-            <p class="text-muted">Log in to access the dashboard</p>
+            <h2 class="ui header">DriloWap</h2>
+            <p class="text-muted">Ingresa tu token para continuar</p>
           </div>
           <form id="loginForm" class="ui form mb-4">
             <div class="field mb-4" style="text-align:left;">
-              <label for="loginToken">Access Token</label>
-              <input type="text" id="loginToken" placeholder="Type your access token">
-              <div class="ui description">
-                  Token used to authenticate your requests to the API.
-              </div>
+              <label for="loginToken">Token de acceso</label>
+              <input type="password" id="loginToken" placeholder="Escribe tu token" autocomplete="current-password">
             </div>
             <div class="ui fluid buttons">
               <button type="submit" class="ui primary button" id="regularLoginBtn">
-                <i class="sign-in icon"></i>Login
+                <i class="sign-in icon"></i>Entrar
               </button>
-              <div class="or"></div>
+              <div class="or" data-text="o"></div>
               <button type="button" class="ui button" id="loginAsAdminBtn">
-                <i class="shield alternate icon"></i>Admin Login
+                <i class="shield alternate icon"></i>Administrador
               </button>
             </div>
           </form>
-          <div class="ui info message" style="text-align:left;">
-            <div class="header mb-4">
-              <i class="user icon"></i> User Login
-            </div>
-            <p>Please enter user credentials:</p>
-            <ul>
-              <li>Use your user token in the field above</li>
-            </ul>
-          </div>
+          <p class="text-muted" style="text-align:left; margin: 0;">
+            <i class="lock icon"></i> Tu información se mantiene protegida.
+          </p>
         </div>
       </div>
     </div>
@@ -56,7 +47,7 @@
     <div class="ui container fluid secondary pointing">
       <a href="#" class="header item">
         <span class='title-container'>
-          <i class="whatsapp icon"></i> WuzAPI Manager
+          <i class="whatsapp icon"></i> DriloWap
         </span>
       </a>
       <div class="right menu">
@@ -65,7 +56,7 @@
           <span id="user-role-text">...</span>
         </div>
         <div class="item">
-          <a href='#' id='menulogout'>Logout</a></div>
+          <a href='#' id='menulogout'>Salir</a></div>
         </div>
       </div>
     </div>
@@ -78,11 +69,11 @@
     <div class="ui stackable grid">
       <div class="row">
         <div class="left floated left aligned ten wide column">
-          <h1 class="ui header">Instances Management</h1>
+          <h1 class="ui header">Administración de instancias</h1>
         </div>
         <div class="right floated right aligned six wide column">
           <button class="ui primary button" id='addInstanceButton'>
-            <i class="plus icon"></i> Add Instance
+            <i class="plus icon"></i> Agregar instancia
           </button>
         </div>
       </div>
@@ -95,11 +86,11 @@
         <thead>
           <tr>
             <th>ID</th>
-            <th>Name</th>
-            <th>Connected</th>
-            <th>Logged In</th>
+            <th>Nombre</th>
+            <th>Conectado</th>
+            <th>Sesión</th>
             <th>Proxy</th>
-            <th>Actions</th>
+            <th>Acciones</th>
           </tr>
         </thead>
         <tbody id="instances-body"></tbody>
@@ -1060,9 +1051,9 @@
     </div>
     <div class="actions">
       <div class="ui stackable grid">
-        <!-- Basic Actions -->
+        <!-- Acciones básicas -->
         <div class="eight wide column">
-          <h5 class="ui header">Basic Actions</h5>
+          <h5 class="ui header">Acciones básicas</h5>
           <div class="ui fluid buttons">
             <button class="ui blue button" id="editGroupInfoBtn">
               <i class="edit icon"></i> Edit Info
@@ -1073,9 +1064,9 @@
           </div>
         </div>
         
-        <!-- Admin Actions -->
+        <!-- Acciones de administrador -->
         <div class="eight wide column" id="adminActionsSection" style="display: none;">
-          <h5 class="ui header">Admin Actions</h5>
+          <h5 class="ui header">Acciones de administrador</h5>
           <div class="ui fluid buttons">
             <button class="ui orange button" id="groupSettingsBtn">
           <i class="settings icon"></i> Settings

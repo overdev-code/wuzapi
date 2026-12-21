@@ -1450,96 +1450,66 @@ function populateInstances(instances) {
       <tr>
         <td>${instance.id}</td>
         <td>${instance.name}</td>
-        <td><i class="${instance.connected ? 'check green' : 'times red'} icon"></i> <span class="status ${instance.connected}">${instance.connected ? 'Yes' : 'No'}</span></td>
-        <td><i class="${instance.loggedIn ? 'check green' : 'times red'} icon"></i> <span class="status ${instance.loggedIn}">${instance.loggedIn ? 'Yes' : 'No'}</span></td>
+        <td><i class="${instance.connected ? 'check green' : 'times red'} icon"></i> <span class="status ${instance.connected}">${instance.connected ? 'Sí' : 'No'}</span></td>
+        <td><i class="${instance.loggedIn ? 'check green' : 'times red'} icon"></i> <span class="status ${instance.loggedIn}">${instance.loggedIn ? 'Sí' : 'No'}</span></td>
         <td>${instanceProxyLabel(instance)}</td>
         <td>
           <button class="ui primary button dashboard-button" onclick="openDashboard('${instance.id}', '${instance.token}')">
-            <i class="external alternate icon"></i> Open
+            <i class="external alternate icon"></i> Abrir
           </button>
           <button class="ui negative button dashboard-button" onclick="deleteInstance('${instance.id}')">
-            <i class="trash alternate icon"></i> Delete
+            <i class="trash alternate icon"></i> Eliminar
           </button>
         </td>
       </tr>
   `;
   tableBody.append(row);
 
+  const infoItem = (label, value, full = false) => `
+                          <div class="${full ? 'sixteen wide' : 'eight wide'} column" style="padding-top:0.5rem;padding-bottom:0.5rem;">
+                              <div style="background:#f8fafc;border:1px solid #e8edf2;border-radius:10px;padding:12px 14px;height:100%;">
+                                  <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#6b7280;margin-bottom:6px;">${label}</div>
+                                  <div style="font-size:0.96rem;color:#1f2937;word-break:break-word;line-height:1.4;">${value}</div>
+                              </div>
+                          </div>`;
+  const statusPill = (ok, yes, no) => `<span class="ui ${ok ? 'green' : 'grey'} tiny basic label" style="margin:0;">${ok ? yes : no}</span>`;
   const card = `
       <div class="ui fluid card hidden no-hover" id="instance-card-${instance.id}">
           <div class="content">
               <div class="ui ${instance.loggedIn ? 'one' : 'two'} column stackable grid">
                   <!-- Left Column - Instance Info -->
                   <div class="column">
-                      <div class="header" style="font-size: 1.3em; margin-bottom: 0.5rem;">
+                      <div class="header" style="font-size: 1.35em; margin-bottom: 0.75rem;">
                           ${instance.name}
-                          <div class="ui labels" style="margin-top: 0.5em;">
+                          <div class="ui labels" style="margin-top: 0.6em;">
                               <div class="ui ${instance.connected ? 'green' : 'red'} horizontal label">
                                   <i class="${instance.connected ? 'check' : 'times'} icon"></i>
-                                  ${instance.connected ? 'Connected' : 'Disconnected'}
+                                  ${instance.connected ? 'Conectado' : 'Desconectado'}
                               </div>
                               <div class="ui ${instance.loggedIn ? 'green' : 'red'} horizontal label">
                                   <i class="${instance.loggedIn ? 'check' : 'times'} icon"></i>
-                                  ${instance.loggedIn ? 'Logged In' : 'Logged Out'}
+                                  ${instance.loggedIn ? 'Sesión iniciada' : 'Sesión cerrada'}
                               </div>
                           </div>
                       </div>
-                      
-                      <div class="meta" style="margin-bottom: 1rem;">Instance ID: ${instance.id}</div>
-                      
-                      <div class="ui list">
-                          <div class="item">
-                              <div class="header">Token</div>
-                              <div class="content" style="word-break: break-all;">${instance.token}</div>
-                          </div>
-                          <div class="item">
-                              <div class="header">JID</div>
-                              <div class="content">${instance.jid || 'Not available'}</div>
-                          </div>
-                          <div class="item">
-                              <div class="header">Webhook</div>
-                              <div class="content" style="word-break: break-all;">${instance.webhook || 'Not configured'}</div>
-                          </div>
-                          <div class="item">
-                              <div class="header">HMAC</div>
-                              <div class="content">${instance.hmac_configured ? 'Configured' : 'Not configured'}</div>
-                          </div>
-                          <div class="item">
-                              <div class="header">Subscribed Events</div>
-                              <div class="content">${instance.events || 'Not configured'}</div>
-                          </div>
-                          <div class="item">
-                              <div class="header">Message History</div>
-                              <div class="content">${instance.history || 0} messages per chat</div>
-                          </div>
-                          <div class="item">
-                              <div class="header">Proxy</div>
-                              <div class="content">${instance.proxy_config.enabled ? 'Enabled' : 'Disabled'}</div>
-                          </div>
-                          <div class="item">
-                              <div class="header">Proxy URL</div>
-                              <div class="content">${instance.proxy_config.proxy_url || 'Not configured'}</div>
-                          </div>
-                          ${instance.proxy_pool_id ? `
-                          <div class="item">
-                              <div class="header">Proxy Pool</div>
-                              <div class="content">
-                                  ${instanceProxyLabel(instance)}
-                                  ${getLocalStorageItem('isAdmin') && !instance.connected ? `<button class="ui mini orange button" onclick="releaseProxyPool('${instance.id}')" title="Free this pool slot; a pool proxy is assigned again on the next connect">Release</button>` : ''}
-                              </div>
-                          </div>` : ''}
-                          <div class="item">
-                              <div class="header">Webhook Proxy</div>
-                              <div class="content">${instance.proxy_config.webhook_use_proxy === false ? 'Bypass proxy' : 'Use proxy'}</div>
-                          </div>
-                          <div class="item">
-                              <div class="header">S3</div>
-                              <div class="content">${instance.s3_config.enabled ? 'Enabled' : 'Disabled'}</div>
-                          </div>
-                          <div class="item">
-                              <div class="header">S3 Endpoint</div>
-                              <div class="content">${instance.s3_config.endpoint || 'Not configured'}</div>
-                          </div>
+
+                      <div style="margin-bottom: 1rem; color:#6b7280; font-size:0.92rem;">
+                          <strong>ID de instancia:</strong> <span style="font-family:monospace;">${instance.id}</span>
+                      </div>
+
+                      <div class="ui stackable two column grid" style="margin:0 -0.5rem;">
+                          ${infoItem('Token', `<span style="font-family:monospace;">${instance.token || 'No disponible'}</span>`, true)}
+                          ${infoItem('JID', `<span style="font-family:monospace;">${instance.jid || 'No disponible'}</span>`)}
+                          ${infoItem('Historial de mensajes', `${instance.history || 0} mensajes por chat`)}
+                          ${infoItem('Webhook', instance.webhook || 'No configurado', true)}
+                          ${infoItem('HMAC', statusPill(!!instance.hmac_configured, 'Configurado', 'No configurado'))}
+                          ${infoItem('Eventos suscritos', instance.events || 'No configurado')}
+                          ${infoItem('Proxy', statusPill(!!instance.proxy_config.enabled, 'Activado', 'Desactivado'))}
+                          ${infoItem('URL del proxy', instance.proxy_config.proxy_url || 'No configurado')}
+                          ${instance.proxy_pool_id ? infoItem('Pool de proxy', `${instanceProxyLabel(instance)} ${getLocalStorageItem('isAdmin') && !instance.connected ? `<button class="ui mini orange button" style="margin-left:8px;" onclick="releaseProxyPool('${instance.id}')" title="Liberar este espacio del pool; se asignará otro proxy del pool en la próxima conexión">Liberar</button>` : ''}`) : ''}
+                          ${infoItem('Proxy para webhook', instance.proxy_config.webhook_use_proxy === false ? 'Omitir proxy' : 'Usar proxy')}
+                          ${infoItem('S3', statusPill(!!instance.s3_config.enabled, 'Activado', 'Desactivado'))}
+                          ${infoItem('Endpoint de S3', instance.s3_config.endpoint || 'No configurado')}
                       </div>
                   </div>
                   
@@ -1550,12 +1520,12 @@ function populateInstances(instances) {
                       <!-- Passkey Mode -->
                       <div class="ui segment" style="width: 100%; max-width: 300px; text-align: center;">
                         <i class="key icon" style="font-size: 3em; color: #f2711c;"></i>
-                        <h4 class="ui header">Passkey Required</h4>
+                        <h4 class="ui header">Se requiere passkey</h4>
                         <p style="font-size: 12px; color: #666;">
-                          WhatsApp requested passkey verification.
+                          WhatsApp solicitó verificación con passkey.
                         </p>
                         <button class="ui orange button passkey-setup-btn" data-passkey-index="${idx}">
-                          <i class="key icon"></i> Setup Passkey
+                          <i class="key icon"></i> Configurar passkey
                         </button>
                       </div>
                       ` : `
@@ -1565,11 +1535,11 @@ function populateInstances(instances) {
                           `<img src="${instance.qrcode}" style="max-height: 100%; max-width: 100%;">
                       </div>
                       <div>
-                        Open WhatsApp on your phone and tap<br/><i class="ellipsis vertical icon"></i>> Linked devices > Link a device.
+                        Abre WhatsApp en tu teléfono y toca<br/><i class="ellipsis vertical icon"></i>&gt; Dispositivos vinculados &gt; Vincular dispositivo.
                           ` : 
                                 `<div class="ui icon header" style="text-align: center;">
                                     <i class="qrcode icon" style="font-size: 3em;"></i>
-                                    <div class="sub header">QR Code will appear here</div>
+                                    <div class="sub header">El código QR aparecerá aquí</div>
                                 </div>`
                            }
                       </div>
@@ -1582,9 +1552,9 @@ function populateInstances(instances) {
             </div>
             
             <div class="extra content">
-              <button class="ui primary positive button dashboard-button ${instance.connected === true ? 'hidden' : ''}" id="button-connect-${instance.id}" onclick="connect('${instance.token}')">Connect</button>
-              <button class="ui primary negative button dashboard-button ${instance.connected === true ? '' : 'hidden'}" id="button-logout-${instance.id}" onclick="logout('${instance.token}')">Logout</button>
-              <button class="ui primary positive button dashboard-button ${instance.connected === true && instance.loggedIn === false ? '' : 'hidden'}" id="button-pair-${instance.id}" onclick="modalPairPhone()">Login with Pairing Code</button>
+              <button class="ui primary positive button dashboard-button ${instance.connected === true ? 'hidden' : ''}" id="button-connect-${instance.id}" onclick="connect('${instance.token}')">Conectar</button>
+              <button class="ui primary negative button dashboard-button ${instance.connected === true ? '' : 'hidden'}" id="button-logout-${instance.id}" onclick="logout('${instance.token}')">Cerrar sesión</button>
+              <button class="ui primary positive button dashboard-button ${instance.connected === true && instance.loggedIn === false ? '' : 'hidden'}" id="button-pair-${instance.id}" onclick="modalPairPhone()">Conectar con código</button>
               </div>
         </div>
         `;
