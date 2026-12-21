@@ -723,12 +723,16 @@ function handleAdminLogin(token,notifications=false) {
       loadProxyPool();
       updateAdmin();
     } else {
+      $('#loading').removeClass('active');
       removeLocalStorageItem('admintoken');
       removeLocalStorageItem('token');
       removeLocalStorageItem('isAdmin');
-      showError("Admin login failed");
+      showError("La sesión de administrador expiró o falló. Vuelve a iniciar sesión.");
       $('#loginToken').focus();
     }
+  }).catch(() => {
+    $('#loading').removeClass('active');
+    showError("No se pudieron cargar las instancias.");
   });
 }
     
